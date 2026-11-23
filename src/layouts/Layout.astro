@@ -100,6 +100,15 @@ const ogLocaleMap: Record<string, string> = {
 			const seg = path.split('/');
 			const first = seg[1];
 			const basePath = first && first in languages ? `/${seg.slice(2).join('/')}` : path;
+			const isBlog = basePath.startsWith('/blog/') || basePath === '/blog' || basePath === '/blog/';
+			if (isBlog) {
+				return (
+					<>
+						<link rel="alternate" hreflang="en" href={canonical} />
+						<link rel="alternate" hreflang="x-default" href={canonical} />
+					</>
+				);
+			}
 			const urlFor = (l: string) => (l === defaultLang ? basePath : `/${l}${basePath}`);
 			return (
 				<>
