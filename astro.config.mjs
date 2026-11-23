@@ -15,6 +15,21 @@ export default defineConfig({
 			prefixDefaultLocale: false,
 		},
 	},
+	redirects: {
+		'/compass': '/',
+		'/ar/compass': '/ar/',
+		'/bn/compass': '/bn/',
+		'/de/compass': '/de/',
+		'/es/compass': '/es/',
+		'/fr/compass': '/fr/',
+		'/id/compass': '/id/',
+		'/it/compass': '/it/',
+		'/ja/compass': '/ja/',
+		'/ko/compass': '/ko/',
+		'/pt/compass': '/pt/',
+		'/tr/compass': '/tr/',
+		'/ur/compass': '/ur/',
+	},
 	integrations: [
 		sitemap(),
 		{

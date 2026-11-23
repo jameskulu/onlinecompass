@@ -2,7 +2,6 @@ const CACHE_NAME = 'onlinecompass-v1';
 
 const PRECACHE_URLS = [
   '/',
-  '/compass/',
   '/location/',
   '/qibla/',
   '/bearing/',

@@ -278,7 +278,7 @@ When sighting a distant mountain peak across your phone, holding the device off-
 Sharpen your navigational accuracy with our free, browser-based geodetic suite:
 
 - **[Live Online Compass](/)** — Practice reading 360-degree headings, 16 cardinal points, and True vs. Magnetic North in real time.
-- **[Full-Screen Compass](/compass/)** — Distraction-free, responsive 360° compass HUD ideal for field orientation.
+- **[Full-Screen Compass](/)** — Distraction-free, responsive 360° compass HUD ideal for field orientation.
 - **[Online Bubble Level & Inclinometer](/level/)** — Check that your surface or sighting plane is perfectly level down to 0.1°.
 - **[GPS Speedometer](/speedometer/)** — Monitor ground speed (km/h, mph, knots) alongside your travel heading.
 - **[Sun and Moon Compass](/sun-moon/)** — Cross-reference your compass degree reading with live celestial solar and lunar azimuths.
