@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="온라인 달 나침반 — 실시간 달 방향 및 방위각"
+	description="실시간 360° 나침반으로 지금 바로 정확한 달의 방향을 확인하세요. 현재 위치 기준 달의 방위각, 지평선 위 고도각 및 나침반 방위 실시간 제공."
+	path="/ko/moon/"
+	keywords="달 방향 나침반, 달 방위각, 온라인 달 나침반, 실시간 달 위치, 달 찾기"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">달 나침반 & 방향 찾기</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">실시간 나침반에서 달을 찾아보세요.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					달의 실시간 방위각과 고도각이 나침반 다이얼 위에 직접 표시됩니다. 스마트폰을 들고 낮이든 밤이든 달이 있는 방향을 곧바로 바라보세요.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">읽는 방법</p>
+				<p class="text-sm text-body leading-6">
+					궤도 상의 파란색 마커가 달의 현재 방위를 나타냅니다. 스마트폰의 방향이 파란색 마커와 일치할 때까지 몸을 돌리면 달을 정면으로 보게 됩니다.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">고도와 관측 가능성</p>
+				<p class="text-sm text-body leading-6">
+					고도가 양수(&gt;0°)이면 달이 지평선 위에 있어 하늘에서 관측할 수 있습니다. 음수(&lt;0°)이면 현재 지평선 아래에 위치합니다.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">낮과 밤 모두 활용</p>
+				<p class="text-sm text-body leading-6">
+					달은 한낮에도 하늘에 떠 있는 경우가 많습니다. 이 나침반을 이용하면 햇빛 속에서도 낮달의 위치를 쉽게 포착할 수 있습니다.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">온라인 달 나침반 도구</p>
+			<h2 class="mt-3 text-display-lg text-ink">온라인 나침반으로 달의 방향을 찾는 방법</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				야간 풍경 사진 촬영, 달의 위상 관측, 혹은 지금 달이 어느 쪽에 있는지 궁금할 때, 이 <strong>온라인 달 나침반</strong>은 정밀한 천체 좌표를 계산하여 수평 방위각을 나침반 위에 즉시 표시합니다.
+			</p>
+			<p class="mt-4 leading-7">
+				천문학에서 달의 위치는 두 가지 수평 좌표로 측정됩니다: <strong>방위각(Azimuth)</strong>(진북 기준 시계 방향 각도: 북 0°, 동 90°, 남 180°, 서 270°)과 <strong>고도각(Altitude)</strong>(지평선 기준 각도 높이: 지평선 0°에서 천정 90°까지).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">왜 달의 방향은 매일 바뀔까요?</h3>
+			<p class="mt-3 leading-7">
+				태양이 매일 일정한 주기로 뜨고 지는 반면, 달은 약 27.3일마다 지구 주위를 공전합니다. 이 공전 운동으로 인해 달은 매일 약 <strong>50분씩 늦게</strong> 뜨고 지며, 매일 밤 다른 방위각을 가로지릅니다.
+			</p>
+			<p class="mt-4 leading-7">
+				달의 위상(신월, 상현달, 보름달, 하현달)에 따라 정오, 해질녘, 자정, 또는 새벽에 뜰 수 있습니다. 이 도구는 기기의 GPS 좌표를 바탕으로 천체력을 실시간 갱신합니다.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">실용적인 활용 방법</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">풍경 및 천체 사진 촬영</h4>
+					<p class="text-sm text-body leading-6">
+						산 능선이나 랜드마크 뒤로 떠오르는 달을 담기 위해 미리 삼각대 방향을 정밀하게 맞출 수 있습니다.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">야간 등산 및 아웃도어 방향 탐색</h4>
+					<p class="text-sm text-body leading-6">
+						달빛은 자연적인 길잡이가 되어 줍니다. 달의 위치를 파악하면 어두운 환경에서도 대략적인 방위를 유지하는 데 큰 도움이 됩니다.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">낮에 뜨는 달 찾기</h4>
+					<p class="text-sm text-body leading-6">
+						밝은 파란 하늘 속에서 낮달을 육안으로 찾기는 쉽지 않습니다. 파란색 마커에 나침반을 맞추고 고도각을 따라 올려다보면 쉽게 찾을 수 있습니다.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">정확도 향상 팁</h3>
+			<p class="mt-3 leading-7">
+				스마트폰을 지면과 평행하게 수평으로 유지하고 금속 물체나 전자기기에서 멀리 떨어지세요. 바늘이 흔들릴 경우 스마트폰을 공중에서 천천히 숫자 '8' 모양으로 회전시켜 센서를 캘리브레이션하세요.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

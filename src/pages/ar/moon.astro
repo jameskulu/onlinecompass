@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="بوصلة القمر أونلاين — اتجاه القمر وزاوية السمت المباشرة"
+	description="اعثر على اتجاه القمر بدقة الآن عبر بوصلة 360° تفاعلية مباشرة. السمت القمري اللحظي، الارتفاع فوق الأفق، واتجاه البوصلة الدقيق من موقعك."
+	path="/ar/moon/"
+	keywords="اتجاه القمر بوصلة مباشرة, بوصلة القمر أونلاين, زاوية سمت القمر, أين القمر الآن, محدد اتجاه القمر"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">بوصلة القمر ومحدد الاتجاه الفلكي</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">حدد اتجاه القمر على البوصلة المباشرة.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					بوصلة رقمية توضح زاوية السمت اللحظية للقمر وارتفاعه مرسومة على قرص البوصلة. وجّه هاتفك وانظر مباشرة باتجاه القمر — ليلاً أو نهاراً.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">طريقة القراءة</p>
+				<p class="text-sm text-body leading-6">
+					توضح العلامة المدارية الزرقاء اتجاه القمر الفعلي. استدر بجسدك حتى يتطابق رأس الهاتف مع العلامة الزرقاء لتواجه القمر مباشرة.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">الارتفاع وإمكانية الرؤية</p>
+				<p class="text-sm text-body leading-6">
+					إذا كان الارتفاع موجباً (&gt;0°)، فإن القمر يعلو الأفق ومرئي في السماء. أما إذا كان سالباً (&lt;0°)، فالقمر لا يزال تحت الأفق المحلي.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">يعمل ليلاً ونهاراً</p>
+				<p class="text-sm text-body leading-6">
+					غالباً ما يتواجد القمر في السماء أثناء النهار. تساعدك هذه البوصلة في رصده حتى مع سطوع ضوء الشمس في النهار.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">أداة بوصلة القمر أونلاين</p>
+			<h2 class="mt-3 text-display-lg text-ink">كيف تحدد اتجاه القمر باستخدام البوصلة الإلكترونية</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				سواء كنت تخطط لجلسة تصوير ليلية، أو ترصد الأطوار القمرية، أو ترغب فقط في معرفة موقع القمر الآن، فإن <strong>بوصلة القمر أونلاين</strong> تحسب الإحداثيات الفلكية بدقة وتعرض السمت الأفقي مباشرة على قرص البوصلة.
+			</p>
+			<p class="mt-4 leading-7">
+				يُقاس موقع القمر في السماء بإحداثيين أفقيين: <strong>السمت (Azimuth)</strong> (الزاوية بالدرجات في اتجاه عقارب الساعة من الشمال الحقيقي: 0° شمال، 90° شرق، 180° جنوب، 270° غرب) و<strong>زاوية الارتفاع</strong> (الزاوية الرأسية فوق الأفق من 0° عند الأفق إلى 90° عند سمت الرأس).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">لماذا يتغير اتجاه القمر كل يوم؟</h3>
+			<p class="mt-3 leading-7">
+				يدور القمر حول الأرض مرة كل 27.3 يوماً. ونتيجة لهذه الحركة المدارية، يشرق القمر ويغرب متأخراً بنحو <strong>50 دقيقة يومياً</strong>، ويمر بزاوية سمت مختلفة في كل ليلة.
+			</p>
+			<p class="mt-4 leading-7">
+				وبحسب طور القمر (المحاق، التربيع الأول، البدر، التربيع الأخير)، قد يشرق القمر عند الظهيرة، أو مع الغروب، أو منتصف الليل، أو عند الفجر. تحدث هذه الأداة الحسابات الفلكية لحظياً بناءً على إحداثيات موقعك عبر نظام GPS.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">استخدامات شائعة</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">التصوير الفوتوغرافي والفلكي</h4>
+					<p class="text-sm text-body leading-6">
+						وجّه الحوامل الثلاثية مسبقاً لالتقاط شروق القمر خلف القمم الجبلية أو المعالم المعمارية بدقة متناهية.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">الملاحة والأنشطة البرية الليلية</h4>
+					<p class="text-sm text-body leading-6">
+						يوفر ضوء القمر إضاءة طبيعية تساعد على ضبط الاتجاه العام عندما تنعدم الرؤية في الظلام الدامس.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">رصد القمر نهاراً</h4>
+					<p class="text-sm text-body leading-6">
+						قد يصعب تمييز الهلال أو البدر في السماء الزرقاء الصافية بالعين المجردة. وجّه البوصلة نحو النقطة الزرقاء لتحديده فوراً.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">نصائح للحصول على أقصى دقة</h3>
+			<p class="mt-3 leading-7">
+				احرص على إمساك هاتفك بشكل أفقي موازٍ لسطح الأرض وابتعد عن المعادن والأجهزة الإلكترونية. وإذا لاحظت عدم استقرار في القراءة، حرك الهاتف ببطء في الهواء على شكل رقم 8 لإعادة معايرة حساس البوصلة.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

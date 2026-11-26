@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Kompas Bulan Online — Arah Bulan & Azimut Waktu Nyata"
+	description="Temukan arah bulan yang tepat sekarang pada dial kompas 360° langsung. Azimut bulan waktu nyata, ketinggian di atas cakrawala, dan sudut arah dari lokasi Anda."
+	path="/id/moon/"
+	keywords="arah bulan kompas online, kompas bulan, azimut bulan, posisi bulan sekarang, pencari arah bulan"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">kompas bulan & pelacak arah</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Temukan posisi bulan pada kompas langsung.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					Kompas digital dengan azimut dan elevasi bulan yang dihitung langsung pada dial. Arahkan ponsel Anda dan lihat lurus ke posisi bulan — siang maupun malam.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">cara membaca</p>
+				<p class="text-sm text-body leading-6">
+					Titik orbit biru menunjukkan arah kompas bulan. Putar tubuh Anda hingga arah ponsel sejajar dengan titik biru untuk menghadap lurus ke arah bulan.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">ketinggian & visibilitas</p>
+				<p class="text-sm text-body leading-6">
+					Jika ketinggian positif (&gt;0°), bulan berada di atas cakrawala dan tampak di langit. Jika negatif (&lt;0°), bulan berada di bawah cakrawala lokal.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">siang dan malam</p>
+				<p class="text-sm text-body leading-6">
+					Bulan sering kali berada di langit pada siang hari. Kompas ini memudahkan Anda menemukan bulan sabit bahkan di bawah terik sinar matahari.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">alat kompas bulan online</p>
+			<h2 class="mt-3 text-display-lg text-ink">Cara menemukan arah bulan dengan kompas online</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Baik untuk fotografi malam hari, melacak fase bulan, atau sekadar ingin tahu posisi bulan saat ini, <strong>kompas bulan online</strong> ini menghitung koordinat astronomis dan memproyeksikan azimut horizontalnya langsung ke kompas Anda.
+			</p>
+			<p class="mt-4 leading-7">
+				Dalam astronomi, posisi bulan ditentukan oleh dua koordinat horizontal: <strong>azimut</strong> (sudut derajat searah jarum jam dari Utara Sejati: 0° Utara, 90° Timur, 180° Selatan, 270° Barat) dan <strong>elevasi / ketinggian</strong> (ketinggian sudut dalam derajat di atas cakrawala: 0° di cakrawala hingga 90° di zenit).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Mengapa arah bulan berubah setiap hari?</h3>
+			<p class="mt-3 leading-7">
+				Sementara matahari terbit dan terbenam dengan jadwal yang relatif tetap, bulan mengorbit bumi setiap 27,3 hari. Akibat orbit ini, bulan terbit dan terbenam sekitar <strong>50 menit lebih lambat setiap hari</strong> dan melintasi azimut yang berbeda setiap malam.
+			</p>
+			<p class="mt-4 leading-7">
+				Tergantung pada fase bulan (Bulan Baru, Kuartal Pertama, Bulan Purnama, atau Kuartal Akhir), bulan dapat terbit di siang hari, senja, tengah malam, atau fajar. Alat ini memperbarui data posisi bulan secara terus-menerus berdasarkan koordinat GPS Anda.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Manfaat dan kegunaan</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Fotografi lanskap & astrofotografi</h4>
+					<p class="text-sm text-body leading-6">
+						Siapkan tripod kamera lebih awal untuk menangkap bulan terbit di balik siluet gunung atau gedung kota dengan sudut yang presisi.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Aktivitas malam hari & navigasi luar ruangan</h4>
+					<p class="text-sm text-body leading-6">
+						Cahaya bulan memberikan penerangan alami. Mengetahui posisi bulan membantu menjaga orientasi saat tanda jalan sulit dilihat.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Melihat bulan di siang hari</h4>
+					<p class="text-sm text-body leading-6">
+						Menemukan bulan di langit biru yang cerah bisa sulit dengan mata telanjang. Cocokkan kompas dengan titik biru dan lihat ke arah sudut elevasi.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Tips akurasi maksimal</h3>
+			<p class="mt-3 leading-7">
+				Pegang ponsel sejajar dengan tanah dan hindari benda logam atau medan magnet. Jika jarum kompas tidak stabil, gerakkan ponsel membentuk pola angka delapan di udara untuk mengkalibrasi sensor.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

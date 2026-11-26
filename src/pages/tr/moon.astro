@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Çevrimiçi Ay Pusulası — Canlı Ay Yönü ve Azimut Hesaplama"
+	description="Canlı 360° pusula kadranında ayın tam yönünü şimdi bulun. Bulunduğunuz konuma göre gerçek zamanlı ay azimutu, ufuk yüksekliği ve pusula açısı."
+	path="/tr/moon/"
+	keywords="ay yönü pusula canlı, ay pusulası çevrimiçi, ay azimutu, ay nerede şu an, ay yönü bulucu"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">ay pusulası & yön bulucu</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Ayın konumunu canlı pusulada bulun.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					Ayın gerçek zamanlı azimutu ve yükseklik açısı doğrudan pusula kadranında hesaplanır. Telefonunuzu çevirin ve gece veya gündüz doğrudan aya bakın.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">nasıl okunur</p>
+				<p class="text-sm text-body leading-6">
+					Yörüngedeki mavi nokta ayın pusula yönünü gösterir. Telefonunuz mavi nokta ile hizalanana kadar dönün; tam karşınızda ay yer alır.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">yükseklik & görünürlük</p>
+				<p class="text-sm text-body leading-6">
+					Yükseklik pozitifse (&gt;0°), ay ufkun üzerindedir ve gökyüzünde görülebilir. Negatifse (&lt;0°), ay henüz yerel ufkunuzun altındadır.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">gece ve gündüz</p>
+				<p class="text-sm text-body leading-6">
+					Ay genellikle gündüz saatlerinde de gökyüzündedir. Bu pusula, parlak gün ışığında bile hilali veya dolunayı zahmetsizce bulmanızı sağlar.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">çevrimiçi ay pusulası aracı</p>
+			<h2 class="mt-3 text-display-lg text-ink">Çevrimiçi pusula ile ayın yönü nasıl bulunur?</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Gece fotoğrafçılığı planlıyor, ayın evrelerini takip ediyor ya da sadece şu anda ayın nerede olduğunu merak ediyorsanız, bu <strong>çevrimiçi ay pusulası</strong> göksel koordinatları hesaplar ve yatay azimutu pusulanıza yansıtır.
+			</p>
+			<p class="mt-4 leading-7">
+				Gökbilimde ayın konumu iki yatay koordinatla ölçülür: <strong>azimut</strong> (Gerçek Kuzey'den saat yönünde derece açısı: 0° Kuzey, 90° Doğu, 180° Güney, 270° Batı) ve <strong>yükseklik açısı</strong> (ufuk çizgisinden dikey açı: ufukta 0°, tam tepede 90°).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Ayın yönü neden her gün değişir?</h3>
+			<p class="mt-3 leading-7">
+				Güneş her gün benzer saatlerde doğup batarken, ay Dünya etrafındaki dönüşünü 27,3 günde tamamlar. Bu yörünge hareketi nedeniyle ay her gün yaklaşık <strong>50 dakika daha geç</strong> doğar ve her gece farklı bir pusula azimutundan geçer.
+			</p>
+			<p class="mt-4 leading-7">
+				Ay evresine bağlı olarak öğlen, gün batımı, gece yarısı veya şafak vaktinde doğabilir. Bu araç, konumunuzun GPS koordinatlarına göre hesaplamaları anlık olarak yeniler.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Kullanım alanları</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Manzara ve astrofotoğrafçılık</h4>
+					<p class="text-sm text-body leading-6">
+						Ayın dağların veya tarihi binaların arkasından doğuşunu çekmek için tripodunuzu önceden en doğru açıya ayarlayın.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Gece yürüyüşü ve doğada yön bulma</h4>
+					<p class="text-sm text-body leading-6">
+						Ay ışığı doğal bir aydınlatmadır. Ayın yönünü bilmek, patika işaretlerinin görünmediği karanlıkta yönünüzü tayin etmeye yardımcı olur.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Gündüz ay gözlemi</h4>
+					<p class="text-sm text-body leading-6">
+						Gündüz gökyüzünde ayı çıplak gözle seçmek bazen zor olabilir. Pusulayı mavi noktaya doğrultup gösterilen yükseklik açısına bakarak hemen bulabilirsiniz.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Doğruluk ipuçları</h3>
+			<p class="mt-3 leading-7">
+				Telefonunuzu yere paralel ve düz tutun, metal aksamlardan uzak durun. İbrede sapma hissederseniz, cihazınızı havada '8' çizecek şekilde yavaşça hareket ettirerek pusula sensörünü kalibre edin.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

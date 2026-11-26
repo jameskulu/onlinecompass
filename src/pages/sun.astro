@@ -6,10 +6,10 @@ import RelatedTools from '../components/RelatedTools.astro';
 ---
 
 <Layout
-	title="Sun Position Calculator Online — Azimuth, Sunrise & Sunset"
-	description="Calculate sun position online: azimuth, elevation, sunrise, solar noon, and sunset for any location. Free and instant — runs entirely in your browser."
+	title="Sun Position & Angle Calculator Online — Azimuth, Altitude & Zenith"
+	description="Free online solar angle calculator: real-time sun azimuth, solar altitude and elevation angle, zenith angle, sunrise, solar noon, and sunset for any location on Earth."
 	path="/sun/"
-	keywords="sun position calculator, sun azimuth, sunrise sunset times, sun direction, solar position online"
+	keywords="sun position calculator, solar altitude calculator, sun angle calculator, solar zenith angle, solar noon calculator, sun azimuth, sunrise sunset times, solar elevation angle, sun direction"
 >
 	<PageHero
 		eyebrow="sun position"
@@ -58,6 +58,16 @@ import RelatedTools from '../components/RelatedTools.astro';
 				garden beds, positioning shade for a patio, or simply knowing when the sun will clear the
 				building across the street.
 			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Solar altitude, elevation & zenith angle explained</h3>
+			<p class="mt-3 leading-7">
+				When designing solar arrays, surveying architecture, or setting up daylight photography, two angles determine how direct the sun's rays are:
+			</p>
+			<ul class="mt-3 space-y-2 list-disc pl-5 leading-7 text-sm text-body">
+				<li><strong class="text-ink font-medium">Solar Altitude (Elevation Angle):</strong> The angular height of the sun above the horizon, ranging from 0° at the horizon to 90° if the sun is directly overhead. Higher solar altitude delivers stronger solar irradiance per square meter.</li>
+				<li><strong class="text-ink font-medium">Solar Zenith Angle:</strong> The angle between the sun and the vertical zenith (straight up). The zenith angle is simply <code>90° − Solar Altitude</code>. At solar noon when the sun reaches its peak altitude of 65°, the zenith angle is 25°.</li>
+				<li><strong class="text-ink font-medium">Solar Noon:</strong> The exact moment when the sun transits the celestial meridian and reaches its highest elevation of the day. This is the moment when shadows are at their shortest and point true North (in the Northern Hemisphere) or true South (in the Southern Hemisphere).</li>
+			</ul>
 
 			<h3 class="mt-10 text-display-sm text-ink">Azimuth and elevation — reading the sky</h3>
 			<p class="mt-3 leading-7">

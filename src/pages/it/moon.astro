@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Bussola Lunare Online — Direzione della Luna e Azimut in Tempo Reale"
+	description="Trova la direzione esatta della luna in tempo reale su una bussola a 360°. Azimut lunare, altezza sopra l'orizzonte e rotta precisa dalla tua posizione."
+	path="/it/moon/"
+	keywords="direzione della luna bussola online, bussola lunare, azimut della luna, dov'è la luna adesso, localizzatore luna"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">bussola lunare & ricerca direzione</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Trova la luna sulla bussola in tempo reale.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					Una bussola digitale con azimut ed elevazione della luna tracciati direttamente sul quadrante. Orienta lo smartphone e guarda dritto verso la luna — di giorno e di notte.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">come leggerla</p>
+				<p class="text-sm text-body leading-6">
+					Il punto orbitale blu indica la rotta della luna. Ruota il dispositivo fino a far coincidere l'orientamento con il marker blu per puntare verso la luna.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altitudine e visibilità</p>
+				<p class="text-sm text-body leading-6">
+					Se l'altitudine è positiva (&gt;0°), la luna è sopra l'orizzonte e visibile nel cielo. Se negativa (&lt;0°), si trova attualmente sotto l'orizzonte locale.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">giorno e notte</p>
+				<p class="text-sm text-body leading-6">
+					La luna è spesso presente in cielo anche in pieno giorno. Questa bussola ti aiuta a individuarla facilmente nonostante la luce diurna.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">la bussola lunare online</p>
+			<h2 class="mt-3 text-display-lg text-ink">Come trovare la direzione della luna con la bussola online</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Sia che tu stia preparando una sessione di fotografia notturna, seguendo i cicli lunari o semplicemente curioso di sapere dove sia la luna, questa <strong>bussola lunare online</strong> calcola le coordinate celesti e visualizza l'azimut orizzontale sul quadrante.
+			</p>
+			<p class="mt-4 leading-7">
+				In astronomia, la posizione della luna è espressa da due coordinate: <strong>l'azimut</strong> (la direzione in gradi in senso orario rispetto al Nord Vero: 0° Nord, 90° Est, 180° Sud e 270° Ovest) e <strong>l'elevazione o altezza</strong> (l'angolo in gradi sopra l'orizzonte da 0° fino a 90° allo zenit).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Perché la direzione della luna cambia ogni giorno?</h3>
+			<p class="mt-3 leading-7">
+				Mentre il sole segue un percorso solare prevedibile a orari simili, la luna orbita attorno alla Terra in 27,3 giorni. A causa di questo moto orbitale, la luna sorge e tramonta circa <strong>50 minuti più tardi ogni giorno</strong>, variando l'azimut ogni notte.
+			</p>
+			<p class="mt-4 leading-7">
+				In base alla fase lunare (Luna Nuova, Primo Quarto, Luna Piena o Ultimo Quarto), la luna può sorgere a mezzogiorno, al tramonto, a mezzanotte o all'alba. Questo strumento ricalcola continuamente la posizione per la tua posizione GPS.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Applicazioni pratiche</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Fotografia notturna e paesaggistica</h4>
+					<p class="text-sm text-body leading-6">
+						Posiziona il treppiede in anticipo per immortalare il sorgere della luna dietro monumenti o profili montuosi.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Escursioni notturne e orientamento</h4>
+					<p class="text-sm text-body leading-6">
+						La luna fornisce illuminazione naturale. Conoscere la sua direzione aiuta a mantenere i riferimenti quando i segnavia non sono visibili.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Osservazione diurna della luna</h4>
+					<p class="text-sm text-body leading-6">
+						Trovare la luna nel cielo azzurro brillante può essere difficile a occhio nudo. Allinea la bussola sul punto blu e guarda nella direzione dell'elevazione indicata.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Consigli di calibrazione</h3>
+			<p class="mt-3 leading-7">
+				Tieni il telefono in piano, orizzontale al terreno, ed evita interferenze metalliche. Se l'indicazione oscilla, descrivi una figura a otto con il telefono per calibrare il sensore.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

@@ -6,10 +6,10 @@ import RelatedTools from '../components/RelatedTools.astro';
 ---
 
 <Layout
-	title="Qibla Finder Online — Direction to Kaaba from My Location"
-	description="Online compass for Qibla — find the direction to the Kaaba from my location. Quibla finder with great-circle bearing and distance to Mecca, computed privately in your browser."
+	title="Qibla Finder Online — Direction to Kaaba & Distance to Mecca"
+	description="Online compass for Qibla — find the exact direction to the Kaaba from your location. Real-time compass degrees, great-circle bearing, and distance to Mecca in km and miles."
 	path="/qibla/"
-	keywords="online compass for qibla, quibla finder online compass, online compass kabba to find north from my location, qibla direction, direction to kaaba, find qibla from my location"
+	keywords="online compass for qibla, direction to kaaba from my location, distance to mecca from my location, qibla direction compass degrees, find qibla from my location, quibla finder online compass, kaaba direction compass, qibla degrees from my location"
 >
 	<PageHero
 		eyebrow="qibla finder"
@@ -126,6 +126,125 @@ import RelatedTools from '../components/RelatedTools.astro';
 				distance. Wherever the question is "find qibla from my location", this page answers it —
 				privately, precisely, and for free.
 			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Qibla direction compass degrees & distance for major cities</h3>
+			<p class="mt-3 leading-7">
+				Below is a reference guide showing the great-circle Qibla bearing in compass degrees, cardinal direction, and approximate distance to the Holy Kaaba in Mecca (21.4225° N, 39.8262° E) from key cities worldwide:
+			</p>
+
+			<div class="mt-6 overflow-x-auto rounded-lg border border-hairline bg-surface">
+				<table class="w-full text-left text-sm">
+					<thead class="border-b border-hairline bg-canvas/60 text-xs font-mono uppercase tracking-wider text-mute">
+						<tr>
+							<th class="px-4 py-3 font-medium">City</th>
+							<th class="px-4 py-3 font-medium">Qibla Bearing</th>
+							<th class="px-4 py-3 font-medium">Direction</th>
+							<th class="px-4 py-3 font-medium">Distance (km)</th>
+							<th class="px-4 py-3 font-medium">Distance (mi)</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-hairline font-mono text-body">
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">London, UK</td>
+							<td class="px-4 py-2.5 text-link">119°</td>
+							<td class="px-4 py-2.5">ESE</td>
+							<td class="px-4 py-2.5">4,790 km</td>
+							<td class="px-4 py-2.5">2,976 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Paris, France</td>
+							<td class="px-4 py-2.5 text-link">119°</td>
+							<td class="px-4 py-2.5">ESE</td>
+							<td class="px-4 py-2.5">4,430 km</td>
+							<td class="px-4 py-2.5">2,753 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Berlin, Germany</td>
+							<td class="px-4 py-2.5 text-link">135°</td>
+							<td class="px-4 py-2.5">SE</td>
+							<td class="px-4 py-2.5">4,120 km</td>
+							<td class="px-4 py-2.5">2,560 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Istanbul, Turkey</td>
+							<td class="px-4 py-2.5 text-link">153°</td>
+							<td class="px-4 py-2.5">SSE</td>
+							<td class="px-4 py-2.5">2,420 km</td>
+							<td class="px-4 py-2.5">1,504 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Cairo, Egypt</td>
+							<td class="px-4 py-2.5 text-link">136°</td>
+							<td class="px-4 py-2.5">SE</td>
+							<td class="px-4 py-2.5">1,290 km</td>
+							<td class="px-4 py-2.5">802 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Dubai, UAE</td>
+							<td class="px-4 py-2.5 text-link">260°</td>
+							<td class="px-4 py-2.5">W</td>
+							<td class="px-4 py-2.5">1,650 km</td>
+							<td class="px-4 py-2.5">1,025 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Karachi, Pakistan</td>
+							<td class="px-4 py-2.5 text-link">274°</td>
+							<td class="px-4 py-2.5">W</td>
+							<td class="px-4 py-2.5">2,820 km</td>
+							<td class="px-4 py-2.5">1,752 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Jakarta, Indonesia</td>
+							<td class="px-4 py-2.5 text-link">295°</td>
+							<td class="px-4 py-2.5">WNW</td>
+							<td class="px-4 py-2.5">7,920 km</td>
+							<td class="px-4 py-2.5">4,921 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Singapore</td>
+							<td class="px-4 py-2.5 text-link">293°</td>
+							<td class="px-4 py-2.5">WNW</td>
+							<td class="px-4 py-2.5">7,330 km</td>
+							<td class="px-4 py-2.5">4,555 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">New York, USA</td>
+							<td class="px-4 py-2.5 text-link">58°</td>
+							<td class="px-4 py-2.5">ENE</td>
+							<td class="px-4 py-2.5">10,300 km</td>
+							<td class="px-4 py-2.5">6,400 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Toronto, Canada</td>
+							<td class="px-4 py-2.5 text-link">55°</td>
+							<td class="px-4 py-2.5">NE</td>
+							<td class="px-4 py-2.5">10,240 km</td>
+							<td class="px-4 py-2.5">6,363 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Los Angeles, USA</td>
+							<td class="px-4 py-2.5 text-link">24°</td>
+							<td class="px-4 py-2.5">NNE</td>
+							<td class="px-4 py-2.5">13,400 km</td>
+							<td class="px-4 py-2.5">8,326 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Sydney, Australia</td>
+							<td class="px-4 py-2.5 text-link">277°</td>
+							<td class="px-4 py-2.5">W</td>
+							<td class="px-4 py-2.5">12,790 km</td>
+							<td class="px-4 py-2.5">7,947 mi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">Tokyo, Japan</td>
+							<td class="px-4 py-2.5 text-link">293°</td>
+							<td class="px-4 py-2.5">WNW</td>
+							<td class="px-4 py-2.5">9,480 km</td>
+							<td class="px-4 py-2.5">5,891 mi</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</section>
 

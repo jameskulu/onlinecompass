@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Bússola Lunar Online — Direção da Lua e Azimute em Tempo Real"
+	description="Descubra a direção exata da lua agora mesmo no mostrador da bússola em 360°. Azimute lunar em tempo real, elevação sobre o horizonte e rumo a partir da sua localização."
+	path="/pt/moon/"
+	keywords="direção da lua bússola online, bússola lunar, azimute da lua, onde está a lua agora, localizador de lua"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">bússola lunar e localizador de direção</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Encontre a lua na bússola ao vivo.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					Uma bússola digital com azimute e elevação lunar calculados em tempo real diretamente no mostrador. Aponte seu celular e olhe na direção exata da lua — de dia ou de noite.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">como interpretar</p>
+				<p class="text-sm text-body leading-6">
+					O marcador orbital azul mostra o rumo da bússola em direção à lua. Gire o corpo até o topo do celular alinhar com o marcador azul.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altitude e visibilidade</p>
+				<p class="text-sm text-body leading-6">
+					Se a altitude for positiva (&gt;0°), a lua está sobre o horizonte visível no céu. Se for negativa (&lt;0°), encontra-se abaixo do horizonte local.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">dia e noite</p>
+				<p class="text-sm text-body leading-6">
+					A lua está frequentemente no céu em pleno dia. Esta bússola permite localizá-la mesmo quando o brilho do sol dificulta a visualização.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">a bússola da lua online</p>
+			<h2 class="mt-3 text-display-lg text-ink">Como achar a direção da lua com uma bússola online</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Seja para fotografia noturna de paisagens, acompanhamento de fases lunares ou curiosidade astronômica, esta <strong>bússola lunar online</strong> calcula as coordenadas celestes exatas e projeta o azimute horizontal no mostrador.
+			</p>
+			<p class="mt-4 leading-7">
+				Na astronomia, a posição da lua é mensurada por duas coordenadas horizontais: <strong>azimute</strong> (a direção em graus no sentido horário a partir do Norte Verdadeiro: 0° Norte, 90° Leste, 180° Sul e 270° Oeste) e <strong>elevação / altitude</strong> (a altura angular em graus acima do horizonte: 0° na linha do horizonte até 90° no zênite).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Por que a direção da lua muda diariamente?</h3>
+			<p class="mt-3 leading-7">
+				Enquanto o sol segue uma rotina diária regular, a lua orbita a Terra a cada 27,3 dias. Por causa desse movimento orbital, a lua nasce e se põe cerca de <strong>50 minutos mais tarde a cada dia</strong>, passando por um azimute diferente a cada noite.
+			</p>
+			<p class="mt-4 leading-7">
+				Dependendo da fase lunar (Lua Nova, Quarto Crescente, Lua Cheia ou Quarto Minguante), ela pode nascer ao meio-dia, no pôr do sol, à meia-noite ou ao amanhecer. Esta ferramenta recalcula as efemérides continuamente para o seu ponto GPS.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Usos frequentes</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Astrofotografia e paisagens</h4>
+					<p class="text-sm text-body leading-6">
+						Posicione tripés com precisão prévia para enquadrar o nascer da lua atrás de monumentos ou serras.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Trilhas noturnas e orientação ao ar livre</h4>
+					<p class="text-sm text-body leading-6">
+						O luar oferece iluminação ambiente natural. Saber a trajetória da lua serve como ótimo guia de apoio na escuridão.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Identificação da lua durante o dia</h4>
+					<p class="text-sm text-body leading-6">
+						Achar a lua no céu azul claro pode ser difícil a olho nu. Alinhe a bússola com o marcador azul e olhe no ângulo de elevação indicado.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Dicas para melhor precisão</h3>
+			<p class="mt-3 leading-7">
+				Mantenha o telefone plano e afaste-se de superfícies metálicas e computadores. Caso a agulha oscile, mova o smartphone em formato de oito para recalibrar o magnetômetro.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

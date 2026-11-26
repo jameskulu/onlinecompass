@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Brújula Lunar en Línea — Dirección de la Luna y Azimut Lunar en Vivo"
+	description="Encuentra la dirección exacta de la luna ahora mismo en un dial de brújula de 360° en vivo. Azimut lunar en tiempo real, elevación sobre el horizonte y rumbo desde tu ubicación."
+	path="/es/moon/"
+	keywords="dirección de la luna brújula en vivo, brújula dirección luna, brújula lunar en línea, dónde está la luna ahora, azimut lunar, localizador de luna"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">brújula lunar y buscador de dirección</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Encuentra la luna en la brújula en vivo.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					Una brújula digital interactiva con azimut y elevación lunar calculados en tiempo real sobre el dial. Apunta tu teléfono y mira directamente hacia la luna — de día o de noche.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">cómo leerlo</p>
+				<p class="text-sm text-body leading-6">
+					El marcador azul en la órbita muestra el rumbo de la luna en la brújula. Gira tu cuerpo hasta que la orientación de tu teléfono coincida con el marcador azul para mirarla de frente.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altitud y visibilidad</p>
+				<p class="text-sm text-body leading-6">
+					Si la elevación es positiva (&gt;0°), la luna está sobre el horizonte y es visible en el cielo. Si es negativa (&lt;0°), se encuentra actualmente bajo tu horizonte local.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">funciona de día y de noche</p>
+				<p class="text-sm text-body leading-6">
+					La luna está frecuentemente en el cielo durante el día. Esta brújula te permite ubicarla con precisión incluso cuando la luz solar directa dificulta verla a simple vista.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">la brújula lunar en línea</p>
+			<h2 class="mt-3 text-display-lg text-ink">Cómo encontrar la dirección de la luna con la brújula en línea</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Ya sea que estés planificando fotografía nocturna de paisajes, siguiendo ciclos lunares o sientas curiosidad por saber dónde está la luna ahora mismo, esta <strong>brújula lunar en línea</strong> calcula las coordenadas celestes precisas y proyecta su azimut horizontal en tu dial.
+			</p>
+			<p class="mt-4 leading-7">
+				En astronomía, la posición de la luna se define con dos coordenadas horizontales: <strong>azimut</strong> (el ángulo en grados en el sentido de las agujas del reloj desde el Norte Verdadero: 0° Norte, 90° Este, 180° Sur y 270° Oeste) y <strong>altitud o elevación</strong> (la altura angular en grados sobre el horizonte: de 0° a 90° en el cenit vertical).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">¿Por qué cambia la dirección de la luna cada día?</h3>
+			<p class="mt-3 leading-7">
+				A diferencia del sol, que sale y se pone en horarios relativamente constantes cada semana, la luna orbita alrededor de la Tierra cada 27.3 días. Por este movimiento orbital, la luna sale y se pone aproximadamente <strong>50 minutos más tarde cada día</strong>, recorriendo un azimut distinto cada noche.
+			</p>
+			<p class="mt-4 leading-7">
+				Según la fase lunar (Luna Nueva, Cuarto Creciente, Luna Llena o Cuarto Menguante), la luna puede salir al mediodía, al atardecer, a medianoche o al amanecer. Esta herramienta recalcula continuamente las efemérides lunares para tus coordenadas GPS locales.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Usos prácticos de la brújula de dirección lunar</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Fotografía de paisajes y astrofotografía</h4>
+					<p class="text-sm text-body leading-6">
+						Alinea trípodes con antelación para capturar la salida de la luna detrás de montañas, monumentos o rascacielos. Al conocer el azimut exacto de antemano, no te perderás el instante justo.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Senderismo nocturno y orientación</h4>
+					<p class="text-sm text-body leading-6">
+						La luna proporciona iluminación natural en la naturaleza. Conocer su dirección angular te ayuda a orientarte cuando no hay puntos de referencia visuales en la oscuridad.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Localización de la luna diurna</h4>
+					<p class="text-sm text-body leading-6">
+						Encontrar una luna en cuarto creciente en un cielo azul brillante puede ser difícil a simple vista. Orienta la brújula hacia el marcador azul y mira a lo largo del ángulo de elevación para divisarla al instante.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Consejos para máxima precisión</h3>
+			<p class="mt-3 leading-7">
+				Sostén tu teléfono plano paralelo al suelo y aléjate de objetos metálicos, portátiles o soportes magnéticos del coche. Si la brújula oscila, calibra el sensor trazando un ocho suave en el aire. Activa el permiso de ubicación para que los cálculos astronómicos utilicen tu latitud y longitud exactas.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

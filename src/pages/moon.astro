@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SunMoonCompass from '../components/SunMoonCompass.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+
+<Layout
+	title="Moon Compass Online — Live Moon Direction & Lunar Azimuth"
+	description="Find the exact moon direction right now on a live 360° compass dial. Real-time lunar azimuth, moon altitude above horizon, and moon compass bearing from your location."
+	path="/moon/"
+	keywords="moon direction live compass, moon direction compass live, moon direction compass, compass moon direction, moon compass online, moon location compass, where is the moon right now, moon locator compass, lunar azimuth"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">moon compass & direction finder</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">Find the moon on the live compass.</h1>
+				<p class="mt-4 text-body-lg text-body">
+					A live digital compass with real-time lunar azimuth and elevation plotted directly onto the dial. Point your phone and look right toward the moon — day or night.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">how to read it</p>
+				<p class="text-sm text-body leading-6">
+					The blue orbital marker shows the live compass bearing of the moon. Turn your body until your phone's heading matches the blue marker to look straight at the moon.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altitude & visibility</p>
+				<p class="text-sm text-body leading-6">
+					If the moon's altitude is positive (&gt;0°), it is above the horizon and visible in the sky. If negative (&lt;0°), the moon is currently below your local horizon.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">works day and night</p>
+				<p class="text-sm text-body leading-6">
+					The moon is frequently in the sky during broad daylight. This live moon direction compass lets you spot faint daylight moons even when washed out by sunlight or haze.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">the live moon compass tool</p>
+			<h2 class="mt-3 text-display-lg text-ink">How to find the moon's direction with an online compass</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				Whether you are planning night sky photography, tracking lunar cycles, or simply curious where the moon is right now, this <strong>moon compass online</strong> tracks the moon's precise celestial coordinates and projects its horizontal azimuth directly onto your compass dial.
+			</p>
+			<p class="mt-4 leading-7">
+				Astronomers measure the moon's location in the sky using two horizontal coordinates: <strong>azimuth</strong> (the compass direction in degrees clockwise from true north: 0° is North, 90° East, 180° South, and 270° West) and <strong>altitude / elevation</strong> (the angular height in degrees above the horizon: 0° at the horizon to 90° directly overhead at the zenith).
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Why does the moon's direction change every day?</h3>
+			<p class="mt-3 leading-7">
+				While the sun rises in the east and sets in the west at roughly the same time every day, the moon revolves around the Earth once every 27.3 days. Because of this orbital motion, the moon rises and sets roughly <strong>50 minutes later each day</strong> and sweeps through a different compass azimuth each night.
+			</p>
+			<p class="mt-4 leading-7">
+				Depending on the moon phase (New Moon, First Quarter, Full Moon, or Third Quarter), the moon may be rising at noon, sunset, midnight, or dawn. This tool recalculates the lunar ephemeris continuously for your exact GPS coordinates, so your heading and bearing are always synchronized with reality.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Popular uses for a live moon direction compass</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Landscape & Astrophotography</h4>
+					<p class="text-sm text-body leading-6">
+						Align camera tripods in advance of moonrise behind monuments, mountain ridges, or city skylines. By checking the lunar azimuth before dusk, you know exactly where the moon will emerge.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Night Hiking & Wilderness Orientation</h4>
+					<p class="text-sm text-body leading-6">
+						The moon provides natural ambient illumination. Understanding its direction helps you orient yourself when trail markers are not visible in the dark.
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">Daylight Moon Spotting</h4>
+					<p class="text-sm text-body leading-6">
+						Finding the crescent or gibbous moon against bright blue skies can be tricky with the naked eye. Align the compass with the blue marker and look along the elevation angle to spot it instantly.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">How to get the most accurate moon heading</h3>
+			<p class="mt-3 leading-7">
+				Hold your phone parallel to the ground and step away from large metallic objects, laptops, and magnetic car dashboards. If the needle wanders, calibrate your phone's magnetometer by tracing a slow figure-eight motion in the air. For the highest precision, enable location access so the astronomical equations use your exact latitude and longitude.
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>

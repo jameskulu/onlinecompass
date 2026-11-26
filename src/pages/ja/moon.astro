@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMoonCompass from '../../components/SunMoonCompass.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<Layout
+	title="月の方位コンパス オンライン — リアルタイムの月の方角と方位角"
+	description="リアルタイムの360°コンパスで今すぐ正確な月の方向を確認。現在地からの月の方位角、水平線からの高度、方角をリアルタイム表示。"
+	path="/ja/moon/"
+	keywords="月の方向 コンパス, 月の方位角, 月 どこ コンパス, オンライン 月 コンパス, 月の位置 リアルタイム"
+>
+	<!-- ─── Hero ───────────────────────────────────────────── -->
+	<section class="relative overflow-hidden">
+		<div class="mesh-gradient" aria-hidden="true"></div>
+		<div class="relative flex flex-col items-center justify-center px-4 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12">
+			<SunMoonCompass />
+			<div class="mt-10 max-w-2xl text-center md:mt-14">
+				<p class="eyebrow">月の方位コンパス & 方向ファインダー</p>
+				<h1 class="mt-4 text-display-lg text-ink md:text-[40px] md:leading-[48px]">ライブコンパスで月の位置を見つける。</h1>
+				<p class="mt-4 text-body-lg text-body">
+					月のリアルタイム方位角と高度角をコンパス盤上に直接プロット。スマートフォンをかざすだけで、昼夜を問わず月の方角を正確に確認できます。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<section class="border-y border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">見方・読み方</p>
+				<p class="text-sm text-body leading-6">
+					軌道上の青いマーカーが月の現在の方位を示します。スマートフォンの向きが青いマーカーと重なるまで体を回転させると、正面に月があります。
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">高度と可視性</p>
+				<p class="text-sm text-body leading-6">
+					高度角がプラス（&gt;0°）の場合、月は水平線の上にあり空に見えます。マイナス（&lt;0°）の場合、現在は水平線の下に位置しています。
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">昼夜を問わず活用</p>
+				<p class="text-sm text-body leading-6">
+					月は日中も空に出ていることが多くあります。太陽光で薄く見える昼間の月も、このコンパスを使えばすぐに見つけられます。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── Editorial Guide Section ────────────────────────── -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow">オンライン月コンパス</p>
+			<h2 class="mt-3 text-display-lg text-ink">オンラインコンパスで月の方向を確認する方法</h2>
+
+			<p class="mt-6 text-body-lg text-body">
+				夜景や星空の写真撮影、月の満ち欠けの観察、または「今、月はどの方角にあるのか」を知りたいとき、この<strong>オンライン月コンパス</strong>は月の精密な天体位置を計算し、水平方位角をコンパス上に可視化します。
+			</p>
+			<p class="mt-4 leading-7">
+				天文学では、月の空の位置を2つの水平座標で測定します。<strong>方位角（Azimuth）</strong>（真北から時計回りの角度：北 0°、東 90°、南 180°、西 270°）と、<strong>高度角（Altitude / Elevation）</strong>（水平面からの仰角：地平線 0°、天頂 90°）です。
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">なぜ月の方向は毎日変わるのか？</h3>
+			<p class="mt-3 leading-7">
+				太陽が毎日ほぼ一定のリズムで昇り沈むのに対し、月は約27.3日かけて地球を公転しています。この公転軌道運動により、月の出と月の入りは毎日約<strong>50分ずつ遅れ</strong>、夜ごとに通る方位角も大きく変わります。
+			</p>
+			<p class="mt-4 leading-7">
+				月相（新月、上弦の月、満月、下弦の月）に応じて、月が昇る時刻は正午、夕暮れ、真夜中、または夜明けとなります。このツールはお使いの端末の現在地座標に基づいて常に正確な天体暦を再計算します。
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">活用シーン</h3>
+			<div class="mt-6 space-y-4">
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">風景写真・天体撮影</h4>
+					<p class="text-sm text-body leading-6">
+						山並みやランドマークから昇る月を事前に構図を決めて撮影するために、三脚の向きを事前に正確に合わせられます。
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">夜間のアウトドア・ナビゲーション</h4>
+					<p class="text-sm text-body leading-6">
+						月明かりは自然の照明です。月の方角を把握しておくことで、街灯のない場所でも大まかな方位の目安になります。
+					</p>
+				</div>
+				<div class="card-soft p-5">
+					<h4 class="text-sm font-semibold text-ink mb-1">昼間の月探し</h4>
+					<p class="text-sm text-body leading-6">
+						青空の中で見失いやすい半月や三日月も、コンパスを青いマーカーに向けて高度角の方向に視線を向ければ瞬時に見つけ出せます。
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">高精度で測定するためのポイント</h3>
+			<p class="mt-3 leading-7">
+				スマートフォンを水平に持ち、パソコンや金属テーブルなどの磁気干渉源から離れてください。方角がずれる場合は、スマートフォンを空中でゆっくりと「8の字」に動かしてセンサーを再調整してください。
+			</p>
+		</div>
+	</section>
+
+	<RelatedTools current="/moon/" />
+</Layout>
