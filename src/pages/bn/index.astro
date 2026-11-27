@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "প্রধান উদ্দেশ্য",
-		"geometryCompass": "কাগজে জ্যামিতিক বৃত্ত আঁকা, কোণ দ্বিখণ্ডিত করা এবং ইউক্লিডীয় রেখাংশ পরিমাপ",
-		"digitalCompass": "রিয়েল-টাইম অ্যাজিমুথ কোণ, মূল দিক এবং পৃথিবীর সাপেক্ষে কৌণিক অবস্থান পরিমাপ"
-	},
-	{
-		"feature": "পরিমাপের একক",
-		"geometryCompass": "বৃত্ত নির্মাণের জন্য ব্যাসার্ধের দৈর্ঘ্য (সেমি, ইঞ্চি) এবং চাপের রেডিয়ান",
-		"digitalCompass": "ধারাবাহিক ৩৬০° ডিগ্রি (০.০° থেকে ৩৫৯.৯°), কৌণিক মিল এবং ১৬-বিন্দুর কম্পাস রোজ"
-	},
-	{
-		"feature": "গাণিতিক ভিত্তি",
-		"geometryCompass": "ইউক্লিডীয় সমতল জ্যামিতি (কাঁটাকম্পাস ও স্কেলের অঙ্কন, পিথাগোরাসের উপপাদ্য)",
-		"digitalCompass": "গোলকীয় ত্রিকোণমিতি (অয়লার রোটেশন ম্যাট্রিক্স, WGS84 জিওডেসি এবং গ্রেট সার্কেল নেভিগেশন)"
-	},
-	{
-		"feature": "রেফারেন্স ফ্রেম",
-		"geometryCompass": "স্থানীয় ২D সমতল (কার্তেসীয় x, y স্থানাঙ্ক)",
-		"digitalCompass": "সার্বজনীন ৩D ভৌগোলিক কাঠামো (প্রকৃত উত্তর, চৌম্বক উত্তর এবং মাধ্যাকর্ষণ ভেক্টর)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "অনলাইন কম্পাস দিয়ে আমি কোন দিকে মুখ করে আছি?",
-		"a": "আপনি কোন দিকে মুখ করে আছেন তা দেখতে ফোনটি অনুভূমিকভাবে সমতল করে ধরুন এবং কম্পাস ডায়ালের ওপরের অংশে তাকান। বড় সংখ্যাটি ডিগ্রিতে (০° থেকে ৩৬০°) আপনার সঠিক কোণ দেখায় এবং ইংরেজি অক্ষর দিক নির্দেশ করে: ০° উত্তর (N), ৯০° পূর্ব (E), ১৮০° দক্ষিণ (S), এবং ২৭০° পশ্চিম (W)। ডায়ালে ৪৫° দেখালে আপনি উত্তর-পূর্ব (NE) এবং ২২৫° দেখালে দক্ষিণ-পশ্চিম (SW) মুখী আছেন।"
+		q: 'অনলাইন কম্পাস দিয়ে আমি কোন দিকে মুখ করে আছি?',
+		a: 'ফোনটি হাতের তালুতে সমতল করে ধরুন এবং কম্পাস ডায়ালের ওপরের অংশে তাকান। বড় সংখ্যাটি ডিগ্রিতে (০° থেকে ৩৫৯°) আপনার সঠিক কোণ দেখায় এবং ইংরেজি অক্ষর (N, NE, E, SE, S, SW, W, NW) দিক নির্দেশ করে।',
 	},
 	{
-		"q": "অনলাইন কম্পাস: উত্তর দিক কোথায় এবং আমার উত্তর দিক কোনটি?",
-		"a": "এই অনলাইন কম্পাসে লাল তীরের ডগাটি সর্বদা প্রকৃত উত্তরকে (০°/৩৬০°) নির্দেশ করে। ফোনটি হাতের তালুতে সমতল করে রাখুন। লাল ডগাটি যেদিকে নির্দেশ করছে সেটাই আপনার অবস্থান থেকে উত্তর দিক। লাল সুচটি সোজা সামনের দিকে নির্দেশ করলে আপনি উত্তরমুখী আছেন।"
+		q: 'উত্তর দিক কোথায় এবং কীভাবে খুঁজে পাব?',
+		a: 'কম্পাসের লাল সুচটি সর্বদা উত্তর দিককে (ডায়ালের শীর্ষে ০°/৩৬০°) নির্দেশ করে। "প্রকৃত উত্তর" মোড চালু করলে এটি ভৌগোলিক ও চৌম্বকীয় বিচ্যুতি সমন্বয় করে মানচিত্রের সাথে পুরোপুরি মিলে যায়।',
 	},
 	{
-		"q": "কম্পাসে আমার অভিমুখ এবং দিক কোন দিকে দেখাচ্ছে?",
-		"a": "আপনার ফোনের ওপরের কিনারা আপনার দেখার অভিমুখ (অ্যাজিমুথ) নির্ধারণ করে। আপনি ঘুরলে কম্পাস রিংটি ওপরের সূচকের নিচে মসৃণভাবে ঘুরে মূল দিক (N, NE, E, SE, S, SW, W, NW) এবং ৩৬০ ডিগ্রি মান রিয়েল-টাইমে প্রদর্শন করে।"
+		q: 'পূর্ব, পশ্চিম, উত্তর ও দক্ষিণ দিক কীভাবে নির্ধারিত হয়?',
+		a: '৩৬০ ডিগ্রি বৃত্তে: উত্তর ০°, পূর্ব ৯০° (উত্তরের ডান দিকে), দক্ষিণ ১৮০° (ঠিক পেছনে) এবং পশ্চিম ২৭০° (বামে)। দিনের বেলা সূর্য সাধারণত পূর্ব দিকে ওঠে এবং পশ্চিম দিকে অস্ত যায়।',
 	},
 	{
-		"q": "অনলাইন কম্পাস কীভাবে ব্যবহার করবেন?",
-		"a": "ব্যবহার করা খুব সহজ: (১) ফোনের ব্রাউজারে (Safari, Chrome, Firefox) trueonlinecompass.com খুলুন। (২) \"লাইভ কম্পাস চালু করুন\"-এ ট্যাপ করে সেন্সর ও লোকেশনের অনুমতি দিন। (৩) ফোনটি সমতল করে ধাতব বস্তু থেকে দূরে রাখুন। (৪) ঘুরুন; ৩৬০ ডিগ্রি ডায়াল ৬০fps গতিতে ঘুরে দিক এবং জিপিএস স্থানাঙ্ক দেখাবে।"
+		q: 'স্মার্টফোনে অনলাইন কম্পাস কীভাবে ব্যবহার করবেন?',
+		a: 'ফোনের ব্রাউজারে এই পৃষ্ঠাটি খুলুন, "লাইভ কম্পাস চালু করুন"-এ ট্যাপ করে সেন্সরের অনুমতি দিন এবং ফোনটি সমতল রাখুন। সুচটি কাঁপলে বাতাসে ইংরেজি ৪ বা ৮ অক্ষরের মতো ঘুরিয়ে ক্যালিব্রেট করুন।',
 	},
 	{
-		"q": "আমি কি আমার ফোনকে কম্পাস হিসেবে ব্যবহার করতে পারি?",
-		"a": "হ্যাঁ। প্রায় সব আধুনিক স্মার্টফোনে ৩-অক্ষের MEMS ম্যাগনেটোমিটার (চৌম্বকীয় সেন্সর), অ্যাক্সিলেরোমিটার এবং জাইরোস্কোপ থাকে। আমাদের ওয়েব কম্পাস কোনো অ্যাপ ডাউনলোড ছাড়াই সরাসরি ব্রাউজারে এই সেন্সরগুলো পড়ে কাজ করে।"
+		q: 'আমি কি আমার ফোনকে কম্পাস হিসেবে ব্যবহার করতে পারি?',
+		a: 'হ্যাঁ। প্রায় সব আধুনিক স্মার্টফোনে ৩-অক্ষের ম্যাগনেটোমিটার এবং মোশন সেন্সর থাকে। কোনো অ্যাপ ইনস্টল না করেই ব্রাউজারের মাধ্যমে সরাসরি এই কম্পাস কাজ করে।',
 	},
 	{
-		"q": "আমার ফোন কি বলতে পারে আমি কোন দিকে মুখ করে আছি?",
-		"a": "হ্যাঁ। সেন্সর ফিউশন অ্যালগরিদম পৃথিবীর চৌম্বক ক্ষেত্র ও মাধ্যাকর্ষণ সংকেত বিশ্লেষণ করে ০.১ ডিগ্রি সূক্ষ্মতায় আপনার মুখ করা দিক নির্ধারণ করে দেয়।"
+		q: 'চৌম্বকীয় উত্তর ও প্রকৃত উত্তরের মধ্যে পার্থক্য কী?',
+		a: 'চৌম্বক উত্তর হলো পৃথিবীর চৌম্বকীয় মেরুর দিক; আর প্রকৃত উত্তর হলো পৃথিবীর ভৌগোলিক উত্তর মেরু। এই দুইয়ের মধ্যকার কোণকে চৌম্বকীয় বিচ্যুতি বলা হয়, যা আমাদের কম্পাস স্বয়ংক্রিয়ভাবে সমন্বয় করে।',
 	},
 	{
-		"q": "গুগলে আমার কম্পাস কোথায় পাব (Google Maps ও Chrome)?",
-		"a": "Google Maps অ্যাপে মানচিত্র ঘোরালে ওপরের ডান কোণে লাল-সাদা একটি ছোট্ট কম্পাস কাঁটা দেখা যায়; ট্যাপ করলে মানচিত্র উত্তরে স্থির হয়। Google Chrome-এ কোনো বিল্ট-ইন ফুল-স্ক্রিন কম্পাস নেই; Chrome ব্রাউজারে trueonlinecompass.com খুলে স্পিরিট লেভেলসহ সম্পূর্ণ ৩৬০ ডিগ্রি কম্পাস ব্যবহার করতে পারেন।"
+		q: 'কেন অবস্থানের অনুমতি চাওয়া হয়?',
+		a: 'আপনার অবস্থানে সঠিক চৌম্বকীয় বিচ্যুতি, কিবলার দিক এবং সূর্যের অবস্থান হিসাব করার জন্য অবস্থানের অনুমতি প্রয়োজন। এটি সম্পূর্ণ ঐচ্ছিক এবং সমস্ত হিসাব আপনার ফোনেই সম্পন্ন হয়।',
 	},
 	{
-		"q": "আমার ফোনে কম্পাস কোথায় থাকে এবং কীভাবে দেখা যায়?",
-		"a": "আইফোনে অ্যাপলের নিজস্ব \"Compass\" অ্যাপ রয়েছে বা Safari-তে এই সাইটটি খুলুন। অ্যান্ড্রয়েডে Chrome-এ এই সাইটটি খুলুন বা প্রস্তুতকারকের কম্পাস টুল ব্যবহার করুন। মূল সেন্সরটি ফোনের মাদারবোর্ডে লাগানো একটি ক্ষুদ্র MEMS চিপ।"
+		q: 'আমার অবস্থান কি সংরক্ষণ বা শেয়ার করা হয়?',
+		a: 'না। আমরা কোনো ট্র্যাকার বা সার্ভার ডেটাবেস ব্যবহার করি না। সমস্ত সেন্সর ও জিপিএস ডেটা আপনার ব্রাউজারেই প্রক্রিয়াজাত হয় এবং ট্যাব বন্ধ করলে মুছে যায়।',
 	},
-	{
-		"q": "কোন কোন মোবাইল ফোনে কম্পাস সেন্সর থাকে?",
-		"a": "অ্যাপলের সমস্ত আইফোন (iPhone 3GS থেকে iPhone 16 / Pro পর্যন্ত) এবং স্যামসাং গ্যালাক্সি, গুগল পিক্সেল, শাওমি, মটোরোলা ইত্যাদি প্রায় সব মিড-রেঞ্জ ও ফ্ল্যাগশিপ অ্যান্ড্রয়েড ফোনে ম্যাগনেটোমিটার সেন্সর থাকে।"
-	},
-	{
-		"q": "অনলাইন কম্পাস ছাড়া কীভাবে দিক চিনবেন?",
-		"a": "প্রাকৃতিক নিয়মে দিক চেনা যায়: (১) সূর্য ও ছায়া: সূর্য পূর্ব দিকে ওঠে এবং দুপুরে দক্ষিণে (উত্তর গোলার্ধে) অবস্থান করে পশ্চিমে অস্ত যায়। মাটিতে পোঁতা কাঠির ছায়া পশ্চিম থেকে পূর্বে সরে যায়। (২) কাঁটাযুক্ত ঘড়ির নিয়ম: ঘণ্টার কাঁটাকে সূর্যের দিকে তাক করুন; ঘণ্টার কাঁটা ও ১২টার ঠিক মাঝখানের দিকটি দক্ষিণ। (৩) রাতের তারা: সপ্তর্ষিমণ্ডলের সাহায্য নিয়ে ধ্রুবতারা (Polaris) চিহ্নিত করুন যা ঠিক উত্তর দিক নির্দেশ করে। (৪) সান পজিশন টুল: আমাদের ওয়েবসাইটে সূর্যের অবস্থান দেখে দিক জানুন।"
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "লন্ডন, যুক্তরাজ্য",
-		"value": "≈ +০.২° পূর্ব",
-		"impact": "মানচিত্রে সামান্য বিচ্যুতি"
-	},
-	{
-		"place": "নিউ ইয়র্ক, যুক্তরাষ্ট্র",
-		"value": "≈ −১২.৮° পশ্চিম",
-		"impact": "উচ্চ: প্রতি কিলোমিটারে ২২৫ মিটার বিচ্যুতি"
-	},
-	{
-		"place": "লস অ্যাঞ্জেলেস, যুক্তরাষ্ট্র",
-		"value": "≈ +১১.৬° পূর্ব",
-		"impact": "উচ্চ: প্রতি কিলোমিটারে ২০৫ মিটার বিচ্যুতি"
-	},
-	{
-		"place": "সিডনি, অস্ট্রেলিয়া",
-		"value": "≈ +১২.৫° পূর্ব",
-		"impact": "পূর্ব দিকে স্পষ্ট কৌণিক বিচ্যুতি"
-	},
-	{
-		"place": "কেপ টাউন, দক্ষিণ আফ্রিকা",
-		"value": "≈ −২৫.৪° পশ্চিম",
-		"impact": "চরম: প্রতি কিলোমিটারে ৪৫০ মিটার বিচ্যুতি"
-	},
-	{
-		"place": "টোকিও, জাপান",
-		"value": "≈ −৮.২° পশ্চিম",
-		"impact": "নিয়মিত পশ্চিমমুখী সংশোধন আবশ্যক"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "০.০°",
-		"name": "উত্তর (North)",
-		"quadrant": "প্রধান দিক"
-	},
-	{
-		"point": "NNE",
-		"deg": "২২.৫°",
-		"name": "উত্তর-উত্তরপূর্ব",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "NE",
-		"deg": "৪৫.০°",
-		"name": "উত্তর-পূর্ব (ঈশান)",
-		"quadrant": "আন্তঃদিক"
-	},
-	{
-		"point": "ENE",
-		"deg": "৬৭.৫°",
-		"name": "পূর্ব-উত্তরপূর্ব",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "E",
-		"deg": "৯০.০°",
-		"name": "পূর্ব (East)",
-		"quadrant": "প্রধান দিক"
-	},
-	{
-		"point": "ESE",
-		"deg": "১১২.৫°",
-		"name": "পূর্ব-দক্ষিণপূর্ব",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "SE",
-		"deg": "১৩৫.০°",
-		"name": "দক্ষিণ-পূর্ব (অগ্নি)",
-		"quadrant": "আন্তঃদিক"
-	},
-	{
-		"point": "SSE",
-		"deg": "১৫৭.৫°",
-		"name": "দক্ষিণ-দক্ষিণপূর্ব",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "S",
-		"deg": "১৮০.০°",
-		"name": "দক্ষিণ (South)",
-		"quadrant": "প্রধান দিক"
-	},
-	{
-		"point": "SSW",
-		"deg": "২০২.৫°",
-		"name": "দক্ষিণ-দক্ষিণপশ্চিম",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "SW",
-		"deg": "২২৫.০°",
-		"name": "দক্ষিণ-পশ্চিম (নৈঋত)",
-		"quadrant": "আন্তঃদিক"
-	},
-	{
-		"point": "WSW",
-		"deg": "২৪৭.৫°",
-		"name": "পশ্চিম-দক্ষিণপশ্চিম",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "W",
-		"deg": "২৭০.০°",
-		"name": "পশ্চিম (West)",
-		"quadrant": "প্রধান দিক"
-	},
-	{
-		"point": "WNW",
-		"deg": "২৯২.৫°",
-		"name": "পশ্চিম-উত্তরপশ্চিম",
-		"quadrant": "মধ্যবর্তী দিক"
-	},
-	{
-		"point": "NW",
-		"deg": "৩১৫.০°",
-		"name": "উত্তর-পশ্চিম (বায়ু)",
-		"quadrant": "আন্তঃদিক"
-	},
-	{
-		"point": "NNW",
-		"deg": "৩৩৭.৫°",
-		"name": "উত্তর-উত্তরপশ্চিম",
-		"quadrant": "মধ্যবর্তী দিক"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "ব্রাউজার মেমস কম্পাস (সেন্সর ফিউশন)",
-		"operatingPrinciple": "৩-অক্ষের হল ইফেক্ট ম্যাগনেটোমিটার, ক্যাপাসিটিভ অ্যাক্সিলেরোমিটার ও জাইরো সমন্বয়",
-		"accuracy": "±১.০° থেকে ±২.৫° (টিল্ট সমন্বিত এবং ডব্লিউএমএম বিচ্যুতি সংশোধিত)",
-		"advantages": "কোনো অ্যাপ ডাউনলোড লাগে না, মানচিত্রের সাথে অটো-অ্যালাইন, নাইট মোড হাড, কিবলা ও জিপিএস",
-		"limitations": "ম্যাগনেটোমিটার হার্ডওয়্যার চিপ আবশ্যক; নিকটবর্তী ধাতু ও চুম্বকের প্রতি সংবেদনশীল"
-	},
-	{
-		"tech": "চিরাচরিত তরলযুক্ত চৌম্বক কম্পাস",
-		"operatingPrinciple": "তরল ক্যাপসুলে ভাসমান চুম্বকায়িত স্টিলের কাঁটা যা ভূ-চৌম্বকীয় বলরেখা অনুসরণ করে",
-		"accuracy": "±২.০° থেকে ±৫.০° (তরলের ঘনত্ব এবং হাত কতটা সমান্তরাল তার ওপর নির্ভরশীল)",
-		"advantages": "কোনো ব্যাটারির প্রয়োজন হয় না, সফটওয়্যার বা ইলেকট্রনিক্স ত্রুটিমুক্ত",
-		"limitations": "শুধুমাত্র চৌম্বক উত্তর দেখায়; ম্যানুয়াল হিসাব লাগে; উঁচুতে বুদবুদ সৃষ্টি হতে পারে"
-	},
-	{
-		"tech": "স্যাটেলাইট জিপিএস কিনেমেটিক কম্পাস (COG)",
-		"operatingPrinciple": "মাইক্রোওয়েভ ক্যারিয়ার ডপলার শিফট ও ক্রমান্বয়িক গ্লোবাল পজিশনিং স্যাটেলাইট ভেক্টর",
-		"accuracy": "±০.৫° থেকে ±১.০° (ঘণ্টায় ৩ কিমির বেশি অবিরাম গতিশীল থাকলে)",
-		"advantages": "জাহাজের লোহার বডি, গাড়ির ফ্রেম বা মাটির লোহার খনিজ দ্বারা একেবারেই প্রভাবিত হয় না",
-		"limitations": "স্থির অবস্থায় সম্পূর্ণ অকার্যকর; টানেল বা ঘন জঙ্গলে স্যাটেলাইট সংকেত হারিয়ে যায়"
-	},
-	{
-		"tech": "মেরিন ও এভিয়েশন জাইরোকম্পাস",
-		"operatingPrinciple": "পৃথিবীর ঘূর্ণন অক্ষের সাথে লকিং সুবিধাযুক্ত বৈদ্যুতিক উচ্চগতির জাইরো প্রিসেশন",
-		"accuracy": "±০.১° থেকে ±০.৩° (পরম ভৌগোলিক প্রকৃত উত্তরের রেফারেন্স)",
-		"advantages": "লোহার তৈরি যুদ্ধজাহাজেও কোনো চৌম্বকীয় বিচ্যুতি ছাড়াই সরাসরি প্রকৃত উত্তর প্রদর্শন করে",
-		"limitations": "অত্যন্ত ভারী ও ব্যয়বহুল, নিরবচ্ছিন্ন উচ্চ বিদ্যুৎ শক্তি প্রয়োজন এবং স্থিতিশীল হতে সময় নেয়"
-	}
 ];
 ---
 
 <Layout
 	path="/bn/"
-	title="উত্তর দিক কোন দিকে? অনলাইন কম্পাস (সরাসরি সঠিক উত্তর দিক)"
-	description="আপনার বর্তমান অবস্থান থেকে উত্তর দিক কোথায় তা এখনই জানুন। কোনো অ্যাপ ইনস্টল ছাড়াই ব্রাউজারে বিনামূল্যে সঠিক ও নির্ভুল ডিজিটাল অনলাইন কম্পাস।"
-	keywords="উত্তর দিক কোন দিকে, উত্তর দিক নির্ণয়, অনলাইন কম্পাস, দিক নির্ণয় কম্পাস, ডিজিটাল কম্পাস ফ্রি, কম্পাস অনলাইন, সঠিক উত্তর দিক"
+	title="অনলাইন কম্পাস — উত্তর দিক নির্ণয় করার ফ্রি ডিজিটাল কম্পাস"
+	description="আপনার অবস্থান থেকে সঠিক উত্তর দিক জানার জন্য ফ্রি অনলাইন কম্পাস। রিয়েল-টাইমে সত্য উত্তর ও চৌম্বকীয় উত্তর, কিবলা দিক এবং সূর্যের অবস্থান।"
+	keywords="অনলাইন কম্পাস, ডিজিটাল কম্পাস, উত্তর দিক কোথায়, কিবলা কম্পাস, দিক নির্ণয়, ফ্রি কম্পাস"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">বিনামূল্যে · গোপনীয় · ইনস্টল ছাড়াই</div>
+				<div class="badge mx-auto">ফ্রি · সুরক্ষিত · কোনো ইনস্টলেশন নেই</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					উত্তর দিক কোন দিকে? লাইভ অনলাইন কম্পাস যা সঠিক উত্তর দেখায়
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">শুধু চৌম্বকীয় নয়, প্রকৃত উত্তর নির্দেশকারী ডিজিটাল কম্পাস।</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					স্বয়ংক্রিয় বিচ্যুতি সংশোধন, GPS কো-অর্ডিনেট, কিবলা দিক এবং সূর্যের অবস্থান সহ বাস্তব সময়ের ডিভাইস হেডিং — সব আপনার ব্রাউজারে। ইনস্টল করার কিছু নেই, কিছুই আপলোড হয় না।
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">স্বয়ংক্রিয় বিচ্যুতি সংশোধন, জিপিএস স্থানাঙ্ক, কিবলার দিক এবং সূর্যের অবস্থান — সবই আপনার ব্রাউজারে লাইভ।</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">উত্তর দিক জেনে নিন</a>
-					<a href="#compass" class="btn-secondary">ফুল-স্ক্রিন কম্পাস খুলুন</a>
+					<a href="/bn/location/" class="btn-primary">আমার অবস্থান</a>
+					<a href="#about" class="btn-secondary">কীভাবে কাজ করে</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
-				<p class="eyebrow mb-2">প্রকৃত বনাম চৌম্বক উত্তর</p>
+				<p class="eyebrow mb-2">প্রকৃত উত্তর বনাম চৌম্বক উত্তর</p>
 				<p class="text-sm text-body leading-6">
-					মার্কিন NOAA / BGS-এর ওয়ার্ল্ড ম্যাগনেটিক মডেল (WMM) থেকে তাৎক্ষণিক বিচ্যুতি হিসাব করা হয় যাতে আপনার দিক পৃথিবীর যেকোনো মানচিত্রের সাথে হুবহু মিলে যায়।
-				</p>
-			</div>
-			<div class="p-4">
-				<p class="eyebrow mb-2">১০০% অন-ডিভাইস গোপনীয়তা</p>
-				<p class="text-sm text-body leading-6">
-					সমস্ত সেন্সর ফিউশন, ম্যাগনেটোমিটার ক্যালিব্রেশন ও জিওডেটিক গণনা আপনার ডিভাইসের জাভাস্ক্রিপ্ট ইঞ্জিনে চলে। কোনো অ্যাকাউন্ট বা সার্ভার ট্র্যাকিং নেই।
+					ওয়ার্ল্ড ম্যাগনেটিক মডেল ব্যবহার করে স্বয়ংক্রিয়ভাবে বিচ্যুতি নির্ণয় করা হয় — এক নজরে দুটি দিকই দেখুন।
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">অফলাইন প্রোগ্রেসিভ ওয়েব অ্যাপ</p>
+				<p class="eyebrow mb-2">নিরাপদ ও ব্যক্তিগত</p>
 				<p class="text-sm text-body leading-6">
-					সার্ভিস ওয়ার্কারের মাধ্যমে হোম স্ক্রিনে ইনস্টল করা যায়। কম্পাস, ওয়াটার লেভেল এবং কোঅর্ডিনেট ক্যালকুলেটর কোনো ইন্টারনেট ছাড়াই পাহাড়-জঙ্গলে কাজ করে।
+					সমস্ত সেন্সর প্রসেসিং আপনার ফোনেই ঘটে। কোনো অ্যাকাউন্ট নেই এবং কোনো তথ্য সার্ভারে পাঠানো হয় না।
+				</p>
+			</div>
+			<div class="p-4">
+				<p class="eyebrow mb-2">সব ব্রাউজারে কার্যকর</p>
+				<p class="text-sm text-body leading-6">
+					iOS ও Android-এ Chrome, Safari এবং Firefox-এর সাথে সম্পূর্ণ সামঞ্জস্যপূর্ণ।
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">তাৎক্ষণিক দিক নির্ণয়</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					আমার বর্তমান অবস্থান থেকে উত্তর দিক কোন দিকে?
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>সরাসরি উত্তর:</strong> আপনার বর্তমান অবস্থান থেকে এখনই উত্তর দিক জানতে ফোনটি হাতের তালুতে সম্পূর্ণ সোজা এবং অনুভূমিকভাবে ধরুন। ওপরের কম্পাস ডায়ালটি লক্ষ্য করুন: যখন কাঁটাটি সোজা ওপরের <strong class="text-ink font-semibold">0° (N)</strong> নির্দেশ করবে, তখন আপনার ফোনটি <strong class="text-ink font-semibold">সঠিক ভূ-তাত্ত্বিক উত্তরের (True North)</strong> দিকে মুখ করে আছে। ডায়ালে <strong class="text-ink font-semibold">90° (E)</strong> দেখালে আপনি পূর্ব দিকে মুখ করে আছেন এবং উত্তর দিক ঠিক আপনার বাম পাশে।
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">১. তাৎক্ষণিক সেন্সর শনাক্তকরণ</p>
-						<h3 class="text-base font-semibold text-ink mb-2">জিপিএস এবং ম্যাগনেটোমিটার</h3>
-						<p class="text-sm text-body leading-6">
-							আপনার ফোনের অভ্যন্তরীণ ৩-অক্ষীয় ম্যাগনেটোমিটার ও জিপিএস কোনো অ্যাপ ডাউনলোড ছাড়াই রিয়েল-টাইমে নিখুঁত দিক গণনা করে।
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">২. আসল বনাম চৌম্বক উত্তর</p>
-						<h3 class="text-base font-semibold text-ink mb-2">সঠিক কোণ সংশোধন</h3>
-						<p class="text-sm text-body leading-6">
-							সাধারণ কম্পাসের কাঁটা চৌম্বক উত্তরের দিকে নির্দেশ করে যা প্রায় ২০° পর্যন্ত ভুল হতে পারে। আমাদের কম্পাস সঠিক ভৌগোলیک উত্তর দেখায়।
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">৩. আপনার মুখ কোন দিকে</p>
-						<h3 class="text-base font-semibold text-ink mb-2">আমি কোন দিকে মুখ করে আছি?</h3>
-						<p class="text-sm text-body leading-6">
-							ডায়ালের ওপরের সংখ্যাটি আপনার বর্তমান কোণ নির্দেশ করে: 0° উত্তর, 90° পূর্ব, 180° দক্ষিণ এবং 270° পশ্চিম।
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">নির্দেশিকা: আমি কোন দিকে মুখ করে আছি? →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">আপনার বাড়ির অভিমুখ বা দিক নির্ণয় করুন →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">ফোনের কম্পাস ক্যালিব্রেশন ও ত্রুটি দূর করার উপায় →</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">গণিত ও জ্যামিতি</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					কম্পাসের জ্যামিতি ও গণিত: ৩৬০ ডিগ্রির পূর্ণ বৃত্ত
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					কম্পাসে কেন ৩৬০ ডিগ্রি থাকে এবং বৃত্তের জ্যামিতি কীভাবে দিকদর্শনের সাথে যুক্ত? অ্যাজিমুথ, বিপরীত দিক (ব্যাক-বিয়ারিং) ও ত্রিকোণমিতিক গণনা সম্পর্কে জানুন।
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">১. ৩৬০ ডিগ্রি বৃত্তের জ্যামিতি</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							একটি পূর্ণ ঘূর্ণন ৩৬০ ডিগ্রি বৃত্ত তৈরি করে। প্রাচীন ব্যাবিলনীয়দের ষাটমূলক পদ্ধতি থেকে এটি এসেছে, কারণ ৩৬০-এর মোট ২৪টি পূর্ণসংখ্যার ভাজক রয়েছে যা কোনো ভগ্নাংশ ছাড়াই বৃত্তকে ৪টি চতুর্ভাগ ও ৮টি মূল ভাগে ভাগ করতে পারে।
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">২. কম্পাস ডিগ্রি বনাম রেডিয়ান</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							নেভিগেশনে ডিগ্রি (০°–৩৬০°) পড়া হলেও কম্পিউটার ইঞ্জিনগুলো রেডিয়ানে হিসাব করে। রূপান্তর সূত্র: রেডিয়ান = ডিগ্রি × (π / ১৮০°)।
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">৩. জ্যামিতিক কাঁটাকম্পাস বনাম দিকদর্শী কম্পাস</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							বাংলায় বৃত্ত আঁকার যন্ত্রকে কাঁটাকম্পাস বা বৃত্তচাপ কম্পাস বলে এবং দিক নির্দেশকারী যন্ত্রকে দিকদর্শী কম্পাস বলে। তবে উভয় যন্ত্রই বৃত্তের একই জ্যামিতিক নীতি মেনে চলে। জ্যামিতিক চিত্র আঁকা, কোণের স্কেচ তৈরি বা যেকোনো ধরণের ছবি আঁকার জন্য আপনি কোনো অ্যাপ ইনস্টল না করেই সরাসরি ব্রাউজারে <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> ব্যবহার করতে পারেন:
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">জ্যামিতিক কাঁটাকম্পাস ও ডিজিটাল দিকদর্শী কম্পাসের তুলনা</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">বৈশিষ্ট্য</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">জ্যামিতিক কাঁটাকম্পাস (অঙ্কন)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">ডিজিটাল অনলাইন কম্পাস (দিক)</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">বিপরীত দিক (Back-Bearing) নির্ণয়ের গাণিতিক হিসাব</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						যাত্রাপথ থেকে ঠিক একই পথে ফিরে আসার নিয়ম:
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						উদাহরণ: আপনি যদি ০৪৫° (উত্তর-পূর্ব) কোণে যান, তবে ফিরে আসার দিক হবে ০৪৫° + ১৮০° = ২২৫° (দক্ষিণ-পশ্চিম)।
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">কিবলা নামাজের দিক</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					কিবলার অনলাইন কম্পাস: মক্কার কাবা শরিফের সঠিক দিক নির্ণয়
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					আপনার বর্তমান জিপিএস অবস্থান থেকে মক্কার কাবা শরিফের দিক প্রকৃত উত্তরের সাথে সমন্বয় করে নিখুঁতভাবে জানুন।
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">কিবলার অ্যাজিমুথের জিওডেটিক গণনা</h3>
-						<p class="text-sm text-body leading-6">
-							কিবলা হলো আপনার অবস্থান থেকে মক্কা শরিফের (২১° ২৫′ ২১″ উত্তর, ৩৯° ৪৯′ ৩৪″ পূর্ব) গ্রেট সার্কেল বা স্বল্পতম বৃত্তীয় দূরত্ব যা গোলকীয় ত্রিকোণমিতি দ্বারা নির্ণীত হয়:
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							গ্রেট সার্কেল সূত্রটি পৃথিবীর বক্রতা বিবেচনা করে কাবা শরিফের সরাসরি সংক্ষিপ্ততম দূরত্ব প্রদান করে।
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">মক্কার দিকে মুখ করার সহজ ধাপ</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>ব্রাউজারে জিপিএস লোকেশনের অনুমতি দিন।</li>
-								<li>ফোনটি হাতের তালুতে সমতল করে রাখুন।</li>
-								<li>কম্পাস ডায়ালে পান্না-সবুজ রঙের কাবা শরিফের প্রতীকটি খুঁজুন।</li>
-								<li>কম্পাসের কাঁটাটি সবুজ প্রতীকের সাথে না মেলা পর্যন্ত শরীর ঘোরান।</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/bn/qibla/" class="text-link text-xs font-semibold hover:underline">মক্কা শরিফের দূরত্বের বিবরণসহ কিবলা পেজ খুলুন →</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">ব্রাউজার সামঞ্জস্য</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					গুগল ক্রোম ও মোবাইল ব্রাউজারে অনলাইন কম্পাস
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					অনেকে গুগলে কম্পাস অনুসন্ধান করেন। Google Maps গাড়ি চালানোর সময় দিক দেখালেও স্পিরিট লেভেলসহ কোনো স্বাধীন ৩৬০ ডিগ্রি কম্পাস প্রদান করে না।
-				</p>
-				<p class="mt-4 text-body leading-7">
-					আমাদের অনলাইন কম্পাস Google Chrome, Android, iPhone Safari, Firefox এবং Samsung Internet-এ তাৎক্ষণিকভাবে কাজ করে।
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">অ্যান্ড্রয়েডে Google Chrome</h3>
-						<p class="text-xs text-body leading-5">
-							W3C DeviceOrientation API-এর মাধ্যমে মোশন সেন্সরে সরাসরি সংযোগ। শুধু "Allow" চাপুন।
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">আইফোনে Apple Safari</h3>
-						<p class="text-xs text-body leading-5">
-							অ্যাপ ইনস্টল ছাড়াই webkitCompassHeading সমর্থনের মাধ্যমে নিখুঁত প্রকৃত উত্তর দিক পাওয়া যায়।
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Google Maps-এর সাথে যাচাই</h3>
-						<p class="text-xs text-body leading-5">
-							গুগল স্যাটেলাইট মানচিত্র এবং রাস্তার দিকের সাথে মিলিয়ে আপনার অবস্থান যাচাই করুন।
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">সম্পূর্ণ নেভিগেশন স্যুট</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				আটটি পেশাদার জিওডেটিক ইউটিলিটি। একটি একক প্ল্যাটফর্ম।
+			<p class="eyebrow">টুলস</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				একটি কম্পাস, আপনার প্রয়োজনীয় সব পরিমাপ।
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				প্রতিটি টুল কোনো বাহ্যিক এপিআই নির্ভরতা ছাড়া অত্যন্ত কম ল্যাটেন্সিতে সরাসরি ব্রাউজারে পেশাদার নির্ভুলতার সাথে কাজ করার জন্য অপ্টিমাইজ করা।
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				দিকনির্ণয়ের জন্য প্রতিটি বিশেষ টুল আলাদা পৃষ্ঠায় এবং আপনার ফোনেই স্থানীয়ভাবে কার্যকর।
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">কম্পাস</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">ডিজিটাল কম্পাস</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							মসৃণ কাঁটা অ্যানিমেশন, রিয়েল-টাইম ডিগ্রি প্রদর্শন, ১৬টি কার্ডিনাল পয়েন্ট, টিল্ট সমন্বয় ও প্রকৃত উত্তর পরিবর্তনের একক সুইচ সহ ৩৬০° কম্পাস।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">কম্পাস চালু করুন →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">কম্পাস</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">লাইভ অভিমুখ</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						মসৃণ সুচ, চৌম্বক ও প্রকৃত উত্তর এবং লাইভ নির্ভুলতা নির্দেশকসহ ৩৬০° কম্পাস ডায়াল।
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/bn/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">ইনক্লিনোমিটার</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">স্পিরিট বাবল লেভেল</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							সার্কুলার বুলস-আই এবং টিউবুলার লেভেল যা পিচ, রোল, কম্পাউন্ড অ্যাঙ্গেল ও ঢালের শতাংশ পরিমাপ করে তুলনামূলক শূন্য ও হ্যাপটিক ভাইব্রেশন সহ।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">লেভেল চালু করুন →</span>
+				<a href="/bn/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">অবস্থান</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">জিপিএস স্থানাঙ্ক</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						অক্ষাংশ, দ্রাঘিমাংশ, উচ্চতা ও নির্ভুলতা দশমিক, DMS এবং UTM ফরম্যাটে জানুন।
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/bn/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">গতি ও উচ্চতা</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">জিপিএস স্পিডোমিটার</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							স্যাটেলাইট ডপলার শিফটের মাধ্যমে নিখুঁত গতি নির্ণয়, ইউনিট রূপান্তর (km/h, mph, knots, m/s), ডব্লিউজিএস৮৪ উচ্চতা ও ট্রিপ ওডোমিটার।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">স্পিডোমিটার চালু করুন →</span>
+				<a href="/bn/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">কিবলা</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">কাবার দিক</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						আপনার ভৌগোলিক স্থানাঙ্ক থেকে পবিত্র মক্কার কাবার সঠিক কোণ ও দূরত্ব নির্ণয় করুন।
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/bn/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">নেভিগেশন</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">কোর্স ও বেয়ারিং ক্যালকুলেটর</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							গ্রেট-সার্কেল সম্মুখ কোণ, বিপরীত দিক এবং হ্যাভারসাইন দূরত্ব হিসাবের সাথে দশমিক ডিগ্রি, ডিএমএস, ইউটিএম ও প্লাস কোডের বহুমুখী রূপান্তর।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">ক্যালকুলেটর খুলুন →</span>
+				<a href="/bn/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">বিয়ারিং</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">বিয়ারিং ক্যালকুলেটর</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						হাইকিং ও নেভিগেশনের জন্য দুটি বিন্দুর মধ্যে গ্রেট-সার্কেল দূরত্ব ও দিক গণনা করুন।
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/bn/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">অবস্থান</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">জিপিএস স্থানাঙ্ক</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							উচ্চমানের নির্ভুল অক্ষাংশ, দ্রাঘিমাংশ, সমুদ্রপৃষ্ঠ থেকে উচ্চতা ও অনুভূমিক নির্ভুলতার পরিধি; একক ক্লিকে কপি ও সরাসরি মানচিত্রে দেখার সুবিধা।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">স্থানাঙ্ক দেখুন →</span>
+				<a href="/bn/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">সূর্য</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">সূর্যের অবস্থান</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						বর্তমান সৌর অ্যাজিমুথ, উচ্চতা কোণ, সূর্যোদয় ও সূর্যাস্তের সঠিক সময়।
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/bn/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">কিবলা</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">মক্কার কিবলা দিক</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							মক্কার কাবা শরীফের দিকে উপ-ডিগ্রি সঠিকতায় গ্রেট-সার্কেল দিক কোণ, কিমি ও নটিক্যাল মাইলে দূরত্ব এবং কম্পাস রিমের উপর ভিজ্যুয়াল মার্কার।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">কিবলা খুঁজুন →</span>
+				<a href="/bn/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">সূর্য ও চাঁদ</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">সূর্য ও চাঁদের দিক</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						দিন ও রাতে সহজে দিক নির্ণয় করতে ডায়ালে সূর্য ও চাঁদের অবস্থান একসাথে দেখুন।
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/bn/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">জ্যোতির্বিজ্ঞান</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">সূর্যের অবস্থান</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							রিয়েল-টাইম সৌর আজিমুথ, উচ্চতা কোণ, সূর্যোদয়/সূর্যাস্ত ও দুপুর বেলার সময় যা স্থাপত্য আলো, ফটোগ্রাফি ও সোলার প্যানেল বসাতে অপরিহার্য।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">সূর্যের অবস্থান দেখুন →</span>
+				<a href="/bn/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">লেভেল</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">বাবল লেভেল</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						পিচ ও রোল কোণ সহ পৃষ্ঠের সমতলতা পরিমাপের জন্য ডিজিটাল স্পিরিট লেভেল।
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/bn/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">মহাকাশীয়</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">সূর্য ও চাঁদ কম্পাস</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							কম্পাস ডায়ালের চারপাশে সূর্য ও চাঁদের সরাসরি অবস্থান প্রজেকশন যা দিন ও রাতে মহাকাশীয় পর্যবেক্ষণ ও ভিজ্যুয়াল নেভিগেশনে সাহায্য করে।
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">সেলিস্টিয়াল কম্পাস খুলুন →</span>
+				<a href="/bn/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">স্পিডোমিটার</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">জিপিএস স্পিডোমিটার</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						স্যাটেলাইট গতি, উচ্চতা ও চলাচলের দিক (km/h, mph, knot পরিমাপে)।
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						কোনো রেজিস্ট্রেশন বা ট্র্যাকিং নেই। সমস্ত গণনা ব্রাউজারে প্রক্রিয়াকৃত হয় এবং ট্যাব বন্ধ করলে মুছে যায়।
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">সেন্সর পদার্থবিদ্যা ও কম্পিউটার বিজ্ঞান</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					ব্রাউজার-ভিত্তিক সেন্সর ফিউশনের নেপথ্যের প্রকৌশল
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					অনেকেই ভাবেন ফোনের কম্পাস কেবল একটি সাধারণ ডিজিটাল কাঁটা যা চুম্বকে প্রতিক্রিয়া জানায়। প্রকৃতপক্ষে একটি হাতের গ্লাসের স্ক্রিনে কাঁপুনিহীন ও মসৃণ ৩৬০ ডিগ্রি দিক নির্দেশনা তৈরি করা আধুনিক ইলেকট্রনিক ও এরোস্পেস ইঞ্জিনিয়ারিংয়ের অন্যতম শীর্ষ সাফল্য।
-				</p>
-				<p class="mt-4 text-body leading-7">
-					মোবাইলে এই সাইটটি খুললে আমাদের সফটওয়্যার সরাসরি ডব্লিউথ্রিসি (W3C)-র DeviceOrientationEvent এবং DeviceMotionEvent এপিআই-এর সাথে সংযোগ স্থাপন করে সিলিকনে খোদাই করা ৩টি মাইক্রো-ইলেক্ট্রো-মেকানিক্যাল সিস্টেম (MEMS) সক্রিয় করে:
-				</p>
+			<p class="eyebrow">কীভাবে কাজ করে</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">সর্বোচ্চ নির্ভুলতার জন্য নির্মিত।</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				আপনার ফোনের ম্যাগনেটোমিটার, জাইরোস্কোপ ও অ্যাক্সিলেরোমিটার থেকে পাওয়া ডেটা ওয়ার্ল্ড ম্যাগনেটিক মডেলের সাথে সমন্বয় করে দিক নির্ধারণ করা হয়।
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">১. ট্রাইঅ্যাক্সিয়াল ম্যাগনেটোমিটার (ফ্লাক্স সেন্সর)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							হল ইফেক্ট বা অ্যানাইসোট্রপিক ম্যাগনেটোরিজিস্ট্যান্স (AMR) প্রযুক্তিতে তিনটি পরস্পর লম্ব অক্ষে (X, Y, Z) চারপাশের চৌম্বকীয় ফ্লাক্স ঘনত্ব মাইক্রোটেসলা (µT) এককে মাপে। পৃথিবীর চৌম্বক ক্ষেত্র ৩০ থেকে ৬০ µT-এর মতো অত্যন্ত দুর্বল হওয়ায় এটি বৈদ্যুতিক শব্দ দ্বারা সহজেই প্রভাবিত হয়।
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">২. ট্রাইঅ্যাক্সিয়াল ক্যাপাসিটিভ অ্যাক্সিলেরোমিটার (মহাকর্ষীয় রেফারেন্স)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							ক্ষুদ্রাতিক্ষুদ্র স্প্রিং-এ ঝুলন্ত পলিসিলিকন ভর পৃথিবীর মাধ্যাকর্ষণ টানে (1g ≈ 9.80665 m/s²) সামান্য বিচ্যুত হয়। স্থির প্লেটের সাথে ক্যাপাসিট্যান্স পরিবর্তন পরিমাপ করে এটি উলম্ব নিম্নদিক নির্ধারণ করে পিচ (β) ও রোল (γ) কোণ তৈরি করে।
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">৩. ট্রাইঅ্যাক্সিয়াল ভাইব্রেটরি জাইরোস্কোপ (কৌণিক বেগ)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							কম্পনরত সিলিকন রিং ঘোরানোর সময় করিওলিস বলের সম্মুখীন হয়, যা ঘূর্ণন বেগের (rad/s) সমানুপাতিক ভোল্টেজ সংকেত তৈরি করে। এটি চৌম্বকীয় বিভ্রান্তি থেকে সম্পূর্ণ মুক্ত হলেও সময়ের সাথে সামান্য ড্রিফট হয়।
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">সেন্সর ফিউশন</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						গতি ও চৌম্বকীয় সেন্সরের সমন্বয়ে রিয়েল-টাইম ফিল্টারিংয়ের মাধ্যমে সুচের কম্পন প্রতিরোধ করা হয়।
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">গাণিতিক সমাধান: রিয়েল-টাইম ত্রিমাত্রিক টিল্ট ক্ষতিপূরণ</h3>
-				<p class="mt-3 text-body leading-7">
-					একটি সাধারণ কাঁটা কেবল অনুভূমিক রাখলেই কাজ করে; ফোন কাত করলে মহাকর্ষের টানে কাঁটা নিচে হেলে পড়ে ভুল দেখায়। ডিজিটাল কম্পাস একে <strong>অয়লার অ্যাঙ্গেল রোটেশন ম্যাট্রিক্সের</strong> মাধ্যমে গাণিতিকভাবে সংশোধন করে।
-				</p>
-				<p class="mt-4 text-body leading-7">
-					অ্যাক্সিলেরোমিটার থেকে প্রাপ্ত পিচ (θ) ও রোল (φ) কোণ ব্যবহার করে ম্যাগনেটোমিটারের কাঁচা ত্রিমাত্রিক মান (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) গাণিতিকভাবে অনুভূমিক তলে প্রজেক্ট করা হয়:
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// অনুভূমিক ক্ষেত্র ভেক্টর প্রজেকশন ম্যাট্রিক্স</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// ডিগ্রিতে রূপান্তরিত ক্যালিব্রেটেড দিক</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">প্রকৃত উত্তর সমন্বয়</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ভৌগোলিক অবস্থান অনুযায়ী চৌম্বকীয় বিচ্যুতি যোগ করে মানচিত্রের সাথে শতভাগ নিখুঁত উত্তর দিক দেখানো হয়।
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					অবশেষে সফটওয়্যারটি একটি ধারাবাহিক <strong>স্ফেরিক্যাল লিনিয়ার ইন্টারপোলেশন (SLERP) এবং লো-পাস ফিল্টার</strong> প্রয়োগ করে। এটি হাতের কাঁপুনি ও কম্পন দূর করে সেকেন্ডে ৬০ ফ্রেমের নিখুঁত মসৃণ গতিতে কাঁটাকে ঘোরায়।
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">সম্পূর্ণ স্থানীয় প্রসেসিং</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						আপনার স্থানাঙ্ক, কিবলার দিক ও সূর্যের গণনা সম্পূর্ণ ব্রাউজারে হয়। কোনো ডেটা সার্ভারে যায় না।
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">মানচিত্রবিদ্যা ও ভূগণিত</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					প্রকৃত উত্তর বনাম চৌম্বক উত্তর: মানচিত্র নেভিগেশনের জ্যামিতি
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					আউটডোর ট্র্যাকিংয়ে সবচেয়ে মারাত্মক ভুল ধারণা হলো ভাবা যে কম্পাসের কাঁটা সরাসরি মানচিত্রের ওপরের দিক নির্দেশ করে। এটি ঠিক নয়। তিনটি উত্তরের পার্থক্য না বোঝাই পাহাড়ি পথে পথভ্রষ্ট হওয়ার প্রধান কারণ।
+				<p class="eyebrow text-center">ফ্রি ডিজিটাল কম্পাস</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">অনলাইন কম্পাস কী?</h2>
+				<p class="mt-6 text-body-lg text-body">
+					<strong>অনলাইন কম্পাস</strong> হলো একটি ডিজিটাল নেভিগেশন টুল যা কোনো অ্যাপ ইনস্টল ছাড়াই সরাসরি আপনার ওয়েব ব্রাউজারে চলে। এটি স্মার্টফোনের অভ্যন্তরীণ সেন্সর ব্যবহার করে আপনার দেখার দিক ডিগ্রিতে দেখায়, মূল দিকগুলো শনাক্ত করে এবং সত্য উত্তর ও চৌম্বকীয় উত্তরের পার্থক্য সমন্বয় করে।
 				</p>
+				<p class="mt-4 text-body leading-7">
+					অ্যানালগ কম্পাসের মতো কাঁপুনির সমস্যা ছাড়াই এটি সেন্সর ফিউশনের সাহায্যে যেকোনো পরিস্থিতিতে স্থির এবং নির্ভরযোগ্য ফলাফল প্রদান করে।
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">ভৌগোলিক</p>
-						<h3 class="text-base font-semibold text-ink">প্রকৃত উত্তর (TN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">পৃথিবীর ঘূর্ণন অক্ষের নির্দিষ্ট ভৌগোলিক উত্তর মেরু। সমস্ত দ্রাঘিমারেখা এখানে মেলে। মানচিত্র, জিপিএস ও জমি জরিপের মূল মানদণ্ড।</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">ভূ-চৌম্বকীয়</p>
-						<h3 class="text-base font-semibold text-ink">চৌম্বক উত্তর (MN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">আর্কটিকের যে বিন্দুতে চৌম্বক বলরেখা উল্লম্বভাবে পৃথিবীর কোরে ঢোকে। তরল কোরের নড়াচড়ায় এটি বছরে ৪০-৫৫ কিমি স্থান পরিবর্তন করে।</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">প্রক্ষেপিত</p>
-						<h3 class="text-base font-semibold text-ink">গ্রিড উত্তর (GN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">সমতল মানচিত্রে টানা উল্লম্ব রেখা (যেমন UTM প্রজেকশন)। গোলাকার পৃথিবীর কারণে এটি প্রকৃত উত্তর থেকে সামান্য বিচ্যুত হয়।</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">জ্যামিতিক কম্পাস বনাম দিকনির্ণয়</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						জ্যামিতিতে বৃত্ত আঁকার জন্য কাঁটাকম্পাস ব্যবহৃত হয়, আর নেভিগেশনে দিক ঠিক করতে দিকদর্শন কম্পাস ব্যবহৃত হয়। এখানে আপনি দুটি বিন্দুর মধ্যে দূরত্ব ও কোণও গণনা করতে পারবেন।
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">নামাজের জন্য কিবলা ফাইন্ডার</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						নামাজের সঠিক দিক জানতে বর্তমান অবস্থান থেকে পবিত্র মক্কার কাবার কোণ এবং কিলোমিটার দূরত্ব নিখুঁতভাবে হিসাব করে।
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">চৌম্বক বিচ্যুতি বা ডেক্লিনেশনের হিসাব নিয়ম</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">আপনি কোন দিকে মুখ করে আছেন তা জানার উপায়</h3>
 				<p class="mt-3 text-body leading-7">
-					আপনার অবস্থানে প্রকৃত উত্তর ও চৌম্বক উত্তরের মধ্যকার কৌণিক ব্যবধানকে <strong>চৌম্বক বিচ্যুতি (Magnetic Declination)</strong> বলা হয়:
+					ফোনটি আপনার সামনে সমতল করে ধরুন। ফোনের ওপরের কিনারা আপনার লক্ষ্যরেখা: ওপরের সংখ্যাটি আপনার অ্যাজিমুথ কোণ (০° থেকে ৩৫৯°) এবং দিকের নাম (উত্তর, উত্তর-পূর্ব, পূর্ব ইত্যাদি) প্রদর্শন করে।
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">প্রকৃত দিক = চৌম্বক দিক + ডেক্লিনেশন</p>
-					<p class="text-xs text-mute mt-2">(পূর্ব দিকের ডেক্লিনেশন যোগ [+] এবং পশ্চিম দিকের ডেক্লিনেশন বিয়োগ [−] ধরা হয়)</p>
-				</div>
-
-				<p class="text-body leading-7">
-					নাবিকদের যুগ যুগ ধরে প্রচলিত মুখস্থ সূত্র: <em>"পূর্ব হলে যোগ হয়, পশ্চিম হলে বিয়োগ হয়"</em> কম্পাসের রিডিং থেকে মানচিত্রের পাঠে যাওয়ার জন্য।
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>নিউ ইয়র্কে (ডেক্লিনেশন ≈ −১৩° পশ্চিম):</strong> কম্পাস যদি ৯০° (পূর্ব) নির্দেশ করে, তবে আপনার প্রকৃত দিক হলো ৯০° + (−১৩°) = <strong>৭৭°</strong>। আপনি প্রকৃত পূর্বের চেয়ে ১৩ ডিগ্রি উত্তরে চলছেন!</li>
-					<li><strong>লস অ্যাঞ্জেলেসে (ডেক্লিনেশন ≈ +১২° পূর্ব):</strong> কম্পাস ৯০° দেখালে আপনার প্রকৃত দিক হলো ৯০° + (+১২°) = <strong>১০২°</strong>।</li>
+				<h3 class="mt-10 text-display-sm text-ink">মূল দিকসমূহের ডিগ্রি মান</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">উত্তর (০° বা ৩৬০°):</strong> ভৌগোলিক মেরুর দিকে প্রধান দিক নির্দেশক।</li>
+					<li><strong class="text-ink font-medium">পূর্ব (৯০°):</strong> উত্তরের ডান দিকে ৯০ ডিগ্রি; সূর্যোদয়ের দিক।</li>
+					<li><strong class="text-ink font-medium">দক্ষিণ (১৮০°):</strong> উত্তরের ঠিক বিপরীতে; দুপুরে সূর্যের সর্বোচ্চ অবস্থানের দিক।</li>
+					<li><strong class="text-ink font-medium">পশ্চিম (২৭০°):</strong> পূর্বের বিপরীতে; সূর্যাস্তের দিক।</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					আমাদের কম্পাসে <strong>"প্রকৃত উত্তর"</strong> বোতাম স্পর্শ করলেই নোয়া (NOAA) / WMM মডেল স্বয়ংক্রিয়ভাবে সক্রিয় হয় এবং স্ক্রিনের ডায়ালটি আপনার মানচিত্রের গ্রিডের সাথে সোজা হয়ে যায়।
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">বিশ্বের প্রধান অঞ্চলসমূহের চৌম্বক বিচ্যুতি তালিকা</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">বিশ্বের অবস্থান</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">ভূ-চৌম্বকীয় বিচ্যুতি</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">নেভিগেশনে প্রভাব (প্রতি ১ কিমি পথ চলায়)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					ওয়ার্ল্ড ম্যাগনেটিক মডেলের বর্তমান যুগের উপর ভিত্তি করে মান হিসাব করা হয়েছে। সর্বদা রিয়েল-টাইম জিপিএস চালু রাখুন।
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">ব্যবহারিক ফিল্ড গাইড</p>
-				<h2 class="mt-3 text-display-lg text-ink">বিভিন্ন পেশায় বাস্তব জীবনের প্রায়োগিক ক্ষেত্র</h2>
-				<p class="mt-4 text-body-lg text-body">
-					সিভিল ইঞ্জিনিয়ারিং ও সৌর আর্কিটেকচার থেকে শুরু করে পাহাড়ি ট্র্যাকিং ও উদ্ধার অভিযান পর্যন্ত:
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০১</span>
-						<h3 class="text-display-sm text-ink">হাইকিং ও টপোগ্রাফিক নেভিগেশন</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						কাগজের টপোগ্রাফিক ম্যাপকে কয়েক সেকেন্ডে জমিনের সাথে মিলিয়ে নিন। মোবাইল নেটওয়ার্ক ছাড়াই অবস্থান জানতে আমাদের <a href="/bn/bearing/" class="text-link underline hover:text-ink">বেয়ারিং ক্যালকুলেটর</a> দিয়ে দুটি পরিচিত পাহাড়চূড়া তাক করে ট্রায়াঙ্গুলেশন করুন।
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০২</span>
-						<h3 class="text-display-sm text-ink">নির্মাণ প্রকৌশল ও মিস্ত্রি কাজ</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						<a href="/bn/level/" class="text-link underline hover:text-ink">ডিজিটাল স্পিরিট লেভেল</a> ব্যবহার করে ড্রেনেজ পাইপের জরুরি ২% ঢাল যাচাই করুন, হুইলচেয়ার র‍্যাম্পের কোণ পরীক্ষা করুন এবং ছাদের কাঠের ঢাল পরিমাপ করুন।
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০৩</span>
-						<h3 class="text-display-sm text-ink">সোলার প্যানেল অপ্টিমাইজেশন</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						সোলার প্যানেলগুলোকে প্রকৃত দক্ষিণে (উত্তর গোলার্ধে) সঠিকভাবে মুখ করে সর্বোচ্চ বিদ্যুৎ উৎপাদন নিশ্চিত করুন এবং ইনক্লিনোমিটার দিয়ে সর্বোত্তম কৌণিক ঢাল সেট করুন।
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০৪</span>
-						<h3 class="text-display-sm text-ink">ক্যাম্পার ভ্যান ও গাড়ির লেভেলিং</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						অ্যামোনিয়া শোষণকারী ফ্রিজগুলো ৩ ডিগ্রির বেশি কাত হলে অতিরিক্ত গরম হয়ে নষ্ট হয়ে যায়। আপনার ফোনটি গাড়ির টেবিলের ওপর রেখে সার্কুলার বাবল লেভেলটি সবুজ কেন্দ্রে আনুন।
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০৫</span>
-						<h3 class="text-display-sm text-ink">রিয়েল এস্টেট ও সূর্যালোক বিশ্লেষণ</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						ফ্ল্যাট বা বাড়ির স্বাভাবিক আলোর পরিমাণ, শীতকালীন উষ্ণতা এবং বাতাসের দিক বিশ্লেষণ করুন। আমাদের <a href="/bn/sun/" class="text-link underline hover:text-ink">সৌর গতিবিধি টুল</a> দিয়ে সকাল ও বিকেলের আলোর পথ যাচাই করুন।
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">০৬</span>
-						<h3 class="text-display-sm text-ink">ফটোগ্রাফি ও চলচ্চিত্র দৃশ্য নির্বাচন</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						গোল্ডেন আওয়ার এবং ব্লু আওয়ারের আজিমুথ কোণ কয়েকদিন আগেই জেনে নিন। কম্পাসের সূর্য ট্র্যাকারের দিকে ক্যামেরা তাক করে সকালের প্রথম আলো কোথায় পড়বে তা নির্ধারণ করুন।
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">নির্ভুলতা ও সমস্যা সমাধান</p>
-					<h2 class="mt-3 text-display-lg text-ink">ম্যাগনেটোমিটার ক্যালিব্রেশন ও সংকেত বিকৃতি দূরীকরণ</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						ক্যামেরা বা জিপিএস স্যাটেলাইটের মতো ম্যাগনেটোমিটার একক কোনো সংকেত পড়ে না: এটি আশেপাশের <em>সমস্ত চৌম্বকীয় বলরেখার সম্মিলিত সমষ্টি</em> রেকর্ড করে।
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						তড়িৎ প্রকৌশলীরা চৌম্বকীয় বিভ্রান্তিকে দুটি ভাগে ভাগ করেন:
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">হার্ড আয়রন বিকৃতি (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								ফোনের নিজস্ব স্থায়ী চুম্বকীয় উপাদান (যেমন স্পিকার, ক্যামেরার অপটিক্যাল স্টেবিলাইজার ও ম্যাগসেফ চুম্বক) থেকে সৃষ্টি হয়। এটি পরিমাপ গোলকের কেন্দ্রকে একপাশে সরিয়ে দেয়।
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">সফট আয়রন বিকৃতি (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								আশেপাশের লোহা ও ইস্পাতের বস্তু (কংক্রিটের রড, গাড়ির বডি ও লোহার পাইপ) দ্বারা উৎপন্ন হয় যা পৃথিবীর সুষম ক্ষেত্রকে উপবৃত্তাকার বিকৃতিতে সংকুচিত করে।
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						বহুল প্রচলিত <strong>"আট (৮) ঘোরানোর পদ্ধতি"</strong> কোনো কাকতালীয় ব্যাপার নয়, এটি একটি গাণিতিক অ্যালগরিদম: শূন্যে ফোনটি ত্রিমাত্রিকভাবে ঘোরালে ক্যালম্যান ফিল্টার বিকৃত উপবৃত্তটি শনাক্ত করে বিপরীত ম্যাট্রিক্স তৈরি করে নিখুঁত গোলকে রূপান্তর করে।
+					<p class="eyebrow">ক্যালিব্রেশন</p>
+					<h2 class="mt-3 text-display-lg text-ink">সঠিক পরিমাপ নিশ্চিত করুন।</h2>
+					<p class="mt-3 text-body-lg text-body">
+						কাছের ধাতব বস্তুর কারণে সেন্সরে প্রভাব পড়তে পারে। কয়েক সেকেন্ডের ক্যালিব্রেশন সুচকে স্থির ও নির্ভরযোগ্য করে তোলে।
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">৪ ধাপে সঠিক ক্যালিব্রেশন নির্দেশিকা</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">ধাতব কভার খুলে ফেলুন</h4>
-								<p class="mt-1 text-xs text-body leading-5">চৌম্বকীয় ক্লিপযুক্ত কভার বা রিং হোল্ডার খুলে ফেলুন এবং ল্যাপটপ, চালু ইঞ্জিন ও সাউন্ড বক্স থেকে অন্তত দেড় মিটার দূরে দাঁড়ান।</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">হাতের তালুতে সোজা রাখুন</h4>
-								<p class="mt-1 text-xs text-body leading-5">ফোনটি স্ক্রিন ওপরের দিকে রেখে হাতের তালুতে ভূমির সমান্তরাল করে ধরুন যাতে অনুভূমিক চৌম্বক বলরেখা সবচেয়ে স্পষ্ট ধরা পড়ে।</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">ত্রিমাত্রিক ৮-এর মতো ঘোরান</h4>
-								<p class="mt-1 text-xs text-body leading-5">হাতের কব্জি ঘুরিয়ে শূন্যে ইংরেজি ইনফিনিটি (∞) বা আট চিহ্নের মতো ৮-১০ সেকেন্ড দোলাতে থাকুন যতক্ষণ না নির্ভুলতা সূচক সবুজ হয়।</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">সূর্যের অবস্থানের সাথে মিলিয়ে নিন</h4>
-								<p class="mt-1 text-xs text-body leading-5">রোদোজ্জ্বল দিনে কম্পাসের হলুদ সৌর মার্কারটি দেখুন: এটি আকাশে দৃশ্যমান সূর্যের সাথে মিলে গেলে আপনার কম্পাস শতভাগ প্রস্তুত।</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">যন্ত্রপাতির তুলনা</p>
-				<h2 class="mt-3 text-display-lg text-ink">আধুনিক কম্পাস প্রযুক্তির তুলনামূলক বিশ্লেষণ</h2>
-				<p class="mt-4 text-body-lg text-body">
-					বিভিন্ন কম্পাস প্রযুক্তির কাজের ধরন ও সীমাবদ্ধতা জেনে সঠিক পরিবেশের জন্য উপযুক্ত টুল বেছে নিন:
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">নেভিগেশন সেন্সর প্রযুক্তির তুলনামূলক ম্যাট্রিক্স</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">প্রযুক্তি</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">কার্যপ্রণালী</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">সাধারণ নির্ভুলতা</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">প্রধান সুবিধাসমূহ</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">পরিবেশগত সীমাবদ্ধতা</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">মানচিত্র রেফারেন্স</p>
-				<h2 class="mt-3 text-display-lg text-ink">১৬-পয়েন্ট নটিক্যাল কম্পাস রোজ (দিকচক্র)</h2>
-				<p class="mt-4 text-body-lg text-body">
-					আন্তর্জাতিক সামুদ্রিক ও বিমান আবহাওয়া দপ্তরে স্বীকৃত ১৬টি দিক নির্দেশনা, কৌণিক ভাগ ও ০.০° থেকে ৩৬০.০° শ্রেণিবিভাগ।
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">ফোন সমতল রাখুন</p>
+							<p class="mt-1 text-sm text-body">স্ক্রিন মাটির সমান্তরাল রেখে হাতের তালুতে বা সমতল স্থানে রাখুন।</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">আট (8) অক্ষরের মতো ঘোরান</p>
+							<p class="mt-1 text-sm text-body">ফোনটি ধরে বাতাসে কয়েকবার ইংরেজি ৮ বা ইনফিনিটি চিহ্নের মতো ঘোরান।</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">ধাতব বস্তু থেকে দূরে থাকুন</p>
+							<p class="mt-1 text-sm text-body">কম্পিউটার, চুম্বকযুক্ত কভার এবং স্পিকার থেকে নিরাপদ দূরত্ব বজায় রাখুন।</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">সূর্যের অবস্থানের সাথে মেলান</p>
+							<p class="mt-1 text-sm text-body">দিনের বেলা ডায়ালে প্রদর্শিত সূর্যের দিক বাস্তব সূর্যের সাথে মিলিয়ে দেখুন।</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow text-center">সাধারণ জিজ্ঞাসাসমূহ</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">কম্পাস নেভিগেশন সংক্রান্ত সমস্ত প্রয়োজনীয় তথ্য</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				ম্যাগনেটোমিটার সেন্সর, ভূগণিতীয় হিসাব ও ব্রাউজার ভিত্তিক নেভিগেশন নিয়ে প্রায়শ জিজ্ঞাসিত প্রশ্নাবলি।
-			</p>
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow text-center">সাধারণ প্রশ্নোত্তর</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">প্রশ্ন ও উত্তর</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">ব্রাউজার চালিত নেভিগেশন</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">আপনার সঠিক দিক খুঁজে পেতে প্রস্তুত?</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				বিনামূল্যে, সম্পূর্ণ ব্যক্তিগত এবং আপনার ডিভাইসে সরাসরি প্রক্রিয়াকৃত তাৎক্ষণিক দিকনির্দেশনা পেতে ব্রাউজার কম্পাস চালু করুন।
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">সবসময় প্রস্তুত</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">আপনার সঠিক দিক নির্ণয় করুন।</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				ফোনটি ঘুরিয়ে উত্তর দিক খুঁজুন, কিবলার দিক নির্ধারণ করুন বা দূরত্ব গণনা করুন — সম্পূর্ণ বিনামূল্যে।
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">লাইভ কম্পাস চালু করুন</a>
-				<a href="/bn/level/" class="btn-secondary-inverted">স্পিরিট লেভেল পরখ করুন</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">কম্পাস চালু করুন</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'অনলাইন কম্পাস',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/bn/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'ব্রাউজারে সরাসরি ব্যবহারযোগ্য বিনামূল্যে লাইভ সঠিক উত্তর দিক নির্দেশক ডিজিটাল কম্পাস।',
+				description: 'আপনার অবস্থান থেকে সঠিক উত্তর দিক জানার জন্য ফ্রি অনলাইন কম্পাস। রিয়েল-টাইমে সত্য উত্তর ও চৌম্বকীয় উত্তর।',
 			},
 			{
 				'@type': 'FAQPage',

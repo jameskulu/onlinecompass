@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "主な目的",
-		"geometryCompass": "紙上での幾何学的な円の描画、角の二等分、ユークリッド幾何学の線分測定",
-		"digitalCompass": "リアルタイムの方位角（アジマス）、方角、地球に対する角度の測定"
-	},
-	{
-		"feature": "測定単位",
-		"geometryCompass": "半径の長さ（cm・インチ）および作図用の弧度法（ラジアン）",
-		"digitalCompass": "連続的な360度（0.0°〜359.9°）、角ミル、16方位の羅針盤方位"
-	},
-	{
-		"feature": "数学的基礎",
-		"geometryCompass": "ユークリッド平面幾何学（定規とコンパスによる作図、ピタゴラスの定理）",
-		"digitalCompass": "球面三角法（オイラー回転行列、WGS84測地系、大圏航路計算）"
-	},
-	{
-		"feature": "基準系",
-		"geometryCompass": "局所的な2次元平面（直交デカルト座標系 x, y）",
-		"digitalCompass": "全地球規模の3次元基準系（真北・磁北および地球重力ベクトル）"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "オンラインコンパスで自分は今どの方向を向いていますか？",
-		"a": "スマートフォンを水平に持ち、コンパスダイヤルの上部を確認してください。大きな数値が現在の正確な方位（0°〜360°）を示し、英字が方角を示します：0°は北（N）、90°は東（E）、180°は南（S）、270°は西（W）です。45°なら北東（NE）、225°なら南西（SW）を向いています。"
+		q: 'オンラインコンパスで自分は今どの方向を向いていますか？',
+		a: 'スマートフォンを手のひらに平らに乗せ、コンパスダイヤルの上部を確認してください。大きな数値が現在の正確な方位角（0°〜359°）を示し、英字ラベル（N, NE, E, SE, S, SW, W, NW）が向いている方角を表します。',
 	},
 	{
-		"q": "オンラインコンパス：北はどこですか？自分の北の方角は？",
-		"a": "このオンラインコンパスでは、赤い矢印の針が常に真北（0°/360°）を指します。スマートフォンを手のひらに平らに乗せてください。針の赤い先端が向いている方向が「北」です。針が真っ直ぐ前を指していれば正面が北、左を指していれば左手が北です。"
+		q: '北の方角はどこですか？どうやって見つけますか？',
+		a: 'コンパスの赤い針が常に北（ダイヤル上部の0°/360°）を指します。「真北」モードを有効にすると、磁気偏角が自動補正され、地図と完全に一致する真北を表示します。',
 	},
 	{
-		"q": "自分が向いている方角・コンパスの進路（アジマス）は？",
-		"a": "向いている方角（アジマス）は端末の上端が指す方向です。体を回転させると、コンパスリングが上部の固定基準線の真下でリアルタイムに回転し、16方位（N, NE, E, SE, S, SW, W, NW）と360度の正確な数値を表示します。"
+		q: '東西南北の角度はどうなっていますか？',
+		a: '360度の円において、北は0°、東は90°（北を向いて右側）、南は180°（真後ろ）、西は270°（左側）です。日中は太陽が概ね東から昇り、西へ沈みます。',
 	},
 	{
-		"q": "オンラインコンパスの使い方は？",
-		"a": "使い方は簡単です：(1) スマホのブラウザ（Safari、Chrome、Firefoxなど）で trueonlinecompass.com を開きます。(2)「ライブコンパスを有効にする」をタップし、センサーと位置情報の権限を許可します。(3) 金属類から離れてスマホを水平に持ちます。(4) 体を向けると、360度ダイヤルが60fpsで滑らかに回転し、方位とGPS座標を表示します。"
+		q: 'スマホでオンラインコンパスはどう使いますか？',
+		a: 'スマホのブラウザでこのページを開き、「ライブコンパスを有効にする」をタップしてセンサー権限を許可します。スマホを水平に保つとリアルタイムで方角が表示されます。針が揺れる場合は空中で8の字を描いて校正してください。',
 	},
 	{
-		"q": "スマホをコンパスとして使えますか？",
-		"a": "はい。現代のほぼすべてのスマートフォンは高精度デジタルコンパスとして使用できます。内部に3軸MEMS磁気センサー（地磁気センサー）、加速度センサー、ジャイロスコープが搭載されています。本サイトはアプリをインストールすることなくブラウザ上で直接これらのセンサーを読み取ります。"
+		q: 'スマホを方位磁石・コンパスとして使えますか？',
+		a: 'はい。現代のほぼすべてのスマートフォンには3軸地磁気センサーと加速度センサーが内蔵されています。本サイトはアプリをインストールすることなくブラウザ上で直接センサーを利用します。',
 	},
 	{
-		"q": "スマホで向いている方角を教えてくれますか？",
-		"a": "はい。このオンラインコンパスを開くと、センサーフュージョンアルゴリズムが地磁気と重力傾斜データを統合計算し、地球の極に対して向いている方向を0.1度単位の精度で即座に判定します。"
+		q: '磁北と真北の違いは何ですか？',
+		a: '磁北はコンパスの磁針が指す北極磁点の方向で、真北は地球の自転軸である地理的な北極点です。この2つの角度差（偏角）を当ツールは世界磁気モデルを用いて自動補正します。',
 	},
 	{
-		"q": "Googleでコンパスはどこにありますか（GoogleマップやChrome）？",
-		"a": "スマホのGoogleマップアプリでは、地図を回転させると右上に小さな赤白のコンパス針アイコンが表示され、タップすると北が上に戻ります。Google Chromeブラウザ単体には全画面コンパス機能が内蔵されていないため、trueonlinecompass.com をChromeで開くことで360度全画面コンパスや水準器を利用できます。"
+		q: 'なぜ位置情報の許可が求められるのですか？',
+		a: '現在地における正確な磁気偏角、キブラ（メッカ）方位、および太陽の位置を計算するためにのみ使用します。位置情報の許可は任意であり、すべての計算は端末内でローカルに実行されます。',
 	},
 	{
-		"q": "スマホのコンパスはどこにあり、どうやって表示しますか？",
-		"a": "iPhoneでは「便利ツール」フォルダ内にある標準の「コンパス」アプリを開くか、Safariで当サイトを開きます。AndroidではGoogle Chromeで当サイトを開くか、端末付属のコンパスツールを利用します。物理的なセンサーはスマホ内部のマザーボード上に搭載された超小型MEMSチップです。"
+		q: '位置情報データは保存または送信されますか？',
+		a: 'いいえ。トラッカーや侵入的なアナリティクス、サーバーデータベースは一切使用していません。センサー値やGPS情報はブラウザ内でのみ処理され、ページを閉じると消去されます。',
 	},
-	{
-		"q": "どのスマートフォンにコンパスセンサーが搭載されていますか？",
-		"a": "ほぼすべてのApple iPhone（iPhone 3GSからiPhone 16 / Proまで）および主要なAndroidスマートフォン（Samsung Galaxy S/Aシリーズ、Google Pixel、AQUOS、Xperia、Xiaomiなど）に地磁気センサーが内蔵されています。ごく一部の超低価格エントリー機種でのみ省略されることがあります。"
-	},
-	{
-		"q": "オンラインコンパスを使わずに方角を知る方法は？",
-		"a": "自然のサインを利用して方角を特定できます：(1) 太陽と影：太陽は東から昇り、正午に南中し（北半球）、西に沈みます。地面に立てた棒の影の先端は西から東へ移動します。(2) アナログ時計法：短針を太陽に向けたとき、短針と12時の中間が南を指します。(3) 夜の星：北斗七星の先端を伸ばして北極星を見つけると、そこが真北です。(4) オンライン太陽計算機：当サイトの太陽位置計算ツールでリアルタイムの方位角を確認できます。"
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "ロンドン（イギリス）",
-		"value": "≈ +0.2° 東偏",
-		"impact": "地図との誤差はごくわずか"
-	},
-	{
-		"place": "ニューヨーク（アメリカ）",
-		"value": "≈ −12.8° 西偏",
-		"impact": "大：1km進行ごとに225mの誤差"
-	},
-	{
-		"place": "ロサンゼルス（アメリカ）",
-		"value": "≈ +11.6° 東偏",
-		"impact": "大：1km進行ごとに205mの誤差"
-	},
-	{
-		"place": "シドニー（オーストラリア）",
-		"value": "≈ +12.5° 東偏",
-		"impact": "顕著な東寄りのズレ"
-	},
-	{
-		"place": "ケープタウン（南アフリカ）",
-		"value": "≈ −25.4° 西偏",
-		"impact": "極大：1km進行ごとに450mのズレ"
-	},
-	{
-		"place": "東京（日本）",
-		"value": "≈ −8.2° 西偏",
-		"impact": "一定の西偏補正が必須"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "北",
-		"quadrant": "基本方位"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "北北東",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "北東",
-		"quadrant": "四隅方位"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "東北東",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "東",
-		"quadrant": "基本方位"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "東南東",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "南東",
-		"quadrant": "四隅方位"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "南南東",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "南",
-		"quadrant": "基本方位"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "南南西",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "南西",
-		"quadrant": "四隅方位"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "西南西",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "西",
-		"quadrant": "基本方位"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "西北西",
-		"quadrant": "微方位"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "北西",
-		"quadrant": "四隅方位"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "北北西",
-		"quadrant": "微方位"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "ブラウザMEMSセンサーフュージョン",
-		"operatingPrinciple": "3軸ホール磁気センサー＋静電容量加速度計＋角速度ジャイロの統合処理",
-		"accuracy": "±1.0°〜±2.5°（オイラー角傾斜補正・WMM自動偏角適用時）",
-		"advantages": "アプリ不要、地図座標への自動アライメント、夜間暗所HUD、キブラ・座標連動",
-		"limitations": "磁気センサー内蔵端末が必要。周辺金属や磁石付きスマホカバーに感応"
-	},
-	{
-		"tech": "伝統的オイル式磁気コンパス",
-		"operatingPrinciple": "流体封入カプセル内の磁化鋼針が地球の水平磁力線に沿って整向",
-		"accuracy": "±2.0°〜±5.0°（流体の減衰性能および水平保持状態に依存）",
-		"advantages": "電池消費ゼロ、ソフトウェア不具合や電子干渉から完全独立",
-		"limitations": "磁北のみを指示、手動偏角計算が必要、高所気圧でカプセル内に気泡発生の恐れ"
-	},
-	{
-		"tech": "衛星GPSキネマティックコンパス（COG）",
-		"operatingPrinciple": "マイクロ波搬送波のドップラー周波数偏移および連続GNSS位置ベクトル",
-		"accuracy": "±0.5°〜±1.0°（時速3km以上の持続的な前進移動時）",
-		"advantages": "鋼鉄製船舶・車体金属・地中の磁鉄鉱脈などの磁気干渉を100%遮断",
-		"limitations": "静止時は測定不能。トンネル内や高密度森林では衛星電波喪失"
-	},
-	{
-		"tech": "船舶・航空用ジャイロコンパス",
-		"operatingPrinciple": "地球自転軸と歳差運動により真北を保つ電動高速回転ジャイロスコープ",
-		"accuracy": "±0.1°〜±0.3°（純粋な地理的真北の基準）",
-		"advantages": "鋼鉄軍艦内でも磁気偏角ゼロで直接真北を指示",
-		"limitations": "極めて重量があり、常時電力を必要とし、静定までに数時間を要する"
-	}
 ];
 ---
 
 <Layout
 	path="/ja/"
-	title="北はどっち？無料オンラインコンパス（真北・磁北リアルタイム表示）"
-	description="現在地から今すぐ北の方角（真北・磁北）を確認。アプリのインストール不要でブラウザですぐに使える高精度デジタルオンラインコンパスです。"
-	keywords="北はどっち, 北の方角, オンラインコンパス, コンパス 無料, 真北 磁北, 方位磁石 オンライン, スマホ コンパス"
+	title="オンラインコンパス — 北の方角を調べる無料ツール"
+	description="現在地から北の方角を調べる無料オンラインコンパス。真北・磁北、偏角補正、キブラ方位、太陽の位置をリアルタイム表示。"
+	keywords="オンラインコンパス, コンパス, 方位磁石, 北はどっち, 方角 調べる, 恵方巻き 方角, 真北"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">無料・プライバシー重視・インストール不要</div>
+				<div class="badge mx-auto">無料 · 完全プライベート · インストール不要</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					北はどっち？真北を正確に指す無料オンラインコンパス
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">磁北だけでなく、真北を指すオンラインコンパス。</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					自動偏角補正、GPS座標、キブラ方向、太陽位置をリアルタイムで表示 — すべてブラウザ内で完結。インストール不要、データ送信なし。
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">自動偏角補正、GPS座標、キブラ方位、太陽の位置をブラウザ上でリアルタイムに表示します。</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">北の方角を確認する</a>
-					<a href="#compass" class="btn-secondary">全画面コンパスを起動</a>
+					<a href="/ja/location/" class="btn-primary">現在地を取得</a>
+					<a href="#about" class="btn-secondary">仕組みを見る</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
-				<p class="eyebrow mb-2">真北 vs 磁北自動補正</p>
+				<p class="eyebrow mb-2">真北 vs 磁北</p>
 				<p class="text-sm text-body leading-6">
-					米国NOAA/BGSの世界磁気モデル（WMM）に基づき現在地の磁気偏角をミリ秒単位で自動計算。世界中の登山地図と完全に一致します。
-				</p>
-			</div>
-			<div class="p-4">
-				<p class="eyebrow mb-2">端末完結のプライバシー保護</p>
-				<p class="text-sm text-body leading-6">
-					すべてのセンサーフュージョン、磁気キャリブレーション、球面三角法計算はブラウザのJavaScript上で実行。サーバーへの送信は一切ありません。
+					世界磁気モデル（WMM）に基づいて偏角を自動計算。真北と磁北の両方を一目で確認できます。
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">オフライン対応PWA</p>
+				<p class="eyebrow mb-2">完全なプライバシー</p>
 				<p class="text-sm text-body leading-6">
-					Service Workerによりホーム画面に直接インストール可能。携帯電波の届かない山岳地帯や機内モードでもそのまま機能します。
+					すべてのセンサー処理はお使いの端末内で行われます。アカウント登録や外部サーバー送信は一切ありません。
+				</p>
+			</div>
+			<div class="p-4">
+				<p class="eyebrow mb-2">主要ブラウザに対応</p>
+				<p class="text-sm text-body leading-6">
+					iOSおよびAndroidのSafari、Chrome、Firefoxに対応し、移動中もスムーズに方位を追従します。
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">リアルタイム方位確認</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					現在地から北の方角はどっち？
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>直接の答え：</strong>現在地から今すぐ北の方角を調べるには、スマホを手のひらに載せて水平に平らに保ちます。上のコンパス画面を確認してください。針が真上の<strong class="text-ink font-semibold">0°（N）</strong>を指したとき、スマホの先端が<strong class="text-ink font-semibold">「真北（本当の北）」</strong>を向いています。90°（E）と表示されている場合は東を向いており、北は真左にあります。
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. 即時測定</p>
-						<h3 class="text-base font-semibold text-ink mb-2">GPSと地磁気センサー</h3>
-						<p class="text-sm text-body leading-6">
-							スマホのブラウザが端末内の3軸磁気センサーとGPS情報をリアルタイムで読み取り、アプリをダウンロードすることなく瞬時に方角を算出します。
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. 真北と磁北</p>
-						<h3 class="text-base font-semibold text-ink mb-2">偏角の自動補正</h3>
-						<p class="text-sm text-body leading-6">
-							一般的な磁石の針は「磁北」を指し、地域によって最大数十度ずれます。本ツールはNOAA世界磁気モデルで地図と一致する「真北」を自動表示します。
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. 向いている方角</p>
-						<h3 class="text-base font-semibold text-ink mb-2">自分が向いている方角は？</h3>
-						<p class="text-sm text-body leading-6">
-							ダイヤル上部の数値があなたの向いている正確な方位角です（0°＝北、90°＝東、180°＝南、270°＝西）。
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">解説ガイド：自分が向いている方角を調べる →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">家の窓やベランダの方角を調べる →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">スマホのコンパスを校正する →</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">数学と幾何学</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					コンパスの幾何学と数学：360度の完全な円
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					なぜコンパスは360度なのか、そして円幾何学はどのようにナビゲーションと結びついているのか？方位角、逆方位角（バックベアリング）、三角測量の基礎を解説します。
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. 360度の円幾何学</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							1周の回転は360度です。古代バビロニアの60進法に由来するこの数値は、24個もの約数を持つため、端数を出さずに円を4象限や8方位にきれいに分割できます。
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. コンパスの度数 vs ラジアン（弧度法）</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							実地の方位は度（0°〜360°）で読み取りますが、物理演算エンジンはラジアンで計算します。変換式：ラジアン = 度 × (π / 180°)。
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. 製図用コンパス vs 方位磁針（ナビゲーションコンパス）</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							日本語では作図用の「コンパス（ぶんまわし）」と方角を知る「方位磁針」は別の道具ですが、幾何学的な円の原理は共通しています。幾何学図形を作図したり、角度のスケッチを手軽に行いたい場合は、ブラウザ上でインストール不要で使える <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> を活用できます：
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">作図用コンパスとデジタル方位磁針の比較</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">比較項目</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">作図用コンパス（文房具）</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">デジタルオンライン方位磁針</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">逆方位角（バックベアリング）の計算数学</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						登山や測量で来た道を正確に戻るための計算式：
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						例：往路の方位角が045°（北東）の場合、復路の正確な逆方位は 045° + 180° = 225°（南西）となります。
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">キブラ（礼拝方角）</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					キブラ測定用オンラインコンパス：メッカのカアバ神殿への正確な方角
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					現在地のGPS座標からサウジアラビア・メッカのカアバ神殿への正確な大圏航路方位を真北基準で瞬時に算出します。
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">キブラ方位角の測地学計算</h3>
-						<p class="text-sm text-body leading-6">
-							現在地からカアバ神殿（北緯21°25′21″、東経39°49′34″）への最短大圏コースを球面三角法により算出：
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							地球の曲率を考慮した球面余弦定理により、最短直行コースを算出します。
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">メッカの方角に合わせる手順</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>ブラウザで位置情報の取得を許可します。</li>
-								<li>スマートフォンを水平に保ちます。</li>
-								<li>コンパス外周にあるエメラルドグリーンのカアバ神殿アイコンを確認します。</li>
-								<li>コンパスの針がエメラルドのアイコンに重なるまで体を向けます。</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/ja/qibla/" class="text-link text-xs font-semibold hover:underline">メッカまでの正確な距離がわかるキブラ専用ツールを開く →</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">ブラウザ互換性</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Google Chromeおよび各種モバイルブラウザでの動作
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Googleの検索でコンパスを探す方は多くいます。Googleマップは運転時のナビに最適ですが、水準器付きの独立した360度全画面コンパス機能はありません。
-				</p>
-				<p class="mt-4 text-body leading-7">
-					当コンパスは Google Chrome、Android、iOSのSafari、Firefox、Samsungブラウザでアプリ不要で快適に動作します。
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Android版 Google Chrome</h3>
-						<p class="text-xs text-body leading-5">
-							W3C DeviceOrientation APIを介して3軸センサーに直接アクセス。「許可」をタップするだけです。
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">iOS版 Apple Safari</h3>
-						<p class="text-xs text-body leading-5">
-							webkitCompassHeading APIに対応し、アプリなしで正確な真北を取得できます。
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Googleマップとの照合</h3>
-						<p class="text-xs text-body leading-5">
-							Googleマップの航空写真やストリートビューと組み合わせて現在の方位を多角的に確認できます。
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">総合測地ツールスイート</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				8つの特化型測地ツールを1つのプラットフォームに集約
+			<p class="eyebrow">ツール一覧</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				ひとつのコンパスで、必要なすべての測定を。
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				外部APIへの依存を排除し、極小のレイテンシとプロフェッショナル規格の数学的精度でブラウザ上に瞬時に展開されます。
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				目的に特化したナビゲーションツールを網羅。すべてブラウザ上で安全に動作します。
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">方位磁針</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">デジタルコンパス</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							滑らかな指針アニメーション、リアルタイム度数表示、16方位ラベル、傾斜補正、真北ワンタップ切り替えを備えた360°応答型コンパス。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">コンパスを開く →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">コンパス</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">リアルタイム方位</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						滑らかな針の動き、真北・磁北表示、リアルタイム精度インジケーターを備えた360度ダイヤル。
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/ja/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">傾斜測定</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">気泡式水準器</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							ピッチ角・ロール角・複合角・勾配パーセントを相対ゼロ補正と触覚フィードバック付きで計測する丸型気泡管および棒状水準器。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">水準器を開く →</span>
+				<a href="/ja/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">位置情報</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS座標表示</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						緯度・経度・標高・精度を10進数、度分秒（DMS）、UTM形式で表示。コピーや地図連携も可能。
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/ja/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">速度・標高</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPSスピードメーター</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							衛星ドップラー効果による高精度対地速度、単位切り替え（km/h, mph, ノット, m/s）、WGS84楕円体高、トリップ走行距離計。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">速度計を開く →</span>
+				<a href="/ja/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">キブラ</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">メッカの方位</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						現在地のGPS座標からカアバ神殿への大圏航路方位と正確な距離を算出。
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/ja/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">航法計算</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">方位角・距離計算</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							大圏航路の初方位角・反方位・ハーバーサイン距離計算に加え、10進角・度分秒（DMS）・UTM・Plus Codesの相互変換に対応。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">航法計算を開く →</span>
+				<a href="/ja/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">方位角</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">方位角計算機</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ナビゲーションや登山・ハイキング向けに、2点間の大圏コース方位と距離を計算。
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/ja/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">現在地</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS位置テレメトリ</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							高精度測地緯度経度、海抜高度、水平精度半径。ワンタップで座標コピー、共有、地図アプリ連携ルート案内が可能。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">座標を表示 →</span>
+				<a href="/ja/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">太陽</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">太陽の位置</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						現在の太陽方位角と仰角、日の出・南中・日の入り時刻をリアルタイム表示。
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/ja/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">礼拝方位</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">キブラ（メッカ）方位</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							現在地からサウジアラビア・メッカのカアバ神殿への大圏航路方位角およびキロメートル・海里単位の測地距離をベゼル上に視覚誘導。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">キブラを調べる →</span>
+				<a href="/ja/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">太陽と月</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">太陽と月の方位</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						昼夜を問わず方角を把握できるよう、太陽と月の位置をコンパスダイヤル上に同時表示。
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/ja/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">天文計算</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">太陽位置・日照角</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							リアルタイムの太陽方位角、仰角、日の出・日の入り時刻、真太陽時正午を計算。建築採光、風景写真、ソーラーパネル設置に。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">太陽位置を見る →</span>
+				<a href="/ja/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">水準器</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">気泡水準器</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ピッチ角とロール角をリアルタイム測定する高精度デジタル水準器・傾斜計。
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/ja/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">天体方位</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">太陽・月コンパス</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							コンパス外周に太陽と月のリアルタイム方位を同時マッピング。昼夜を問わず視覚的な天体観測と方位同定を実現。
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">天体コンパスを開く →</span>
+				<a href="/ja/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">スピードメーター</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS速度計</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						衛星測位による移動速度・高度・進行方位をリアルタイム表示（km/h, mph, ノット対応）。
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						登録や追跡は一切ありません。すべての計算はブラウザ内でローカルに実行され、タブを閉じると安全に消去されます。
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">センサー物理学＆計算機工学</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					ブラウザ上で実現される最新センサーフュージョン技術
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					スマートフォンのコンパスは単に磁石に反応する針を表示しているだけだと思われがちです。しかし実際には、手持ちのガラス画面上でブレのない安定した360度方位をリアルタイム表示することは、現代の電子工学および航空宇宙工学における極めて高度な成果です。
-				</p>
-				<p class="mt-4 text-body leading-7">
-					モバイル端末で当サイトを開くと、ブラウザはW3CのDeviceOrientationEventおよびDeviceMotionEvent APIを通じて、シリコンチップ上に超微細加工された3つのMEMSセンサーを直接駆動します：
-				</p>
+			<p class="eyebrow">仕組み</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">最高水準の精度を実現する技術。</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				スマートフォンの地磁気センサー、ジャイロスコープ、加速度センサーを融合し、世界磁気モデル（WMM）による偏角補正を適用します。
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. 3軸磁気センサー（磁束密度検出器）</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							ホール効果または異方性磁気抵抗（AMR）を利用し、直交する3軸（X, Y, Z）に沿った周囲の磁束密度をマイクロテスラ（µT）単位で計測します。地球の磁場は30〜60µTと極めて微弱なため、周辺の電磁ノイズに鋭敏に反応します。
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. 3軸静電容量型加速度センサー（重力ベクトル基準）</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							微小バネで吊られたポリシリコンの可動質量が重力加速度（1g ≈ 9.80665 m/s²）によって撓行します。固定電極との静電容量差から真下（地心方向）を特定し、ピッチ角（β）とロール角（γ）を算出します。
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. 3軸振動ジャイロスコープ（角速度検出器）</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							振動する微小シリコンリングが端末の回転に伴いコリオリ力を受け、回転角速度（rad/s）に比例した電圧信号を出力します。磁気障害を受けない反面、時間経過による積分誤差を伴います。
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">センサーフュージョン</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						複数のセンサー値を統合し、リアルタイムのスムージング処理を行うことで針のブレを防ぎます。
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">数学的解法：オイラー角によるリアルタイム3次元傾斜補正</h3>
-				<p class="mt-3 text-body leading-7">
-					物理的なコンパスの針は水平に保たなければ傾斜誤差（ディップエラー）が生じます。デジタルコンパスはこの問題を<strong>オイラー角回転変換行列</strong>によって数学的に克服します。
-				</p>
-				<p class="mt-4 text-body leading-7">
-					加速度計から得たピッチ角（θ）とロール角（φ）を用い、磁気センサーの3次元計測生データ（M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>）を数学的に水平面へ射影します：
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// 水平磁場ベクトル射影変換行列</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// 度数単位の校正済み磁方位角</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">真北への自動補正</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						地球上の偏角（−30°〜+30°）を自動取得し、地図と正確に一致する真北方位を算出します。
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					さらに<strong>球面線形補間（SLERP）と動的ローパスフィルタ</strong>を適用しています。これにより手の微小な震えや振動を除去し、体を回転させた際には60fpsの滑らかな針の追従を実現します。
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">プライバシー・バイ・デザイン</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						位置情報や各種計算処理は端末内部で完結。サーバーに位置情報が送信されることはありません。
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">地図学＆測地幾何学</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					真北 vs 磁北：地図ナビゲーションの基礎幾何学
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					アウトドアナビゲーションにおける最も危険な誤解は「コンパスの針が地図の上方を指している」と思い込むことです。3つの異なる「北」の違いを認識しないことは、登山者の道迷い遭難の主因となっています。
+				<p class="eyebrow text-center">無料のデジタルコンパス</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">オンラインコンパスとは？</h2>
+				<p class="mt-6 text-body-lg text-body">
+					<strong>オンラインコンパス</strong>は、スマートフォンの内蔵センサーを活用してブラウザ上で直接動作するデジタル方位磁石です。アプリのダウンロードやインストールは一切不要で、完全無料で利用できます。北の方角を瞬時に特定し、360度の方位角（アジマス）や真北・磁北の偏角補正をリアルタイムに確認できます。
 				</p>
+				<p class="mt-4 text-body leading-7">
+					傾きで針が引っかかりやすい従来のアナログ方位磁石とは異なり、センサーフュージョン技術により傾斜を自動補正し、常に安定した高精度の方位を表示します。
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">地理的基準</p>
-						<h3 class="text-base font-semibold text-ink">真北（TN）</h3>
-						<p class="mt-2 text-xs text-body leading-5">地球自転の北極軸。すべての経線がここで交差します。国土地理院の地形図、GPS衛星、土木測量の基準となります。</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">地磁気基準</p>
-						<h3 class="text-base font-semibold text-ink">磁北（MN）</h3>
-						<p class="mt-2 text-xs text-body leading-5">地磁気ラインが鉛直に地中へ入る北極海上の地点。地球外核の対流により年間40〜55km移動しています。</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">投影面基準</p>
-						<h3 class="text-base font-semibold text-ink">方眼北（GN）</h3>
-						<p class="mt-2 text-xs text-body leading-5">UTM図法等の平面投影地図上に引かれた垂直グリッド線。球体を平面に展開する歪みにより真北とわずかに乖離します。</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">幾何学・作図用コンパスとの違い</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						製図や幾何学で円を描く「コンパス」に対し、本ツールは地球上の磁場と地理的方位を測定する「方位磁針」です。2点間の方位角計算や大圏距離測定も簡単に行えます。
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">礼拝用キブラファインダー</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						イスラム教の礼拝に必要なメッカ（カアバ神殿）の正確な方角と距離を、現在地のGPS座標から即座に割り出します。
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">磁気偏角の計算公式</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">自分が向いている方角を調べる方法</h3>
 				<p class="mt-3 text-body leading-7">
-					現在地における真北と磁北の間の角度差を<strong>磁気偏角</strong>（航海用語では「変差」）と呼びます：
+					スマートフォンを地面と水平にして手のひらに乗せてください。端末の上部が向いている方向の方位角（0°〜359°）と、東西南北（16方位）のラベルがリアルタイムに表示されます。
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">真方位 = 磁方位 + 偏角</p>
-					<p class="text-xs text-mute mt-2">（東偏角はプラス［+］、西偏角はマイナス［−］として計算）</p>
-				</div>
-
-				<p class="text-body leading-7">
-					航海術では古くから「東偏は足し、西偏は引く」という公式でコンパスの指針を海図方位へ換算してきました。
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>ニューヨーク（偏角 ≈ −13° 西偏）：</strong> 磁気コンパスが90°（真東）を指している場合、実際の真方位は 90° + (−13°) = <strong>77°</strong> となり、真東より13度北へ進んでしまいます。</li>
-					<li><strong>ロサンゼルス（偏角 ≈ +12° 東偏）：</strong> 磁気コンパスが90°を指している場合、実際の真方位は 90° + (+12°) = <strong>102°</strong> となります。</li>
+				<h3 class="mt-10 text-display-sm text-ink">主要な方角（東西南北）の度数</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">北（0° または 360°）:</strong> 地理的極点（真北）を指す基準となる主方位。</li>
+					<li><strong class="text-ink font-medium">東（90°）:</strong> 北を向いて右側90度。太陽が昇る方角。</li>
+					<li><strong class="text-ink font-medium">南（180°）:</strong> 北の正反対。北半球では正午に太陽が最も高く昇る方角。</li>
+					<li><strong class="text-ink font-medium">西（270°）:</strong> 東の正反対。北を向いて左側90度。太陽が沈む方角。</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					当サイトで<strong>「真北モード」</strong>をオンにすると、NOAA / WMMモデルの偏角補正が即座に適用され、画面の目盛りが地形図の北と完全一致します。
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">世界の主要都市における磁気偏角一覧</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">測定地点</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">地磁気偏角値</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">1km進行時の誤差（未補正時）</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					最新の世界磁気モデル（WMM）エポックに基づく数値です。高精度測地のためGPSを有効にしてください。
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">現場実務ガイド</p>
-				<h2 class="mt-3 text-display-lg text-ink">各産業分野におけるプロフェッショナルの活用実例</h2>
-				<p class="mt-4 text-body-lg text-body">
-					土木工事・建築から太陽光発電、山岳捜索救助まで幅広い専門領域で活用されています：
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">登山・山岳ナビゲーション</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						紙の地形図を瞬時に整置（正置）。<a href="/ja/bearing/" class="text-link underline hover:text-ink">方位角計算ツール</a>で2つの既知の山頂を視通し、交会法（後方交会法）により携帯圏外でも現在地座標を特定できます。
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">建築・土木・DIY現場</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						<a href="/ja/level/" class="text-link underline hover:text-ink">デジタル水準器</a>により排水管の規定勾配（1/50・2%勾配）の確認、バリアフリー用スロープ角度の点検、屋根垂木の勾配測定を瞬時に実行できます。
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">太陽光発電パネル最適設置</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						偏角補正済みコンパスでパネル架台を真南（北半球）に正確に向け、傾斜計で年間日射取得が最大となる傾斜角を設定して発電量を極大化します。
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">キャンピングカー・車中泊水平出し</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						傾斜3°以上で作動させると過熱故障するアンモニア吸収式冷蔵庫の破損を予防。車内のキッチントップにスマホを置き、丸型水準器を緑色の中心に合わせます。
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">不動産日当たり・日照シミュレーション</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						開口部の方位角、パッシブソーラー効果、通風を正確に評価。<a href="/ja/sun/" class="text-link underline hover:text-ink">太陽位置計算ツール</a>で朝日の射し込み角度と夕日の沈む方角を比較検討できます。
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">風景写真・映画ロケーション撮影</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						マジックアワーやブルーアワーの光線方位を事前に把握。スマホ画面の太陽マーカーにカメラを向けることで、被写体に朝日が当たるポイントを正確に予測できます。
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">精度トラブルシューティング</p>
-					<h2 class="mt-3 text-display-lg text-ink">磁気センサーのキャリブレーションと電磁干渉の基礎知識</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						カメラやGPS衛星受信機とは異なり、電子磁力計は単一の信号のみを拾うことはできません。端末の周囲に存在する<em>あらゆる磁気ベクトルの総和</em>を測定します。
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						電気工学では、磁気歪みを以下の2種類に分類して補正します：
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">硬磁性歪み（ハードアイアン）</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								端末内部のスピーカー磁石、カメラの手ブレ補正用磁石、MagSafeリングなど、永久磁石材料によって発生します。測定球面の中心座標を永久的にオフセットさせます。
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">軟磁性歪み（ソフトアイアン）</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								周囲の鉄骨梁、床の鉄筋、車のドアパネル、鋳鉄ラジエーターなど外部の強磁性体によって生じます。球状の地磁気分布を楕円体へ歪ませます。
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						有名な<strong>「8の字運動」</strong>は単なる気休めではなく数学的なキャリブレーション手順です。空間内で端末をあらゆる方向に向けることで、OSのカルマンフィルタが歪んだ楕円体をプロットし、真球へ戻す補正行列を逆算します。
+					<p class="eyebrow">キャリブレーション</p>
+					<h2 class="mt-3 text-display-lg text-ink">最高の測定精度を得るために。</h2>
+					<p class="mt-3 text-body-lg text-body">
+						スマートフォンの磁気センサーは周囲の金属や電磁波の影響を受けます。簡単なキャリブレーション（校正）を行うことで、常に正確な方位が得られます。
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">高精度校正のための4ステップ</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">金属アクセサリーを取り外す</h4>
-								<p class="mt-1 text-xs text-body leading-5">マグネット付きケースや金属スタンドを外し、パソコン、起動中の車のエンジン、大型スピーカーから1.5m以上離れてください。</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">手のひらに水平に乗せる</h4>
-								<p class="mt-1 text-xs text-body leading-5">画面を上に向け、地面と平行に平らに保持して、地磁気の水平成分ベクトルを最大効率で受光します。</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">空間に立体的な8の字を描く</h4>
-								<p class="mt-1 text-xs text-body leading-5">手首を使い、無限大記号（∞）を滑らかに描くように端末を8〜10秒間回転させ、精度インジケーターが緑色になるまで動かします。</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">太陽の方位角でクロスチェック</h4>
-								<p class="mt-1 text-xs text-body leading-5">晴天時はコンパスリング上の黄色の太陽アイコンを確認してください。肉眼で見える太陽の位置と一致していれば校正完了です。</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">計器比較</p>
-				<h2 class="mt-3 text-display-lg text-ink">現代の方位計測テクノロジー比較</h2>
-				<p class="mt-4 text-body-lg text-body">
-					各種コンパスの物理的動作原理と環境制限を理解し、用途に応じた最適な計器を選択してください：
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">方位測定センサー技術比較マトリックス</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">技術方式</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">動作物理原理</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">標準測定精度</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">主な利点</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">環境的制限</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">地図学リファレンス</p>
-				<h2 class="mt-3 text-display-lg text-ink">16方位航海用コンパスローズ（羅針図）</h2>
-				<p class="mt-4 text-body-lg text-body">
-					気象観測や航空・海洋航法で標準として使用される16方位角、角度区分、方位分類一覧（0.0°〜360.0°）。
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">端末を水平に保つ</p>
+							<p class="mt-1 text-sm text-body">スマートフォンを地面と平行にし、手のひらや平らな面の上で水平な状態を保ちます。</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">8の字に動かす</p>
+							<p class="mt-1 text-sm text-body">スマホを持ったまま、空中でゆっくりと「8の字」を描くように数回動かします。</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">金属や磁気から離れる</p>
+							<p class="mt-1 text-sm text-body">パソコン、磁石付きスマホケース、スピーカー、鉄製家具などから離れてください。</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">太陽の位置で確認</p>
+							<p class="mt-1 text-sm text-body">日中はコンパスダイヤル上の太陽位置インジケーターと実際の日照方向を照合できます。</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
 			<p class="eyebrow text-center">よくある質問</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">コンパスナビゲーションに関する技術解説</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				磁気センサーの特性、測地幾何学の計算、ブラウザ方位ツールの精度に関する詳細な解説。
-			</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">質問と回答</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">ブラウザ方位ナビゲーション</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">正確な方位を確認してみませんか？</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				ブラウザコンパスを今すぐ起動。登録不要・完全無料・端末内完結のプライベートな高精度ナビゲーション。
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">いつでもどこでも</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">正確な方角を見つけよう。</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				スマホをかざすだけで、北の方角確認、キブラの特定、方位角計算がすべて無料で行えます。
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">ライブコンパスを起動</a>
-				<a href="/ja/level/" class="btn-secondary-inverted">水準器を試す</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">コンパスを開く</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'オンラインコンパス',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/ja/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'ブラウザで使える無料の高精度オンラインコンパスツール。真北・磁北、角度、方角をリアルタイム表示。',
+				description: '現在地から北の方角を調べる無料オンラインコンパス。真北・磁北、偏角補正、キブラ方位、太陽の位置をリアルタイム表示。',
 			},
 			{
 				'@type': 'FAQPage',

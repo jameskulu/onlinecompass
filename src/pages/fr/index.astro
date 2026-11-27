@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "Objectif Principal",
-		"geometryCompass": "Tracer des cercles géométriques, bissectrices et mesurer des segments euclidiens sur papier",
-		"digitalCompass": "Mesurer des azimuts en temps réel, directions cardinales et angles d’orientation par rapport à la Terre"
-	},
-	{
-		"feature": "Unités de Mesure",
-		"geometryCompass": "Rayon (cm, pouces) et radians d’arc pour le tracé géométrique",
-		"digitalCompass": "Degrés continus de 360° (0,0° à 359,9°), millièmes angulaires et 16 points de la rose des vents"
-	},
-	{
-		"feature": "Fondement Mathématique",
-		"geometryCompass": "Géométrie euclidienne plane (constructions à la règle et au compas, théorème de Pythagore)",
-		"digitalCompass": "Trigonométrie sphérique (matrices de rotation d’Euler, géodésie WGS84 et orthodromie)"
-	},
-	{
-		"feature": "Système de Référence",
-		"geometryCompass": "Plan bidimensionnel local (coordonnées cartésiennes x, y)",
-		"digitalCompass": "Repère géographique global 3D (Vrai Nord, Nord Magnétique et vecteur gravité)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "Dans quelle direction suis-je orienté avec une boussole en ligne ?",
-		"a": "Tenez votre téléphone à plat et observez le haut du cadran. Le grand nombre indique votre cap exact en degrés (0° à 360°) et la lettre la direction cardinale : 0° est le Nord (N), 90° l’Est (E), 180° le Sud (S) et 270° l’Ouest (W). Si le cadran indique 45°, vous êtes orienté vers le Nord-Est (NE) ; à 225°, vers le Sud-Ouest (SW)."
+		q: 'Dans quelle direction suis-je orienté avec cette boussole en ligne ?',
+		a: 'Tenez votre smartphone bien à plat dans la paume de votre main. Le grand chiffre en haut du cadran indique votre cap exact en degrés (0° à 359°) et la lettre cardinale (N, NE, E, SE, S, SO, O, NO) vous indique la direction vers laquelle vous regardez.',
 	},
 	{
-		"q": "Boussole en ligne : Où est le Nord et quelle est ma direction du nord ?",
-		"a": "Sur cette boussole, la pointe rouge de l’aiguille indique toujours le Vrai Nord (0°/360°). Tenez votre smartphone bien à plat dans votre paume. La direction indiquée par la pointe rouge est votre Nord. Si l’aiguille pointe devant vous, vous faites face au Nord ; si elle pointe à gauche, le Nord est à votre gauche."
+		q: 'Où se trouve le nord et comment le trouver ?',
+		a: 'La pointe rouge de l\'aiguille indique toujours le nord (0°/360° en haut du cadran). Activez le mode "Nord vrai" pour que la boussole corrige automatiquement la déclinaison magnétique locale.',
 	},
 	{
-		"q": "Vers où suis-je tourné / quelle est ma direction sur la boussole ?",
-		"a": "Votre direction de visée (azimut) correspond au bord supérieur de votre smartphone. Quand vous pivotez, le cadran tourne sous le repère fixe et affiche votre orientation cardinale (N, NE, E, SE, S, SO, O, NO) et vos degrés continus en temps réel."
+		q: 'Où se trouvent l\'Est, l\'Ouest, le Nord et le Sud ?',
+		a: 'Sur un cadran de boussole à 360° : le Nord est à 0°, l\'Est est à 90° (sur votre droite face au nord), le Sud est à 180° (directement derrière vous) et l\'Ouest est à 270° (sur votre gauche). En journée, le soleil se lève vers l\'est et se couche vers l\'ouest.',
 	},
 	{
-		"q": "Comment utiliser une boussole en ligne ?",
-		"a": "L’utilisation est très simple : (1) Ouvrez trueonlinecompass.com dans votre navigateur (Safari, Chrome, Firefox). (2) Cliquez sur « Activer la boussole en direct » et autorisez l’accès aux capteurs. (3) Tenez le téléphone à plat loin de tout métal. (4) Tournez sur vous-même ; le cadran à 360° affiche votre cap instantané et vos coordonnées GPS."
+		q: 'Comment utiliser cette boussole en ligne sur mobile ?',
+		a: 'Ouvrez cette page sur votre smartphone, appuyez sur "Activer la boussole", maintenez l\'appareil à plat et lisez votre cap. Si l\'aiguille oscille, décrivez un huit dans l\'air pour calibrer le capteur.',
 	},
 	{
-		"q": "Puis-je utiliser mon téléphone comme boussole ?",
-		"a": "Oui. La quasi-totalité des smartphones modernes intègrent un magnétomètre triaxial MEMS (capteur magnétique électronique) couplé à un accéléromètre et un gyroscope. Notre boussole web lit ces composants directement sans installation d’application."
+		q: 'Mon téléphone peut-il servir de boussole ?',
+		a: 'Oui. La quasi-totalité des smartphones modernes intègre un magnétomètre et des capteurs de mouvement. Notre outil y accède directement via votre navigateur sans installer d\'application.',
 	},
 	{
-		"q": "Mon téléphone peut-il me dire dans quelle direction je regarde ?",
-		"a": "Oui. Grâce aux algorithmes de fusion de capteurs, votre smartphone combine le champ magnétique et l’inclinaison pour calculer votre orientation au dixième de degré près par rapport aux pôles terrestres."
+		q: 'Quelle est la différence entre le nord magnétique et le nord vrai ?',
+		a: 'Le nord magnétique est le point vers lequel s\'oriente l\'aiguille aimantée ; le nord vrai est le pôle Nord géographique. La différence angulaire entre les deux est la déclinaison magnétique, corrigée automatiquement par notre outil.',
 	},
 	{
-		"q": "Où est la boussole dans Google (Google Maps & Chrome) ?",
-		"a": "Dans l’application Google Maps, une petite icône rouge et blanche apparaît en haut à droite dès que vous pivotez la carte ; un clic réoriente la carte vers le Nord. Google Chrome n’intègre pas de boussole native plein écran ; trueonlinecompass.com vous offre un outil 360° complet avec niveau à bulle."
+		q: 'Pourquoi le site demande-t-il ma position ?',
+		a: 'La position permet de calculer avec précision la déclinaison magnétique, la direction de la Qibla et la position du soleil. C\'est facultatif et tout est calculé localement sur votre appareil.',
 	},
 	{
-		"q": "Où se trouve la boussole sur mon téléphone portable ?",
-		"a": "Sur iPhone, Apple fournit l’application « Boussole » dans le dossier Utilitaires, ou vous pouvez ouvrir ce site dans Safari. Sur Android, ouvrez ce site dans Chrome ou utilisez les outils du fabricant. Le capteur physique est une micropuce MEMS soudée sur la carte mère."
+		q: 'Stockez-vous ou vendez-vous mes données de localisation ?',
+		a: 'Non. Il n\'y a aucun traceur, aucun système d\'analyse et aucun serveur de stockage. Vos données de capteurs et GPS restent privées et sont effacées dès que vous fermez la page.',
 	},
-	{
-		"q": "Quels téléphones portables ont un capteur boussole ?",
-		"a": "Tous les iPhone d’Apple (depuis l’iPhone 3GS jusqu’à l’iPhone 16 / Pro) et la majorité des smartphones Android de moyenne et haute gamme (Samsung Galaxy S et A, Google Pixel, Xiaomi, Motorola, OnePlus) possèdent un magnétomètre physique."
-	},
-	{
-		"q": "Comment connaître sa direction sans boussole en ligne ?",
-		"a": "Plusieurs repères naturels permettent de s’orienter : (1) Le soleil et les ombres : le soleil se lève à l’Est, passe au Sud à midi (hémisphère nord) et se couche à l’Ouest. L’ombre d’un bâton se déplace d’ouest en est. (2) Montre à aiguilles : pointez l’aiguille des heures vers le soleil ; la bissectrice avec midi indique le Sud. (3) La nuit : repérez l’Étoile Polaire dans l’alignement de la Grande Ourse pour trouver le Vrai Nord. (4) Calculateur Solaire : utilisez notre outil en ligne de position du soleil."
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "Londres, Royaume-Uni",
-		"value": "≈ +0.2° Est",
-		"impact": "Divergence cartographique négligeable"
-	},
-	{
-		"place": "New York, États-Unis",
-		"value": "≈ −12.8° Ouest",
-		"impact": "Élevé : 225 m de décalage par kilomètre"
-	},
-	{
-		"place": "Los Angeles, États-Unis",
-		"value": "≈ +11.6° Est",
-		"impact": "Élevé : 205 m de décalage par kilomètre"
-	},
-	{
-		"place": "Sydney, Australie",
-		"value": "≈ +12.5° Est",
-		"impact": "Forte déviation vers l'est"
-	},
-	{
-		"place": "Le Cap, Afrique du Sud",
-		"value": "≈ −25.4° Ouest",
-		"impact": "Extrême : 450 m de décalage par kilomètre"
-	},
-	{
-		"place": "Tokyo, Japon",
-		"value": "≈ −8.2° Ouest",
-		"impact": "Correction constante vers l'ouest"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "Nord",
-		"quadrant": "Cardinal"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "Nord-Nord-Est",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "Nord-Est",
-		"quadrant": "Intercardinal"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "Est-Nord-Est",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "Est",
-		"quadrant": "Cardinal"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "Est-Sud-Est",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "Sud-Est",
-		"quadrant": "Intercardinal"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "Sud-Sud-Est",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "Sud",
-		"quadrant": "Cardinal"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "Sud-Sud-Ouest",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "Sud-Ouest",
-		"quadrant": "Intercardinal"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "Ouest-Sud-Ouest",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "Ouest",
-		"quadrant": "Cardinal"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "Ouest-Nord-Ouest",
-		"quadrant": "Intercardinal secondaire"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "Nord-Ouest",
-		"quadrant": "Intercardinal"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "Nord-Nord-Ouest",
-		"quadrant": "Intercardinal secondaire"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "Boussole Navigateur MEMS (Fusion de Capteurs)",
-		"operatingPrinciple": "Magnétomètre triaxial à effet Hall fusionné avec accéléromètre et gyroscope de vitesse",
-		"accuracy": "±1.0° à ±2.5° (compensation d'inclinaison et correction de déclinaison automatiques)",
-		"advantages": "Sans téléchargement, alignement automatique sur carte, affichage tête haute nuit, Qibla et coordonnées",
-		"limitations": "Nécessite un composant magnétomètre matériel ; sensible aux masses métalliques proches"
-	},
-	{
-		"tech": "Boussole Magnétique Traditionnelle à Bain d'Huile",
-		"operatingPrinciple": "Aiguille en acier aimanté suspendue dans un liquide alignée sur les lignes de flux magnétique",
-		"accuracy": "±2.0° à ±5.0° (selon l'amortissement du fluide et la mise à niveau manuelle)",
-		"advantages": "Zéro pile nécessaire, insensibilité absolue aux anomalies logicielles",
-		"limitations": "Pointe uniquement le nord magnétique ; nécessite un calcul manuel ; formation de bulles en altitude"
-	},
-	{
-		"tech": "Compas Cinématique Satellite GPS (COG)",
-		"operatingPrinciple": "Décalage Doppler des micro-ondes porteuses et vecteurs de positionnement GNSS séquentiels",
-		"accuracy": "±0.5° à ±1.0° (en déplacement continu supérieur à 3 km/h)",
-		"advantages": "Insensible aux interférences magnétiques de coque métallique et gisements de minerai",
-		"limitations": "Totalement inopérant à l'arrêt ; perte de signal en tunnel ou canopée forestière dense"
-	},
-	{
-		"tech": "Gyrocompas Maritime et Aéronautique",
-		"operatingPrinciple": "Précession de gyroscopes électriques ultra-rapides asservis à l'axe de rotation terrestre",
-		"accuracy": "±0.1° à ±0.3° (référence géographique vraie pure)",
-		"advantages": "Indique directement le Nord Vrai sans aucune déviation magnétique à bord des navires en acier",
-		"limitations": "Poids élevé, requiert une alimentation électrique continue et plusieurs heures de stabilisation"
-	}
 ];
 ---
 
 <Layout
 	path="/fr/"
-	title="Où est le Nord ? Boussole en Ligne Gratuite (Nord Vrai en Direct)"
-	description="Trouvez où est le nord maintenant depuis votre position. Boussole en ligne gratuite et précise indiquant le nord vrai et magnétique sans installer d'application."
-	keywords="où est le nord, trouver le nord, boussole en ligne, boussole gratuite, nord vrai vs magnétique, déclinaison magnétique, boussole smartphone, direction nord"
+	title="Boussole en Ligne — Outil Gratuit pour Trouver le Nord"
+	description="Boussole en ligne gratuite pour trouver le nord depuis votre position. Cap en direct avec nord vrai et magnétique, déclinaison, chercheur de Qibla et position solaire."
+	keywords="boussole en ligne, boussole gratuite, trouver le nord, quelle direction je regarde, cap boussole, boussole mobile, nord vrai"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
 				<div class="badge mx-auto">gratuit · privé · sans installation</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					Où est le Nord ? Boussole en Ligne Pointant vers le Nord Vrai
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">Une boussole qui pointe vers le nord vrai, pas seulement magnétique.</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					Cap de l'appareil en temps réel avec déclinaison automatique, coordonnées GPS, direction Qibla et position du soleil — tout dans votre navigateur. Rien à installer, rien à envoyer.
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">Cap en temps réel avec déclinaison automatique, coordonnées GPS, direction de la Qibla et position du soleil — directement dans votre navigateur.</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">Trouver où est le Nord</a>
-					<a href="#compass" class="btn-secondary">Ouvrir la Boussole Plein Écran</a>
+					<a href="/fr/location/" class="btn-primary">Me localiser</a>
+					<a href="#about" class="btn-secondary">Comment ça marche</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
 				<p class="eyebrow mb-2">nord vrai vs magnétique</p>
 				<p class="text-sm text-body leading-6">
-					Déclinaison calculée en temps réel via le modèle magnétique mondial NOAA/BGS pour faire coïncider votre cap avec les cartes topographiques partout sur le globe.
+					La déclinaison est calculée automatiquement via le modèle magnétique mondial — lisez les deux caps d'un coup d'œil.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">100% confidentialité sur l'appareil</p>
+				<p class="eyebrow mb-2">confidentialité totale</p>
 				<p class="text-sm text-body leading-6">
-					Toute la fusion de capteurs, le calibrage magnétomètre et les calculs géodésiques s'exécutent localement dans le moteur JavaScript. Aucun compte, aucun cookie, aucun suivi serveur.
+					Le traitement des capteurs s'effectue sur votre appareil. Aucun compte, aucun suivi et aucune donnée envoyée sur serveur.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">pwa utilisable hors ligne</p>
+				<p class="eyebrow mb-2">compatible partout</p>
 				<p class="text-sm text-body leading-6">
-					S'installe directement sur votre écran d'accueil via le cache Service Worker. La boussole, l'inclinomètre et les convertisseurs fonctionnent sans réseau mobile en pleine nature.
+					Fonctionne sur Chrome, Safari et Firefox sous iOS et Android, avec bascule automatique sur le cap GPS en déplacement.
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">détecteur d'orientation instantané</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Où Est le Nord Depuis Ma Position Actuelle ?
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>Réponse Directe :</strong> Pour trouver le nord depuis votre position actuelle, tenez votre téléphone à plat horizontalement dans votre paume. Regardez le cadran au-dessus : lorsque l'aiguille pointe vers <strong class="text-ink font-semibold">0° (N)</strong>, votre téléphone fait face au <strong class="text-ink font-semibold">Nord Vrai</strong>. Si le cadran indique <strong class="text-ink font-semibold">90° (E)</strong>, vous faites face à l'Est et le Nord se trouve directement sur votre gauche.
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. détection instantanée</p>
-						<h3 class="text-base font-semibold text-ink mb-2">GPS et Magnétomètre</h3>
-						<p class="text-sm text-body leading-6">
-							Votre navigateur interroge en temps réel le magnétomètre triaxial et les coordonnées GPS de votre appareil pour calculer votre cap sans installer d'application.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. nord vrai vs magnétique</p>
-						<h3 class="text-base font-semibold text-ink mb-2">Déclinaison Corrigée</h3>
-						<p class="text-sm text-body leading-6">
-							Les boussoles physiques pointent vers le nord magnétique, déviant jusqu'à 20°. Notre boussole applique le modèle WMM de la NOAA pour vous guider vers le nord géographique réel.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. direction du regard</p>
-						<h3 class="text-base font-semibold text-ink mb-2">Dans Quelle Direction Je Regarde ?</h3>
-						<p class="text-sm text-body leading-6">
-							Le chiffre affiché en haut du cadran indique votre orientation exacte : 0° pour le Nord, 90° pour l'Est, 180° pour le Sud et 270° pour l'Ouest.
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">Guide : Dans quelle direction je regarde ? →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">Orientation de votre maison →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">Étalonner la boussole du téléphone →</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">mathématiques et géométrie</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Géométrie et Mathématiques de la Boussole : Le Cercle de 360°
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Pourquoi une boussole a-t-elle 360 degrés et comment relier la géométrie euclidienne à la navigation ? Comprenez les azimuts, les relèvements inverses et la trigonométrie.
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. La Géométrie du Cercle de 360 Degrés</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Une rotation complète forme un cercle de 360 degrés. Cette division sexagécimale babylonienne fut choisie car 360 possède 24 diviseurs entiers, facilitant la division en quadrants sans décimales infinies.
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. Degrés de Boussole vs. Radians</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Les navigateurs lisent des degrés (0° à 360°), tandis que les moteurs informatiques calculent en radians. La formule de conversion est : Radians = Degrés × (π / 180°).
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Compas de Dessin Géométrique vs. Boussole de Navigation</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							En français, le compas trace des arcs et cercles sur papier, tandis que la boussole indique les directions terrestres. Tous deux partagent les mêmes lois géométriques. Si vous cherchez un espace numérique pour dessiner des figures géométriques ou tracer des schémas d'angles, vous pouvez utiliser <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> directement dans votre navigateur sans aucune installation :
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">Comparaison : Compas de Dessin Géométrique vs Boussole Numérique</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Critère</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Compas de Géométrie (Tracé)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">Boussole Numérique en Ligne</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">Calcul de l’Azimut Inverse (Relèvement Retour)</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						Pour revenir exactement sur vos pas en randonnée ou en mer :
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						Exemple : Aller au cap 045° (Nord-Est) correspond à un retour au cap 045° + 180° = 225° (Sud-Ouest).
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">direction de prière qibla</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Boussole en Ligne pour la Qibla : Direction Exacte de La Mecque
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Déterminez la direction précise de la Qibla vers la Kaaba à La Mecque depuis vos coordonnées GPS, alignée sur le Vrai Nord.
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">Calcul de l’Azimut Géodésique de la Qibla</h3>
-						<p class="text-sm text-body leading-6">
-							La Qibla est le grand cercle orthodromique reliant votre position à la Kaaba à La Mecque (21° 25′ 21″ N, 39° 49′ 34″ E), calculé par trigonométrie sphérique :
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							La formule orthodromique tient compte de la courbure terrestre pour indiquer le trajet le plus direct.
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">Étapes pour s’Orienter vers La Mecque</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>Autorisez la géolocalisation dans votre navigateur.</li>
-								<li>Tenez votre smartphone bien à plat dans votre main.</li>
-								<li>Repérez l’icône vert émeraude de la Kaaba sur le cadran.</li>
-								<li>Tournez sur vous-même jusqu’à aligner l’aiguille avec le repère émeraude.</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/fr/qibla/" class="text-link text-xs font-semibold hover:underline">Consulter la page dédiée à la Qibla avec distance de La Mecque →</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">compatibilité navigateur</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Boussole en Ligne sur Google Chrome et Mobiles
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Beaucoup cherchent une boussole sur Google. Bien que Google Maps oriente la carte lors de vos déplacements, il manque un cadran 360° autonome avec niveau à bulle.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Notre boussole fonctionne directement dans Google Chrome, Android, Safari sur iOS, Firefox et Samsung Internet.
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Google Chrome sur Android</h3>
-						<p class="text-xs text-body leading-5">
-							Accès fluide aux capteurs via l’API W3C DeviceOrientation. Il suffit de cliquer sur « Autoriser ».
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Apple Safari sur iOS</h3>
-						<p class="text-xs text-body leading-5">
-							Compatibilité avec l’API webkitCompassHeading pour un vrai nord matériel sans installer d’app.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Recoupement avec Google Maps</h3>
-						<p class="text-xs text-body leading-5">
-							Vérifiez votre orientation par rapport aux vues satellite, aux coordonnées GPS et au plan de rue.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">la suite complète de navigation</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				Huit Outils Géodésiques Dédiés. Une Plateforme Unifiée.
+			<p class="eyebrow">boîte à outils</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				Une boussole, tous les instruments indispensables.
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				Chaque outil est optimisé pour une exécution immédiate dans le navigateur, sans dépendance externe, avec une latence minimale et une précision algorithmique professionnelle.
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Des outils de navigation et de mesure dédiés, exécutés localement et sans latence sur votre appareil.
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">boussole</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Boussole Numérique</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Cadran 360° réactif avec aiguille fluide, affichage des degrés en temps réel, 16 points cardinaux, compensation d'inclinaison et bascule nord vrai.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Lancer la boussole →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">boussole</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Cap en direct</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Cadran à 360° avec aiguille fluide, nord vrai et magnétique, et indicateur de précision en temps réel.
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/fr/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">inclinomètre</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Niveau à Bulle</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Niveau circulaire en œil-de-bœuf et fioles tubulaires mesurant tangage, roulis, angle combiné et pourcentage de pente avec zéro relatif et retour haptique.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Lancer le niveau →</span>
+				<a href="/fr/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">position</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Coordonnées GPS</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Latitude, longitude, altitude et précision en formats décimal, DMS et UTM — avec partage et ouverture dans les cartes.
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/fr/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">vitesse & alt</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Tachymètre GPS</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Mesure de vitesse cinématique par effet Doppler satellite avec sélection d'unités (km/h, mph, nœuds, m/s), altitude WGS84 et compteur kilométrique.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Lancer le compteur →</span>
+				<a href="/fr/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">qibla</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Direction de La Mecque</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Cap orthodromique et distance précise vers la Kaaba calculés depuis vos coordonnées géographiques.
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/fr/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">navigation</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Cap & Relèvement</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Calcul d'azimut orthodromique, cap inverse et distance de Haversine avec conversion universelle de coordonnées entre Degrés Décimaux, DMS, UTM et Plus Codes.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Lancer le calcul →</span>
+				<a href="/fr/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">relèvement</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Calculateur de cap</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Cap et distance orthodromique entre deux coordonnées pour la randonnée et la navigation maritime.
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/fr/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">position</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Coordonnées GPS</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Latitude, longitude géodésique de haute précision, altitude au-dessus du niveau de la mer et rayon d'incertitude avec copie en un clic et routage cartographique.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Voir les coordonnées →</span>
+				<a href="/fr/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">soleil</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Position du soleil</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Azimut et élévation solaire en temps réel, heures de lever, midi solaire et coucher de soleil pour tout lieu.
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/fr/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">qibla</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Direction de La Mecque</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Azimut de grand cercle vers la Kaaba à La Mecque avec distance géodésique en kilomètres et milles marins, et repère visuel dynamique sur le cadran.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Trouver la Qibla →</span>
+				<a href="/fr/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">soleil & lune</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Direction soleil & lune</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Positions simultanées du soleil et de la lune projetées sur le cadran de la boussole pour vous orienter de jour comme de nuit.
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/fr/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">astronomie</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Position du Soleil</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Azimut solaire en direct, angle d'élévation, heures de lever/coucher et midi solaire vrai pour la photographie et le calage de panneaux solaires.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Voir la position solaire →</span>
+				<a href="/fr/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">niveau</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Niveau à bulle</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Niveau à bulle numérique et inclinomètre de précision pour l'aménagement, le bricolage et les véhicules de loisirs.
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/fr/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">céleste</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Boussole Soleil & Lune</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Azimuts solaire et lunaire projetés directement sur la lunette de la boussole pour la navigation astronomique et l'orientation céleste de jour comme de nuit.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Ouvrir la boussole céleste →</span>
+				<a href="/fr/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">tachymètre</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Tachymètre GPS</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Vitesse au sol satellite en temps réel, altitude et cap avec unités ajustables (km/h, mph, nœuds).
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						Sans inscription ni suivi. Tous les calculs tournent localement dans votre navigateur et disparaissent à la fermeture.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">physique des capteurs & informatique</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					L'Ingénierie Derrière la Fusion de Capteurs dans le Navigateur
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Beaucoup pensent qu'une boussole sur smartphone est une simple aiguille numérique réagissant à un aimant. En réalité, produire un cap stable et sans à-coups sur un écran de verre tactile est l'un des accomplissements les plus sophistiqués du génie électronique et aérospatial contemporain.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					En ouvrant ce site sur mobile, notre code établit une liaison directe avec les API DeviceOrientationEvent et DeviceMotionEvent du W3C pour interroger trois microsystèmes électromécaniques (MEMS) gravés sur silicium :
-				</p>
+			<p class="eyebrow">fonctionnement</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">Conçue pour une précision sans compromis.</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Le magnétomètre, le gyroscope et l'accéléromètre de votre téléphone alimentent un moteur d'orientation compensé en inclinaison et calé sur le modèle géomagnétique mondial.
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. Le Magnétomètre Triaxial (Sonde de Flux)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Exploitant l'effet Hall ou la magnétorésistance anisotrope (AMR), il quantifie la densité de flux magnétique ambiant selon trois axes orthogonaux (X, Y et Z) en microteslas (µT). Le champ terrestre étant faible (30 à 60 µT), le capteur est particulièrement sensible aux bruits électromagnétiques environnants.
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. L'Accéléromètre Capacitif Triaxial (Référence Gravitationnelle)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Des masses de polysilicon suspendues à des microressorts fléchissent sous l'effet de la pesanteur terrestre (1g ≈ 9.80665 m/s²). La mesure différentielle des capacités sur plaques fixes détermine la direction du sol, fournissant les angles de tangage (β) et de roulis (γ).
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Le Gyroscope Vibratoire Triaxial (Vitesse Angulaire)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Des anneaux de silicium oscillants subissent des forces de Coriolis lors de toute rotation, produisant une tension proportionnelle à la vitesse angulaire (rad/s). Insensible aux déviations magnétiques, il est sujet à une dérive d'intégration temporelle.
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">Fusion de capteurs</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Le cap combine orientation et données magnétiques, filtrées en direct pour garantir une aiguille parfaitement stable.
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">La Solution Mathématique : Compensation d'Inclinaison en Temps Réel</h3>
-				<p class="mt-3 text-body leading-7">
-					Une aiguille physique ne fonctionne qu'à plat ; inclinée, la gravité la tire vers le bas et engendre une erreur de pendage. La boussole numérique résout ce problème par <strong>transformation matricielle des angles d'Euler</strong>.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Grâce aux angles de tangage (θ) et de roulis (φ) de l'accéléromètre, les lectures magnétiques tridimensionnelles brutes (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) sont projetées mathématiquement dans le plan horizontal :
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// Matrice de Projection Vectorielle Horizontale</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// Cap Calibré en Degrés</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Correction du nord vrai</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						La déclinaison varie de −30° à +30° selon le lieu. Nous appliquons les données géomagnétiques officielles pour pointer vers le nord réel de vos cartes.
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					Enfin, notre logiciel applique une <strong>interpolation linéaire sphérique (SLERP) couplée à un filtre passe-bas</strong>. Cela élimine les tremblements de la main et vibrations mécaniques, assurant une rotation fluide de l'aiguille à 60 images par seconde.
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Local et privé</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Vos coordonnées, le cap de la Qibla et les positions célestes sont calculés dans votre navigateur sans jamais transiter par un serveur.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">cartographie & géodésie</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Nord Vrai vs Nord Magnétique : La Géométrie de la Navigation
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					L'erreur la plus dangereuse en plein air consiste à croire que la boussole pointe vers le haut de la carte. Ce n'est pas le cas. Ne pas distinguer les trois nord fondamentaux est la cause première de désorientation des randonneurs et navigateurs.
+				<p class="eyebrow text-center">la boussole numérique gratuite</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">Qu'est-ce qu'une boussole en ligne ?</h2>
+				<p class="mt-6 text-body-lg text-body">
+					Une <strong>boussole en ligne</strong> est un instrument de navigation qui fonctionne directement dans votre navigateur web, sans aucune application à télécharger. Elle transforme les capteurs internes de votre téléphone en indicateur d'orientation précis en degrés et points cardinaux.
 				</p>
+				<p class="mt-4 text-body leading-7">
+					Contrairement aux aiguilles physiques qui peuvent se bloquer, la boussole numérique utilise la fusion sensorielle pour offrir une lecture stable et compensée en inclinaison.
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">géographique</p>
-						<h3 class="text-base font-semibold text-ink">Nord Vrai (NV)</h3>
-						<p class="mt-2 text-xs text-body leading-5">L'axe nord fixe autour duquel tourne la planète. Tous les méridiens y convergent. Référence des cartes, du GPS et de la topographie.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">géomagnétique</p>
-						<h3 class="text-base font-semibold text-ink">Nord Magnétique (NM)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Le point en Arctique où les lignes de flux plongent à la verticale. Il migre de 40 à 55 km par an sous l'effet des courants du noyau fluide.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">projeté</p>
-						<h3 class="text-base font-semibold text-ink">Nord de Grille (NG)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Les lignes verticales des quadrillages cartographiques projetés (UTM ou Lambert). Il diffère légèrement du nord vrai en raison de la projection plane.</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Boussole pour la géométrie et les maths</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Mesurez des angles d'orientation, convertissez entre relèvements et points de la rose des vents, et calculez la distance de grand cercle entre deux coordonnées terrestres.
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Chercheur de Qibla pour la prière</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Calculez la direction exacte vers la Kaaba à La Mecque depuis vos coordonnées actuelles, avec le cap en degrés et la distance en kilomètres et en miles.
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">Règle Mathématique du Calcul de Déclinaison</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">Comment savoir quelle direction vous regardez</h3>
 				<p class="mt-3 text-body leading-7">
-					L'écart angulaire entre le Nord Vrai et le Nord Magnétique à votre position exacte s'appelle la <strong>Déclinaison Magnétique</strong> (ou variation magnétique dans la marine) :
+					Tenez votre téléphone à plat devant vous. Le bord supérieur pointe dans votre ligne de visée : le nombre en haut indique votre angle d'azimut (de 0° à 359°) et la mention cardinale vous indique si vous regardez vers le Nord, le Nord-Est, l'Est, le Sud-Est, le Sud, le Sud-Ouest, l'Ouest ou le Nord-Ouest.
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">Cap Vrai = Cap Magnétique + Déclinaison</p>
-					<p class="text-xs text-mute mt-2">(la déclinaison Est est comptée positivement [+] et la déclinaison Ouest négativement [−])</p>
-				</div>
-
-				<p class="text-body leading-7">
-					La marine perpétue le mémo séculaire : <em>"Déclinaison Est s'ajoute, déclinaison Ouest se retranche"</em> lors du passage du cap magnétique au cap vrai.
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>À New York (Déclinaison ≈ −13° Ouest) :</strong> Si votre boussole magnétique indique 90° (Est), votre cap géographique réel est 90° + (−13°) = <strong>77°</strong>. Vous faites route 13 degrés plus au nord que l'Est réel !</li>
-					<li><strong>À Los Angeles (Déclinaison ≈ +12° Est) :</strong> Si votre boussole indique 90°, votre cap géographique réel est 90° + (+12°) = <strong>102°</strong>.</li>
+				<h3 class="mt-10 text-display-sm text-ink">Les points cardinaux : Nord, Est, Sud et Ouest</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">Nord (0° ou 360°) :</strong> La direction de référence vers le pôle géographique.</li>
+					<li><strong class="text-ink font-medium">Est (90°) :</strong> Un quart de tour à droite depuis le Nord ; direction où le soleil se lève.</li>
+					<li><strong class="text-ink font-medium">Sud (180°) :</strong> À l'opposé du Nord ; là où le soleil atteint son zénith à midi dans l'hémisphère nord.</li>
+					<li><strong class="text-ink font-medium">Ouest (270°) :</strong> À l'opposé de l'Est ; direction du coucher du soleil.</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					En sélectionnant <strong>"Nord Vrai"</strong> sur notre boussole, l'algorithme applique automatiquement le vecteur de déclinaison WMM / NOAA local, alignant votre cadran directement sur les repères de votre carte.
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Repères Mondiaux de Déclinaison Magnétique</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Position Globale</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Déclinaison Géomagnétique</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Conséquence sur la Navigation (par km parcouru)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					Valeurs calculées selon l'époque actuelle du World Magnetic Model. Activez la géolocalisation pour une précision submétrique continue.
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">guide pratique de terrain</p>
-				<h2 class="mt-3 text-display-lg text-ink">Applications Concrètes dans les Métiers de Terrain</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Du génie civil et de l'architecture solaire aux expéditions et au sauvetage en milieu naturel :
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">Randonnée & Orientation Topographique</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Alignez vos cartes papier en quelques secondes. Recoupez deux amers visuels avec notre <a href="/fr/bearing/" class="text-link underline hover:text-ink">calculateur de relèvement</a> pour effectuer un relèvement inverse et fixer vos coordonnées sans réseau mobile.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">Bâtiment & Travaux de Précision</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Utilisez le <a href="/fr/level/" class="text-link underline hover:text-ink">niveau à bulle numérique</a> pour vérifier la pente réglementaire d'évacuation des eaux (2 cm/m), contrôler les rampes PMR et mesurer la pente de chevrons de toiture.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">Optimisation de Panneaux Solaires</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Maximisez votre production de kWh en calant les panneaux solaires plein Sud Vrai (hémisphère nord) ou plein Nord Vrai (hémisphère sud) avec notre boussole corrigée, et réglez l'inclinaison à l'inclinomètre.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">Mise à Niveau de Vans & Camping-Cars</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Préservez les réfrigérateurs à absorption d'ammoniac (qui surchauffent et tombent en panne définitive au-delà de 3° d'inclinaison). Posez le téléphone sur le plan de travail et calez la bulle dans la cible verte.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">Analyse Immobilière & Ensoleillement</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Évaluez l'exposition solaire, l'apport thermique passif et les vents dominants. Comparez la lumière matinale d'un balcon à celle du coucher de soleil avec notre <a href="/fr/sun/" class="text-link underline hover:text-ink">outil de trajectoire solaire</a>.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">Photographie & Repérages Cinéma</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Anticipez l'azimut exact de l'Heure Dorée et de l'Heure Bleue des jours à l'avance. Orientez votre smartphone vers le repère solaire du cadran pour visualiser l'endroit exact où l'aube illuminera le relief.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">dépannage & haute précision</p>
-					<h2 class="mt-3 text-display-lg text-ink">Maîtriser le Calibrage et les Perturbations du Magnétomètre</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						Contrairement à un objectif photo ou un récepteur satellite GPS, un magnétomètre ne reçoit pas un signal isolé : il mesure la somme vectorielle de <em>tous les champs magnétiques présents autour de lui</em>.
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						Les ingénieurs en électronique scindent les perturbations magnétiques en deux catégories distinctes :
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Distorsion de Fer Dur (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Causée par des composants aimantés permanents du téléphone lui-même (haut-parleurs, stabilisateurs d'appareil photo et aimants MagSafe). Elle engendre un décalage vectoriel fixe décentrant la sphère de mesure.
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Distorsion de Fer Doux (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Provoquée par les masses ferromagnétiques passives environnantes (poutrelles d'acier, ferraillage de dalles en béton, carrosseries de voiture et radiateurs en fonte) qui déforment le champ sphérique en ellipsoïde.
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						Le célèbre <strong>"geste en huit"</strong> relève d'une nécessité mathématique : balayer l'espace tridimensionnel permet au filtre de Kalman du système de cartographier l'ellipsoïde perturbé et d'en calculer la matrice inverse afin de rétablir une sphère parfaite.
+					<p class="eyebrow">étalonnage</p>
+					<h2 class="mt-3 text-display-lg text-ink">Obtenir la mesure la plus fiable.</h2>
+					<p class="mt-3 text-body-lg text-body">
+						Les capteurs magnétiques sont sensibles aux métaux environnants. Quelques secondes d'étalonnage permettent de stabiliser immédiatement la lecture.
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">Protocole de Calibrage en 4 Étapes</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Écarter les Accessoires Métalliques</h4>
-								<p class="mt-1 text-xs text-body leading-5">Retirez les étuis magnétiques ou avec béquille métallique, et tenez-vous à au moins 1,5 mètre des ordinateurs portables, moteurs en marche et enceintes acoustiques.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Poser dans la Paume à l'Horizontale</h4>
-								<p class="mt-1 text-xs text-body leading-5">Maintenez le téléphone à plat dans la paume de votre main, écran tourné vers le ciel, parfaitement parallèle au sol pour capter le vecteur horizontal maximal.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Tracer le Huit Tridimensionnel</h4>
-								<p class="mt-1 text-xs text-body leading-5">Faites pivoter votre poignet selon la forme du signe infini (∞) pendant 8 à 10 secondes en faisant varier le tangage et le roulis jusqu'au vert.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Recouper avec l'Azimut Solaire</h4>
-								<p class="mt-1 text-xs text-body leading-5">Par temps clair, vérifiez le repère solaire jaune sur le cadran : s'il s'aligne avec le soleil visible dans le ciel, votre appareil est calibré à 100%.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">comparatif d'instruments</p>
-				<h2 class="mt-3 text-display-lg text-ink">Comparatif des Technologies Modernes de Boussole</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Comprendre les fondements physiques de chaque famille d'instruments pour choisir l'outil idéal selon vos conditions de déplacement :
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Matrice comparative des technologies de capteurs de navigation</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Technologie</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Principe Physique</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Précision Typique</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Avantages Clés</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Limites Environnementales</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">référence cartographique</p>
-				<h2 class="mt-3 text-display-lg text-ink">La Rose des Vents Nautique à 16 Points</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Relèvements de référence maritime et aéronautique internationale, subdivisions angulaires et secteurs cardinaux de 0.0° à 360.0°.
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Tenez l'appareil bien à plat</p>
+							<p class="mt-1 text-sm text-body">Maintenez l'écran parallèle au sol, dans votre paume ou sur une surface plane.</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Tracez un huit dans l'air</p>
+							<p class="mt-1 text-sm text-body">Déplacez doucement le smartphone en formant un huit pendant quelques secondes.</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Éloignez-vous des métaux</p>
+							<p class="mt-1 text-sm text-body">Évitez les ordinateurs portables, coques magnétiques et tables métalliques.</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Vérifiez avec le soleil</p>
+							<p class="mt-1 text-sm text-body">Le repère solaire sur le cadran permet de vérifier facilement votre orientation en plein jour.</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow text-center">questions fréquentes</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">Tout ce qu'il Faut Savoir sur la Navigation à la Boussole</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				Réponses techniques détaillées aux questions courantes sur les capteurs magnétiques, la géodésie et les outils de navigation.
-			</p>
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow text-center">foire aux questions</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">Questions fréquentes.</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">navigation dans le navigateur</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">Prêt à Trouver Votre Cap ?</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				Activez dès maintenant votre boussole en ligne pour une orientation instantanée et fiable : gratuite, privée et exécutée sur votre appareil.
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">disponible à tout moment</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">Trouvez votre orientation.</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				Pointez votre téléphone vers le nord, vérifiez votre Qibla ou calculez un cap — dans un outil gratuit et sans pub.
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">Lancer la Boussole en Direct</a>
-				<a href="/fr/level/" class="btn-secondary-inverted">Essayer le Niveau à Bulle</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">Ouvrir la boussole</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'Boussole en Ligne',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/fr/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'Boussole numérique gratuite et précise pour trouver le nord vrai et magnétique directement dans votre navigateur.',
+				description: 'Boussole en ligne gratuite pour trouver le nord depuis votre position. Cap en direct avec nord vrai et magnétique.',
 			},
 			{
 				'@type': 'FAQPage',

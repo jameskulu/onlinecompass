@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "الغرض الأساسي",
-		"geometryCompass": "رسم الدوائر الهندسية وتنصيف الزوايا وقياس الخطوط الإقليدية على الورق الهندسي",
-		"digitalCompass": "قياس زوايا السمت اللحظية والاتجاهات الأصلية والتوجيه الزاوي بالنسبة للأرض"
-	},
-	{
-		"feature": "وحدات القياس",
-		"geometryCompass": "طول نصف القطر (سم أو بوصة) والراديان لبناء الأشكال الدائرية",
-		"digitalCompass": "درجات دائرية كاملة 360° (من 0.0° إلى 359.9°)، والميل الزاوي، ووردة الرياح 16 اتجاهاً"
-	},
-	{
-		"feature": "الأساس الرياضي",
-		"geometryCompass": "الهندسة الإقليدية المستوية (إنشاءات الفرجار والمسطرة، نظرية فيثاغورس)",
-		"digitalCompass": "مثلثات كروية (مصفوفات دوران أويلر، جيوديسيا WGS84، والملاحة بالدوائر العظمى)"
-	},
-	{
-		"feature": "الإطار المرجعي",
-		"geometryCompass": "مستوى ثنائي الأبعاد محلي (إحداثيات ديكارتية x, y)",
-		"digitalCompass": "إطار مرجعي جغرافي ثلاثي الأبعاد (الشمال الحقيقي، الشمال المغناطيسي، والجاذبية)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "ما هو الاتجاه الذي أواجهه باستخدام البوصلة الإلكترونية عبر الإنترنت؟",
-		"a": "لمعرفة اتجاهك الحالي، أمسك هاتفك بشكل أفقي مستوٍ في راحة يدك وانظر إلى أعلى قرص البوصلة. يُظهر الرقم الكبير سمتك بالدرجات (0° إلى 360°) والحرف يوضح الاتجاه: 0° شمال (N)، 90° شرق (E)، 180° جنوب (S)، 270° غرب (W). إذا أشارت البوصلة إلى 45° فأنت تواجه الشمال الشرقي (NE)؛ وإذا أشارت إلى 225° فأنت تواجه الجنوب الغربي (SW)."
+		q: 'ما هو الاتجاه الذي أواجهه باستخدام هذه البوصلة الإلكترونية؟',
+		a: 'أمسك هاتفك بشكل أفقي مستوٍ في راحة يدك. يُظهر الرقم الكبير أعلى القرص سمتك الدقيق بالدرجات (0° إلى 359°) وتشير الحروف (N, NE, E, SE, S, SW, W, NW) إلى الاتجاه الذي تنظر إليه.',
 	},
 	{
-		"q": "البوصلة الإلكترونية: أين اتجاه الشمال وأين يقع شمالي؟",
-		"a": "في هذه البوصلة الرقمية، يشير رأس السهم الأحمر دائماً نحو الشمال الحقيقي (0°/360°). أمسك الهاتف مسطحاً؛ الاتجاه الذي يشير إليه الرأس الأحمر هو اتجاه الشمال بالنسبة لموقعك. إذا كان السهم للأمام مباشرة فأنت تواجه الشمال؛ وإذا كان لليسار فالشمال على يسارك."
+		q: 'أين يقع اتجاه الشمال وكيف أحدده؟',
+		a: 'يشير رأس السهم الأحمر دائماً نحو الشمال (0°/360° أعلى القرص). قم بتفعيل وضع "الشمال الحقيقي" لتقوم الأداة بتصحيح زاوية الانحراف المغناطيسي لتتوافق تماماً مع الخرائط الجغرافية.',
 	},
 	{
-		"q": "إلى أي جهة أتجه وما هو زاويتي على البوصلة؟",
-		"a": "يتحدد اتجاهك من خلال الحافة العلوية لهاتفك. أثناء دوران جسمك، تدور حلقة البوصلة بسلاسة تحت علامة القياس العلوية لتظهر الاتجاهات الأصلية (شمال، جنوب، شرق، غرب) والدرجات بدقة متناهية."
+		q: 'أين تقع جهات الشرق والغرب والشمال والجنوب؟',
+		a: 'في الدائرة 360 درجة: الشمال 0°، والشرق 90° (على يمينك عند مواجهة الشمال)، والجنوب 180° (خلفك مباشرة)، والغرب 270° (على يسارك). تشرق الشمس تقريباً من الشرق وتغرب من الغرب.',
 	},
 	{
-		"q": "كيف أستخدم البوصلة عبر الإنترنت؟",
-		"a": "الاستخدام سهل جداً: (1) افتح trueonlinecompass.com في متصفحك (سفاري أو كروم). (2) اضغط \"تفعيل البوصلة المباشرة\" وامنح إذن الحساسات والموقع. (3) احمل الهاتف أفقياً بعيداً عن المعادن. (4) استدر حول نفسك وسيدور القرص بزاوية 360 درجة بسرعة 60 إطاراً في الثانية."
+		q: 'كيف أستخدم البوصلة عبر الإنترنت في الهاتف؟',
+		a: 'افتح هذه الصفحة في متصفح هاتفك، واضغط "تفعيل البوصلة المباشرة"، وامنح إذن الحساسات، ثم احمل الهاتف أفقياً. إذا تأرجحت الإبرة، حرّك الهاتف في الهواء على شكل رقم 8 لمعايرة الحساس.',
 	},
 	{
-		"q": "هل يمكنني استخدام هاتفي كبوصلة؟",
-		"a": "نعم. تحتوي جميع الهواتف الذكية الحديثة على مقياس مغناطيسي ثلاثي المحاور MEMS (حساس مغناطيسي إلكتروني) مدمج مع مقياس تسارع وجيروسكوب. بوصلتنا تقرأ هذه الحساسات مباشرة عبر المتصفح دون الحاجة لتثبيت أي تطبيق."
+		q: 'هل يمكنني استخدام هاتفي كبوصلة؟',
+		a: 'نعم. تحتوي الهواتف الذكية الحديثة على مقياس مغناطيسي وحساسات حركة مدمجة. يقرأ موقعنا هذه الحساسات مباشرة عبر المتصفح دون الحاجة لتثبيت أي تطبيقات.',
 	},
 	{
-		"q": "هل يستطيع هاتفي تحديد وجهتي والجهة التي أنظر إليها؟",
-		"a": "نعم. تعمل خوارزميات دمج الحساسات على دمج بيانات المجال المغناطيسي والجاذبية الأرضية لتحديد وجهتك بدقة تصل إلى 0.1 درجة بالنسبة لأقطاب الأرض."
+		q: 'ما الفرق بين الشمال المغناطيسي والشمال الحقيقي؟',
+		a: 'الشمال المغناطيسي هو النقطة التي تشير إليها الإبرة الممغنطة؛ بينما الشمال الحقيقي هو القطب الشمالي الجغرافي للأرض. الزاوية بينهما تسمى الانحراف المغناطيسي، وتقوم بوصلتنا بتصحيحها تلقائياً.',
 	},
 	{
-		"q": "أين أجد البوصلة في جوجل (خرائط جوجل وجوجل كروم)؟",
-		"a": "في تطبيق خرائط جوجل على الهاتف، تظهر إبرة بوصلة حمراء وبيضاء صغيرة في الزاوية العلوية عند تدوير الخريطة، وبالنقر عليها تتجه الخريطة للشمال. وفي جوجل كروم لا توجد بوصلة ملء الشاشة مدمجة؛ لذلك يمكنك فتح trueonlinecompass.com في كروم للوصول لبوصلة كاملة مع ميزان الماء."
+		q: 'لماذا يُطلب إذن تحديد الموقع؟',
+		a: 'يُستخدم الموقع فقط لحساب الانحراف المغناطيسي الدقيق لمكانك، واتجاه القبلة، وموقع الشمس. الإذن اختياري وتتم كافة الحسابات محلياً داخل جهازك.',
 	},
 	{
-		"q": "أين توجد البوصلة في هاتفي وكيف أراها على الجوال؟",
-		"a": "في هواتف آيفون، توفر أبل تطبيق \"البوصلة\" مسبق التثبيت في مجلد الأدوات، أو افتح هذا الموقع في سفاري. وفي أندرويد افتح الموقع في جوجل كروم. الحساس الفعلي عبارة عن شريحة ميكروية مدمجة داخل اللوحة الأم للهاتف."
+		q: 'هل يتم حفظ أو مشاركة بيانات موقعي؟',
+		a: 'كلا. لا نستخدم أدوات تتبع أو قواعد بيانات خارجية. تتم معالجة بيانات الحساسات وإحداثيات GPS داخل متصفحك فقط وتُحذف فور إغلاق الصفحة.',
 	},
-	{
-		"q": "ما هي الهواتف المحمولة التي تحتوي على حساس البوصلة؟",
-		"a": "تقريباً جميع هواتف آيفون (من آيفون 3GS حتى آيفون 16 / برو) ومعظم هواتف أندرويد المتوسطة والرائدة (سلسلة سامسونج جالاكسي S و A، جوجل بكسل، شاومي، موتورولا) تحتوي على حساس مغناطيسي."
-	},
-	{
-		"q": "كيف أعرف الاتجاهات بدون بوصلة عبر الإنترنت؟",
-		"a": "يمكنك الاستدلال بالطبيعة: (1) الشمس والظلال: تشرق الشمس شرقاً وتكون في اتجاه الجنوب وقت الظهيرة (في النصف الشمالي) وتغرب غرباً. يتحرك رأس ظل العصا من الغرب إلى الشرق. (2) طريقة الساعة ذات العقارب: وجه عقرب الساعات للشمس؛ منتصف الزاوية بين العقرب والرقم 12 يشير للجنوب. (3) النجوم ليلاً: حدد النجم القطبي من بنات نعش الكبرى لمعرفة الشمال الحقيقي. (4) حاسبة الشمس الرقمية: استخدم أداة مسار الشمس المتوفرة في موقعنا."
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "لندن، المملكة المتحدة",
-		"value": "≈ +0.2° شرقاً",
-		"impact": "انحراف طفيف للغاية لا يؤثر على الخريطة"
-	},
-	{
-		"place": "نيويورك، الولايات المتحدة",
-		"value": "≈ −12.8° غرباً",
-		"impact": "مرتفع: انحراف 225 متراً لكل كيلومتر"
-	},
-	{
-		"place": "لوس أنجلوس، الولايات المتحدة",
-		"value": "≈ +11.6° شرقاً",
-		"impact": "مرتفع: انحراف 205 أمتار لكل كيلومتر"
-	},
-	{
-		"place": "سيدني، أستراليا",
-		"value": "≈ +12.5° شرقاً",
-		"impact": "انحراف ملحوظ جهة الشرق"
-	},
-	{
-		"place": "كيب تاون، جنوب أفريقيا",
-		"value": "≈ −25.4° غرباً",
-		"impact": "حاد جداً: انحراف 450 متراً لكل كيلومتر"
-	},
-	{
-		"place": "طوكيو، اليابان",
-		"value": "≈ −8.2° غرباً",
-		"impact": "تصحيح غربي دائم ومستمر"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "الشمال (North)",
-		"quadrant": "اتجاه رئيسي"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "شمال - شمال شرق",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "الشمال الشرقي",
-		"quadrant": "اتجاه فرعي"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "شرق - شمال شرق",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "الشرق (East)",
-		"quadrant": "اتجاه رئيسي"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "شرق - جنوب شرق",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "الجنوب الشرقي",
-		"quadrant": "اتجاه فرعي"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "جنوب - جنوب شرق",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "الجنوب (South)",
-		"quadrant": "اتجاه رئيسي"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "جنوب - جنوب غرب",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "الجنوب الغربي",
-		"quadrant": "اتجاه فرعي"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "غرب - جنوب غرب",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "الغرب (West)",
-		"quadrant": "اتجاه رئيسي"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "غرب - شمال غرب",
-		"quadrant": "اتجاه فرعي ثانوي"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "الشمال الغربي",
-		"quadrant": "اتجاه فرعي"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "شمال - شمال غرب",
-		"quadrant": "اتجاه فرعي ثانوي"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "بوصلة المتصفح MEMS (دمج الحساسات)",
-		"operatingPrinciple": "مقياس مغناطيسية تأثير هول مدمج مع مقياس تسارع وجيروسكوب لحساب السرعة الزاوية",
-		"accuracy": "±1.0° إلى ±2.5° (مع تعويض الميلان والتصحيح التلقائي لانحراف WMM)",
-		"advantages": "بدون تنزيل تطبيقات، مطابقة فورية لخطوط الخرائط، نمط ليلي HUD، القبلة والإحداثيات",
-		"limitations": "تتطلب وجود شريحة مغناطيسية بالجهاز؛ تتأثر بالمعادن القريبة والأغطية المغناطيسية"
-	},
-	{
-		"tech": "البوصلة المغناطيسية السائلة التقليدية",
-		"operatingPrinciple": "إبرة فولاذية ممغنطة تطفو في سائل وتصطف مع خطوط المجال المغناطيسي الأرضي",
-		"accuracy": "±2.0° إلى ±5.0° (تعتمد على تخميد السائل وحمل المستخدم لها بشكل أفقي مستوٍ)",
-		"advantages": "لا تحتاج لبطارية مطلقاً، محصنة ضد أعطال البرمجيات أو الشاشات",
-		"limitations": "تشير للشمال المغناطيسي فقط؛ تتطلب حسابات يدوية؛ ظهور فقاعات بالمرتفعات"
-	},
-	{
-		"tech": "بوصلة GPS الكينماتيكية عبر الأقمار الصناعية (COG)",
-		"operatingPrinciple": "انزياح تردد دوبلر لموجات الميكروويف ومتجهات المواقع المتتالية لأقمار GNSS",
-		"accuracy": "±0.5° إلى ±1.0° (عند الحركة المستمرة للأمام بسرعة تتجاوز 3 كم/ساعة)",
-		"advantages": "محصنة 100% ضد هياكل السفن الفولاذية والمعادن ورواسب خام الحديد في الأرض",
-		"limitations": "تتعطل تماماً عند التوقف؛ تفقد إشارات الأقمار الصناعية داخل الأنفاق والغابات الكثيفة"
-	},
-	{
-		"tech": "البوصلة الجيروسكوبية البحرية والجوية",
-		"operatingPrinciple": "مبادرة جيروسكوبات كهربائية فائقة السرعة تتناغم ميكانيكياً مع محور دوران الأرض",
-		"accuracy": "±0.1° إلى ±0.3° (مرجع جغرافي حقيقي مطلق دون أي انحراف)",
-		"advantages": "تشير مباشرة إلى الشمال الحقيقي دون أي تأثير مغناطيسي داخل البوارج الفولاذية",
-		"limitations": "ثقيلة جداً ومكلفة، تحتاج لطاقة كهربائية مستمرة وتحتاج ساعات طويلة للاستقرار"
-	}
 ];
 ---
 
 <Layout
 	path="/ar/"
-	title="أين يقع الشمال؟ بوصلة إلكترونية مجانية (تحديد الشمال الحقيقي مباشر)"
-	description="اعرف اتجاه الشمال الآن من موقعك الحالي بدقة. بوصلة رقمية مجانية عبر الإنترنت تحدد الشمال الحقيقي والمغناطيسي مباشرة في المتصفح دون تثبيت أي تطبيق."
-	keywords="أين يقع الشمال, اتجاه الشمال من موقعي, بوصلة اونلاين, بوصلة الاتجاهات, الشمال الحقيقي, بوصلة رقمية مجانية, تحديد اتجاه الشمال"
+	title="بوصلة إلكترونية أونلاين — أداة مجانية لتحديد اتجاه الشمال والقبلة"
+	description="بوصلة إلكترونية مجانية لتحديد اتجاه الشمال الحقيقي والمغناطيسي من موقعك بدقة، مع محدد اتجاه القبلة، زاوية السمت، وموقع الشمس."
+	keywords="بوصلة الكترونية, بوصلة القبلة, تحديد اتجاه الشمال, اين يقع الشمال, بوصلة اون لاين, الشمال الحقيقي"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">مجاني · خاص · بدون تثبيت</div>
+				<div class="badge mx-auto">مجانية · آمنة وخاصة · دون تثبيت</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					أين يقع الشمال؟ بوصلة رقمية تشير إلى الشمال الحقيقي مباشرة
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">بوصلة تشير إلى الشمال الحقيقي، وليس المغناطيسي فقط.</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					اتجاه فوري للجهاز مع تصحيح تلقائي للانحراف المغناطيسي، وإحداثيات GPS، واتجاه القبلة، وموضع الشمس — كل ذلك في متصفحك. لا شيء لتثبيته، ولا شيء يُرفع إلى أي خادم.
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">توجيه الجهاز في الوقت الفعلي مع تصحيح تلقائي للانحراف، إحداثيات GPS، اتجاه القبلة، وموقع الشمس — كل ذلك في متصفحك.</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">اعرف اتجاه الشمال الآن</a>
-					<a href="#compass" class="btn-secondary">فتح البوصلة بملء الشاشة</a>
+					<a href="/ar/location/" class="btn-primary">موقعي الحالي</a>
+					<a href="#about" class="btn-secondary">كيف تعمل</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
 				<p class="eyebrow mb-2">الشمال الحقيقي مقابل المغناطيسي</p>
 				<p class="text-sm text-body leading-6">
-					حساب لحظي للانحراف عبر النموذج المغناطيسي العالمي (WMM) لوكالة NOAA لتتطابق وجهتك مع الخرائط الطبوغرافية في أي مكان على كوكب الأرض.
+					يتم حساب الانحراف تلقائياً باستخدام نموذج المغناطيسية العالمي — شاهد كلا الاتجاهين بلمحة واحدة.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">خصوصية 100% داخل الجهاز</p>
+				<p class="eyebrow mb-2">خصوصية تامة مضمونة</p>
 				<p class="text-sm text-body leading-6">
-					تتم كافة عمليات دمج الحساسات، ومعايرة مقياس المغناطيسية، والحسابات الكروية محلياً عبر محرك الجافاسكريبت. لا حسابات ولا تتبع على الخوادم.
+					تتم معالجة جميع بيانات الحساسات على جهازك بالكامل. دون حسابات أو تتبع أو إرسال بيانات إلى خوادم.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">تطبيق ويب تقدمي جاهز دون إنترنت</p>
+				<p class="eyebrow mb-2">تعمل على جميع المتصفحات</p>
 				<p class="text-sm text-body leading-6">
-					يمكن تثبيته مباشرة على الشاشة الرئيسية عبر تقنية Service Worker. تستمر البوصلة وميزان الماء ومحول الإحداثيات في العمل وسط الصحراء والجبال.
+					متوافقة تماماً مع كروم وسفاري وفايرفوكس على iOS وأندرويد، مع تحديث فوري أثناء الحركة.
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">محدد الاتجاهات الفوري</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					أين يقع اتجاه الشمال من موقعي الحالي الآن؟
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>إجابة مباشرة:</strong> لمعرفة اتجاه الشمال من موقعك الحالي الآن، احمل هاتفك بشكل أفقي ومسطح في راحة يدك. انظر إلى قرص البوصلة أعلاه: عندما يشير المؤشر مباشرة إلى <strong class="text-ink font-semibold">0° (N)</strong>، فإن هاتفك يتجه نحو <strong class="text-ink font-semibold">الشمال الحقيقي</strong> تماماً. وإذا أظهر القرص <strong class="text-ink font-semibold">90° (E)</strong>، فأنت تتجه نحو الشرق ويقع الشمال مباشرة إلى يسارك.
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. كشف فوري</p>
-						<h3 class="text-base font-semibold text-ink mb-2">نظام GPS ومستشعر المغناطيسية</h3>
-						<p class="text-sm text-body leading-6">
-							يقرأ متصفح هاتفك مستشعر المغناطيسية ثلاثي المحاور وإحداثيات الموقع مباشرة لحساب اتجاهك اللحظي دون الحاجة لتحميل أي تطبيق.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. الشمال الحقيقي والمغناطيسي</p>
-						<h3 class="text-base font-semibold text-ink mb-2">تصحيح الانحراف تلقائياً</h3>
-						<p class="text-sm text-body leading-6">
-							تشير البوصلة التقليدية إلى الشمال المغناطيسي الذي قد ينحرف حتى 20 درجة. تعتمد بوصلتنا على نموذج NOAA العالمي لتوجيهك نحو الشمال الجغرافي الحقيقي.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. اتجاه نظرك</p>
-						<h3 class="text-base font-semibold text-ink mb-2">إلى أين أتجه الآن؟</h3>
-						<p class="text-sm text-body leading-6">
-							يشير الرقم الموجود أعلى القرص إلى اتجاه نظرك الدقيق: 0° للشمال، 90° للشرق، 180° للجنوب، و 270° للغرب.
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">دليل: إلى أي اتجاه أنظر الآن؟ ←</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">معرفة اتجاه واجهة منزلك ←</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">معايرة بوصلة الهاتف وحل مشكلة الانحراف ←</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">الرياضيات والهندسة</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					هندسة ورياضيات البوصلة: الدائرة الكاملة 360 درجة
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					لماذا تتكون البوصلة من 360 درجة وكيف ترتبط الهندسة الكروية بالملاحة؟ تعلم زوايا السمت، والسمت العكسي، وحساب المثلثات الجيوديسي.
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. هندسة الدائرة 360 درجة</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							تتكون الدورة الكاملة هندسياً من 360 درجة. يعود هذا النظام الستيني إلى البابليين القدماء، وتم اختياره لأن للعدد 360 ما مجموعه 24 قاسماً صحيحاً، مما يسهل تقسيم الدائرة دون كسور دورية.
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. درجات البوصلة مقابل الراديان (التقدير الدائري)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							بينما يقرأ الملاحون الزوايا بالدرجات (0° إلى 360°)، تحسب محركات البرمجة بالراديان. معادلة التحويل: الراديان = الدرجات × (π / 180°).
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. الفرجار الهندسي مقابل بوصلة الملاحة</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							في اللغة العربية الفرجار أداة رسم هندسي للدوائر، بينما البوصلة أداة لمعرفة الجهات، وكلاهما يعتمدان على نفس القوانين الهندسية. وإذا كنت بحاجة إلى لوحة رسم رقمية لتخطيط الأشكال الهندسية ورسم الزوايا بسهولة، يمكنك استخدام <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> مباشرة في متصفحك دون الحاجة لتثبيت أي برامج:
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">مقارنة بين الفرجار الهندسي وبوصلة الملاحة الرقمية</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">المعيار</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">الفرجار الهندسي (للرسم)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">البوصلة الإلكترونية للملاحة</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">الحساب الرياضي للسمت العكسي (مسار العودة)</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						للعودة بنفس المسار تماماً في الرحلات والمسح البري:
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						مثال: السير باتجاه 045° (شمال شرق) يعني أن مسار العودة العكسي هو 045° + 180° = 225° (جنوب غرب).
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">اتجاه القبلة للصلاة</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					بوصلة القبلة عبر الإنترنت: تحديد اتجاه الكعبة المشرفة بمكة
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					حدد اتجاه القبلة بدقة متناهية من موقعك الجغرافي الحالي نحو الكعبة المشرفة بالحرم المكي مستنداً إلى الشمال الحقيقي.
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">الحساب الجيوديسي لسمت القبلة</h3>
-						<p class="text-sm text-body leading-6">
-							القبلة هي مسار الدائرة العظمى الأقصر من إحداثياتك نحو الكعبة بمكة المكرمة (21° 25′ 21″ شمالاً، 39° 49′ 34″ شرقاً)، وتُحسب بالمثلثات الكروية:
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							تراعي معادلة الدائرة العظمى انحناء كوكب الأرض لتقديم أقصر مسار ملاحي مباشر.
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">خطوات ضبط الاتجاه نحو الكعبة</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>اسمح للمتصفح بالوصول لموقعك الجغرافي (GPS).</li>
-								<li>احمل الهاتف أفقياً وبشكل مستوٍ في راحة يدك.</li>
-								<li>ابحث عن أيقونة الكعبة الزمردية على إطار البوصلة.</li>
-								<li>أدر جسمك حتى تتطابق إبرة البوصلة مع أيقونة الكعبة.</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/ar/qibla/" class="text-link text-xs font-semibold hover:underline">فتح صفحة القبلة المخصصة مع حساب المسافة لمكة المكرمة ←</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">توافق المتصفحات</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					البوصلة في متصفح جوجل كروم والهواتف الذكية
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					يبحث الكثير عن بوصلة في جوجل. على الرغم من أن خرائط جوجل توجهك أثناء القيادة، إلا أنها تفتقر لبوصلة ملء الشاشة 360° مستقلة مع ميزان ماء.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					تعمل بوصلتنا مباشرة وبسرعة في جوجل كروم وأندرويد وسفاري في آيفون وفايرفوكس.
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">جوجل كروم على أندرويد</h3>
-						<p class="text-xs text-body leading-5">
-							وصول مباشر لحساسات التوجيه عبر واجهة W3C DeviceOrientation. فقط اضغط "سماح".
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">أبل سفاري على آيفون</h3>
-						<p class="text-xs text-body leading-5">
-							دعم كامل لواجهة webkitCompassHeading لمعرفة الشمال الحقيقي بدون تطبيقات.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">التكامل مع خرائط جوجل</h3>
-						<p class="text-xs text-body leading-5">
-							طابق اتجاهك مع صور الأقمار الصناعية وإحداثيات الموقع على الخريطة.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">حزمة الملاحة المتكاملة</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				ثماني أدوات جيوديسية احترافية. منصة موحدة واحدة.
+			<p class="eyebrow">الأدوات</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				بوصلة واحدة، تلبي كافة احتياجاتك من القياس.
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				صُممت كل أداة لتنطلق فوراً في المتصفح دون الاعتماد على خوادم خارجية، مع سرعة استجابة متناهية ودقة خوارزمية قياسية.
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				أدوات ملاحة وقياس مخصصة، تعمل كل واحدة منها في صفحتها المستقلة ومحلياً على جهازك.
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">بوصلة</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">البوصلة الرقمية</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							قرص تفاعلي 360° بإبرة سلسة، وعرض مباشر للدرجات والاتجاهات الـ 16، وتعويض الميلان التلقائي، وزر التبديل للشمال الحقيقي.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">تشغيل البوصلة →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">البوصلة</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">الاتجاه المباشر</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						قرص بوصلة 360° بإبرة سلسة، مع عرض الشمال الحقيقي والمغناطيسي ومؤشر الدقة اللحظي.
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/ar/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">مقياس الميل</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">ميزان الماء الرقمي</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							ميزان دائري وموازين أنبوبية لقياس الانحدار والانعطاف والزوايا المركبة ونسبة الميل المئوية مع المعايرة النسبية والاهتزاز اللمسي.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">تشغيل الميزان →</span>
+				<a href="/ar/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">الموقع</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">إحداثيات GPS</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						خط العرض وخط الطول والارتفاع والدقة بصيغ عشرية، وبصيغة درجات/دقائق/ثوانٍ (DMS) و UTM.
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/ar/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">السرعة والارتفاع</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">مقياس السرعة GPS</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							قياس السرعة الحركية عبر تأثير دوبلر للأقمار الصناعية مع تبديل الوحدات (كم/س، ميل/س، عقدة، م/ث)، وارتفاع WGS84، وعداد المسافات.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">تشغيل مقياس السرعة →</span>
+				<a href="/ar/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">القبلة</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">اتجاه القبلة إلى مكة</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						احسب زاوية السمت والمسافة الدقيقة بالكيلومترات نحو الكعبة المشرفة من موقعك الجغرافي.
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/ar/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">الملاحة</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">حاسبة المسار والاتجاه</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							حساب زاوية السمت على الدائرة العظمى، والاتجاه العكسي، ومسافة هافرسين مع تحويل شامل بين الإحداثيات العشرية، DMS، وUTM.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">حساب المسار →</span>
+				<a href="/ar/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">السمت</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">حاسبة زاوية السمت</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						حساب مسار الدائرة العظمى والمسافة والاتجاه بين نقطتين للملاحة والمشي الجبلي.
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/ar/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">الموقع</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">إحداثيات GPS</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							خطوط العرض والطول الجيوديسية عالية الدقة، والارتفاع عن سطح البحر، ونصف قطر الدقة مع ميزة النسخ بنقرة واحدة والمشاركة للخرائط.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">عرض الإحداثيات →</span>
+				<a href="/ar/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">الشمس</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">موقع الشمس</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						زاوية السمت الشمسي وارتفاعها اللحظي، مع أوقات الشروق والزوال والغروب بدقة.
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/ar/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">القبلة</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">اتجاه القبلة الشريفة</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							تحديد دقيق لسمت الدائرة العظمى نحو الكعبة المشرفة بمكة المكرمة مع حساب المسافة بالكيلومترات والميل البحري ومؤشر على الإطار.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">تحديد القبلة →</span>
+				<a href="/ar/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">الشمس والقمر</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">اتجاه الشمس والقمر</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						عرض متزامن لموقعي الشمس والقمر على قرص البوصلة لتحديد الاتجاهات ليلاً ونهاراً.
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/ar/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">الفلك</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">موقع الشمس والزوايا</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							سمت الشمس اللحظي، وزاوية الارتفاع، ومواعيد الشروق والغروب، والزوال الشمسي الحقيقي لدراسات الإضاءة المعمارية والألواح الشمسية.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">رصد موقع الشمس →</span>
+				<a href="/ar/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">الميزان</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">ميزان الماء الرقمي</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ميزان تسوية رقمي دقيق ومقياس للميل السطحي بدرجات الانحدار والميلان.
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/ar/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">الأجرام</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">بوصلة الشمس والقمر</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							إسقاط مباشر لسمت الشمس والقمر حول إطار البوصلة للملاحة الفلكية البصرية وتحديد الاتجاهات نهاراً وليلاً.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">فتح البوصلة الفلكية →</span>
+				<a href="/ar/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">السرعة</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">عداد السرعة GPS</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						قياس السرعة اللحظية عبر الأقمار الصناعية والارتفاع والاتجاه بوحدات (كم/ساعة، عقدة، ميل/س).
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						دون تسجيل أو تتبع. تتم كافة الحسابات في متصفحك وتُحذف فور إغلاق علامة التبويب.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">فيزياء الحساسات وعلوم الحوسبة</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					الهندسة الكامنة وراء دمج الحساسات عبر متصفح الويب
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					يعتقد الكثيرون أن بوصلة الهاتف هي مجرد إبرة رقمية تتفاعل مع المغناطيس. ولكن في الواقع، إنتاج اتجاه مستقر بزاوية 360 درجة دون ارتعاش على شاشة زجاجية يُعد أحد أرقى إنجازات الهندسة الإلكترونية وهندسة الفضاء المعاصرة.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					عند فتح هذا الموقع على هاتفك، ينشئ برنامجنا اتصالاً مباشراً بواجهات W3C البرمجية DeviceOrientationEvent وDeviceMotionEvent لقراءة ثلاثة أنظمة كهروميكانيكية ميكروية (MEMS) محفورة على السيليكون:
-				</p>
+			<p class="eyebrow">كيف تعمل</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">مُصممة لتوفير أعلى درجات الدقة.</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				تتكامل حساسات الهاتف (المغناطيسية والجيروسكوب والتسارع) لتوفير اتجاه مستقر ومعوض للميل، مُصححاً بنموذج المغناطيسية العالمي.
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. مقياس المغناطيسية ثلاثي المحاور (حساس التدفق)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							يعمل بتأثير هول أو المقاومة المغناطيسية متباينة الخواص (AMR) لقياس كثافة التدفق المغناطيسي المحيط على ثلاثة محاور متعامدة (X وY وZ) بالميكروتسلا (µT). وبما أن مجال الأرض ضعيف جداً (30 إلى 60 µT)، فإن الحساس يتأثر بشدة بالضوضاء الكهرومغناطيسية المحيطة.
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. مقياس التسارع السعوي ثلاثي المحاور (مرجع الجاذبية)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							كتل مجهرية من البولي سيليكون معلقة على نوابض دقيقة تنحرف تحت تأثير تسارع الجاذبية الأرضية (1g ≈ 9.80665 m/s²). ومن خلال قياس الفارق في السعة الكهربائية، يحدد الحساس الاتجاه نحو الأسفل، مقدماً زوايا الانحدار (β) والانعطاف (γ).
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. الجيروسكوب الاهتزازي ثلاثي المحاور (السرعة الزاوية)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							حلقات سيليكونية مهتزة تتعرض لقوى كوريوليس عند تدوير الهاتف، مولدة إشارات جهد تتناسب مع سرعة الدوران الزاوية (rad/s). وهو محصن ضد التشويش المغناطيسي ولكنه يعاني من الانجراف التكاملي بمرور الوقت.
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">دمج الحساسات</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						دمج بيانات الحركة والمجال المغناطيسي مع فلترة فورية لمنع اهتزاز أو اضطراب الإبرة.
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">الحل الرياضي: تعويض الميلان اللحظي في الفضاء ثلاثي الأبعاد</h3>
-				<p class="mt-3 text-body leading-7">
-					الإبرة المغناطيسية العادية لا تعمل إلا إذا كانت أفقية تماماً؛ فإذا مالت، تسحب الجاذبية الإبرة لأسفل مسببة خطأ الغطس المغناطيسي. تتغلب البوصلة الرقمية على هذا عبر <strong>مصفوفة التحويل الدوراني بزوايا أويلر</strong>.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					باستخدام زوايا الانحدار (θ) والانعطاف (φ) المسجلة من مقياس التسارع، تُسقط القياسات الثلاثية الخام لمقياس المغناطيسية (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) رياضياً على المستوى الأفقي:
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// مصفوفة إسقاط متجه المجال الأفقي</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// الاتجاه المعاير بالدرجات</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">تصحيح الشمال الحقيقي</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						تطبيق زاوية الانحراف المحلي تلقائياً لضمان تطابق الشمال الظاهر مع الشمال الجغرافي للخرائط.
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					أخيراً، يطبق البرنامج <strong>استيفاءً خطياً كروياً (SLERP) ومرشح تمرير منخفض مستمر</strong>. يؤدي هذا لامتصاص ارتعاش اليد والاهتزازات، مما يضمن دوران الإبرة بسلاسة فائقة وبمعدل 60 إطاراً في الثانية.
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">خصوصية محلية تامة</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						تجري جميع حسابات الإحداثيات والقبلة والشمس داخل المتصفح فقط دون إرسالها لأي خادم خارجي.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">علم الخرائط والجيوديسيا</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					الشمال الحقيقي مقابل الشمال المغناطيسي: هندسة الملاحة
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					أخطر خطأ يقع فيه مرتادو البرية هو افتراض أن إبرة البوصلة تشير لأعلى الخريطة. هذا غير صحيح. فعدم التمييز بين أنواع الشمال الثلاثة هو السبب الأول لضياع الرحالة والبحارة.
+				<p class="eyebrow text-center">بوصلة رقمية مجانية</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">ما هي البوصلة الإلكترونية عبر الإنترنت؟</h2>
+				<p class="mt-6 text-body-lg text-body">
+					<strong>البوصلة الإلكترونية</strong> هي أداة ملاحة رقمية تعمل مباشرة في متصفح الويب الخاص بهاتفك — دون تحميل تطبيقات ودون تثبيت ومجانية بالكامل. تستفيد من حساسات الهاتف الداخلية لتحديد الاتجاه الذي تواجهه بالدرجات وتحديد الاتجاهات الأصلية وتصحيح الانحراف المغناطيسي.
 				</p>
+				<p class="mt-4 text-body leading-7">
+					على خلاف الإبر التناظرية التقليدية التي قد تتعطل عند إمالتها، تستخدم هذه البوصلة دمج الحساسات لتوفير قراءة ثابتة وسلسة في جميع الظروف.
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">جغرافي</p>
-						<h3 class="text-base font-semibold text-ink">الشمال الحقيقي (TN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">محور دوران الأرض عند القطب الشمالي الجغرافي. تلتقي عنده جميع خطوط الطول. المرجع المعتمد للخرائط وأقمار GPS ومسح الأراضي.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">جيومغناطيسي</p>
-						<h3 class="text-base font-semibold text-ink">الشمال المغناطيسي (MN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">النقطة بالمحيط المتجمد الشمالي التي تدخل عندها خطوط المجال عمودياً لباطن الأرض. يتحرك بمعدل 40–55 كم سنوياً بسبب حركة اللب السائل.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">إسقاط الخريطة</p>
-						<h3 class="text-base font-semibold text-ink">شمال الشبكة (GN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">الخطوط العمودية في شبكات الخرائط المستوية المسقطة (مثل UTM). يختلف طفيفاً عن الشمال الحقيقي بسبب كروية الأرض.</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">الفرجار الهندسي مقابل البوصلة الملاحية</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						في الهندسة، يُستخدم الفرجار لرسم الدوائر وقياس الأقواس، بينما تُستخدم البوصلة لتحديد الاتجاهات. يمكنك هنا أيضاً حساب السمت والمسافة بين نقطتين بكل سهولة.
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">تحديد اتجاه القبلة للصلاة</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						تتضمن أداة خاصة لحساب الاتجاه الدقيق نحو الكعبة المشرفة في مكة المكرمة من موقعك الحالي، موضحة زاوية السمت والمسافة بالكيلومترات.
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">القاعدة الحسابية لتصحيح الانحراف المغناطيسي</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">كيف تعرف الاتجاه الذي تنظر إليه؟</h3>
 				<p class="mt-3 text-body leading-7">
-					يُطلق على الفارق الزاوي بين الشمال الحقيقي والشمال المغناطيسي في موقعك اسم <strong>الانحراف المغناطيسي (Magnetic Declination)</strong>:
+					أمسك هاتفك أفقياً أمامك. الحافة العلوية للهاتف هي خط الرؤية: يُظهر الرقم العلوي زاويتك بالدرجات (0° إلى 359°) ورمز الاتجاه (شمال، شرق، جنوب، غرب) يحدد وجهتك بدقة.
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">الاتجاه الحقيقي = الاتجاه المغناطيسي + الانحراف المغناطيسي</p>
-					<p class="text-xs text-mute mt-2">(الانحراف شرقاً يُحسب بالموجب [+] والانحراف غرباً يُحسب بالسالب [−])</p>
-				</div>
-
-				<p class="text-body leading-7">
-					اعتمد البحارة قاعدة ذهبية لحساب الاتجاه الحقيقي من البوصلة: <em>"الانحراف الشرقي يُجمع، والغربي يُطرح"</em>.
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>في نيويورك (الانحراف ≈ −13° غرباً):</strong> إذا قرأت بوصلتك 90° (الشرق)، فإن اتجاهك الحقيقي هو 90° + (−13°) = <strong>77°</strong>. أنت تتجه في الواقع 13 درجة شمال الشرق الجغرافي!</li>
-					<li><strong>في لوس أنجلوس (الانحراف ≈ +12° شرقاً):</strong> إذا قرأت بوصلتك 90°، فإن اتجاهك الحقيقي هو 90° + (+12°) = <strong>102°</strong>.</li>
+				<h3 class="mt-10 text-display-sm text-ink">درجات الاتجاهات الأصلية الأربعة</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">الشمال (0° أو 360°):</strong> اتجاه المرجع الأساسي نحو القطب الجغرافي للأرض.</li>
+					<li><strong class="text-ink font-medium">الشرق (90°):</strong> ربع دورة جهة اليمين من الشمال؛ اتجاه شروق الشمس.</li>
+					<li><strong class="text-ink font-medium">الجنوب (180°):</strong> عكس الشمال تماماً؛ اتجاه أوج ارتفاع الشمس ظهراً في نصف الكرة الشمالي.</li>
+					<li><strong class="text-ink font-medium">الغرب (270°):</strong> عكس الشرق تماماً؛ اتجاه غروب الشمس.</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					عند تفعيل <strong>"الشمال الحقيقي"</strong> على بوصلتنا، تطبق خوارزميتنا تصحيح NOAA / WMM تلقائياً، ليطابق مؤشر البوصلة شبكة خريطتك الورقية تماماً.
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">نماذج الانحراف المغناطيسي في أبرز مدن العالم</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">الموقع العالمي</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">الانحراف الجيومغناطيسي</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">أثر الانحراف (لكل 1 كم سير)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					الأرقام محسوبة وفقاً للنموذج المغناطيسي العالمي الحديث. يُرجى تفعيل GPS للحصول على دقة لحظية.
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">دليل التطبيقات العملية</p>
-				<h2 class="mt-3 text-display-lg text-ink">التطبيقات الاحترافية في مختلف المهن والأنشطة</h2>
-				<p class="mt-4 text-body-lg text-body">
-					من الهندسة المدنية والطاقة الشمسية إلى الرحلات الاستكشافية وعمليات الإنقاذ:
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">المشي الجبلي وقراءة الخرائط</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						طابق الخرائط الطبوغرافية الورقية مع التضاريس المحيطة في ثوانٍ. استخدم <a href="/ar/bearing/" class="text-link underline hover:text-ink">حاسبة السمت</a> لتصويب قمتين جبليتين وتحديد موقعك بدقة دون الحاجة لشبكة خلوية.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">الإنشاءات المدنية وأعمال السباكة</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						استخدم <a href="/ar/level/" class="text-link underline hover:text-ink">ميزان الماء الرقمي</a> للتحقق من انحدار مواسير الصرف (2%)، ومطابقة مسارات الكراسي المتحركة، وقياس زوايا أسقف المباني.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">تحسين كفاءة الألواح الشمسية</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						حقق أعلى توليد للطاقة بتوجيه الألواح نحو الجنوب الحقيقي تماماً (في النصف الشمالي) عبر بوصلتنا المصححة، وضبط زاوية الميل المثالية بمقياس الميل.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">تسوية الكرفانات وسيارات التخييم</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						تجنب احتراق ثلاجات الأمونيا بالسيارات (التي تتعطل بشكل دائم إذا مالت أكثر من 3 درجات). ضع هاتفك على طاولة الكرفان واجعل ميزان الماء دائرياً باللون الأخضر.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">التقييم العقاري ومسار الشمس</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						تحقق من وفرة الضوء الطبيعي، والعزل الحراري الشتوي، واتجاه الرياح. قارن بين شمس الصباح والشرفة الغربية عبر <a href="/ar/sun/" class="text-link underline hover:text-ink">أداة مسار الشمس</a>.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">التصوير الفوتوغرافي ومواقع السينما</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						توقع سمت الساعة الذهبية والزرقاء بدقة قبل أيام. وجّه الكاميرا نحو مؤشر الشمس بالبوصلة لمعرفة الموقع الدقيق الذي ستشرق منه خيوط الصباح الأولى.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">حل مشكلات الدقة والتشويش</p>
-					<h2 class="mt-3 text-display-lg text-ink">إتقان معايرة مقياس المغناطيسية والتحكم بالتداخلات</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						على عكس الكاميرا أو مستقبل أقمار GPS، لا يقيس مقياس المغناطيسية إشارة مفردة، بل يقيس المجموع الاتجاهي لـ <em>كل خط مغناطيسي موجود في محيطه</em>.
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						يُصنف مهندسو الإلكترونيات التشوهات المغناطيسية إلى فئتين رئيسيتين:
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">تشوه الحديد الصلب (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								ينتج عن أجزاء ممغنطة دائمة داخل الهاتف نفسه (السماعات، ومثبتات الكاميرا البصرية، ومغناطيس MagSafe). يُحدث هذا إزاحة ثابتة تُخرج مركز الدائرة المقاسة عن مكانها.
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">تشوه الحديد المرن (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								ينتج عن مواد حديدية محيطة بالهاتف (حديد التسليح في الأرضيات، وأبواب السيارات، والمدافئ المعدنية) تعمل على تشويه المجال الكروي المتناظر ليصبح شكلاً بيضاوياً.
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						حركة <strong>"الرقم 8"</strong> الشهيرة هي خوارزمية هندسية: تدوير الهاتف في الفضاء ثلاثي الأبعاد يُجبر الحساس على أخذ عينات من كل جانب، مما يتيح لمرشح كالمان حساب المصفوفة العكسية وإعادة المجال لشكله الكروي المتناسق.
+					<p class="eyebrow">المعايرة</p>
+					<h2 class="mt-3 text-display-lg text-ink">الحصول على أعلى درجات الدقة.</h2>
+					<p class="mt-3 text-body-lg text-body">
+						تتأثر الحساسات المغناطيسية بالمعادن القريبة. معايرة سريعة لبضع ثوانٍ تجعل الإبرة مستقرة والقراءة دقيقة وموثوقة.
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">دليل المعايرة الدقيقة في 4 خطوات</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">إبعاد الملحقات المعدنية</h4>
-								<p class="mt-1 text-xs text-body leading-5">انزع الأغطية ذات المساند المعدنية أو المغناطيسية، وابتعد مسافة متر ونصف عن الحواسيب المحمولة ومحركات السيارات والسماعات.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">وضع الهاتف مستوياً باليد</h4>
-								<p class="mt-1 text-xs text-body leading-5">احمل الهاتف بشكل أفقي مستوٍ في راحة يدك والشاشة للأعلى وموازية للأرض لالتقاط أقصى شدة للمجال الأفقي.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">رسم شكل 8 ثلاثي الأبعاد</h4>
-								<p class="mt-1 text-xs text-body leading-5">حرّك معصمك ليرسم الهاتف علامة اللانهاية (∞) لمدة 8 إلى 10 ثوانٍ مع إمالته للأمام والخلف حتى يضيء المؤشر بالأخضر.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">المطابقة مع موقع الشمس</h4>
-								<p class="mt-1 text-xs text-body leading-5">في الأيام المشمسة، راجع مؤشر الشمس الأصفر على إطار البوصلة: إذا تطابق مع موقع الشمس بالسماء، فبوصلتك معايرة بنسبة 100%.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">مقارنة الأجهزة الملاحية</p>
-				<h2 class="mt-3 text-display-lg text-ink">مقارنة بين تقنيات البوصلات الحديثة</h2>
-				<p class="mt-4 text-body-lg text-body">
-					تعرف على الخصائص الفيزيائية ومحددات كل فئة لاختيار الأداة المناسبة لظروف رحلتك:
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">مصفوفة مقارنة حساسات وتقنيات التوجيه الملاحي</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">التقنية</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">المبدأ الفيزيائي</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">الدقة المعتادة</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">أبرز المزايا</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">المحددات البيئية</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">مرجع خرائطي</p>
-				<h2 class="mt-3 text-display-lg text-ink">وردة البوصلة البحرية ذات الـ 16 اتجاهاً</h2>
-				<p class="mt-4 text-body-lg text-body">
-					الدرجات والتقسيمات الزاوية والقطاعات البحرية والأرصادية الدولية القياسية من 0.0° إلى 360.0°.
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">أمسك الهاتف مسطحاً</p>
+							<p class="mt-1 text-sm text-body">اجعل الشاشة موازية للأرض، في راحة يدك أو على سطح مستوٍ.</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">حرّك الهاتف على شكل رقم 8</p>
+							<p class="mt-1 text-sm text-body">حرّك الهاتف بلطف في الهواء راسماً الرقم 8 لبضع ثوانٍ لمعايرة الحساس.</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">ابتعد عن المعادن والمغناطيس</p>
+							<p class="mt-1 text-sm text-body">تجنب الاقتراب من أجهزة الكمبيوتر والأغطية المغناطيسية ومكبرات الصوت.</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">تحقق مع موقع الشمس</p>
+							<p class="mt-1 text-sm text-body">استخدم مؤشر موقع الشمس على القرص للتحقق من اتجاهك خلال النهار.</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow text-center">الأسئلة الأكثر شيوعاً</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">كل ما تحتاج معرفته عن الملاحة بالبوصلة</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				إجابات تقنية وافية حول حساسات المغناطيسية، والجيوديسيا، واستخدام البوصلة عبر المتصفح.
-			</p>
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow text-center">الأسئلة الشائعة</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">أسئلة وإجابات</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">ملاحة عبر المتصفح</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">هل أنت مستعد لتحديد وجهتك؟</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				شغّل بوصلة المتصفح الآن لتوجيه مباشر وفائق الدقة — مجاناً، بخصوصية كاملة، ومن جهازك مباشرة.
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">متاحة دائماً</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">حدد اتجاهك الآن بدقة.</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				وجّه هاتفك نحو الشمال، أو حدد اتجاه القبلة، أو احسب السمت — مجاناً بالكامل.
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">بدء البوصلة المباشرة</a>
-				<a href="/ar/level/" class="btn-secondary-inverted">تجربة ميزان الماء</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">فتح البوصلة</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'بوصلة إلكترونية',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/ar/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'بوصلة رقمية دقيقة ومجانية لتحديد الشمال الحقيقي والمغناطيسي والقبلة مباشرة في المتصفح.',
+				description: 'بوصلة إلكترونية مجانية لتحديد اتجاه الشمال الحقيقي والمغناطيسي من موقعك بدقة، مع محدد اتجاه القبلة.',
 			},
 			{
 				'@type': 'FAQPage',

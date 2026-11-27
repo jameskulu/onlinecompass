@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "بنیادی مقصد",
-		"geometryCompass": "کاغذ پر ہندسی دائرے بنانا، زاویوں کی تنصیف اور اقلیدسی لکیروں کی پیمائش",
-		"digitalCompass": "حقیقی وقت میں زاویہ سمت (ایزیمتھ)، بنیادی سمتوں اور زمین کے لحاظ سے زاویے کی پیمائش"
-	},
-	{
-		"feature": "پیمائش کی اکائیاں",
-		"geometryCompass": "رداس کی لمبائی (سینٹی میٹر یا انچ) اور دائرے کی تعمیر کے لیے ریڈین",
-		"digitalCompass": "مکمل 360 ڈگری (0.0° سے 359.9°)، کونیائی ملز اور 16 سمتوں کا کمپاس کارڈ"
-	},
-	{
-		"feature": "ریاضیاتی بنیاد",
-		"geometryCompass": "اقلیدسی پلین جیومیٹری (پرکار اور فٹے کی مدد سے اشکال، فیثاغورث کا مسئلہ)",
-		"digitalCompass": "کروی تکونیات (Spherical Trigonometry، WGS84 جیوڈیسی اور عظیم دائرے کے راستے)"
-	},
-	{
-		"feature": "حوالہ جاتی نظام",
-		"geometryCompass": "مقامی 2D سطح (کارتیسیئن x, y کوآرڈینیٹس)",
-		"digitalCompass": "عالمی 3D جغرافیائی فریم (اصل شمال، مقناطیسی شمال اور کشش ثقل کا ویکٹر)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "آن لائن قطب نما سے میں کس سمت میں رخ کیے ہوئے ہوں؟",
-		"a": "اپنی رخ والی سمت جاننے کے لیے موبائل کو ہاتھ میں بالکل سیدھا اور ہموار رکھیں۔ کمپاس ڈائل کے اوپر بڑا ہندسہ آپ کی سمت کو ڈگری (0° سے 360°) میں اور انگریزی حرف سمت کو ظاہر کرتا ہے: 0° شمال (N)، 90° مشرق (E)، 180° جنوب (S) اور 270° مغرب (W) ہے۔ اگر ڈائل 45° دکھائے تو آپ کا رخ شمال مشرق (NE) کی طرف ہے۔"
+		q: 'آن لائن قطب نما سے میں کس سمت میں رخ کیے ہوئے ہوں؟',
+		a: 'موبائل کو ہتھیلی پر بالکل سیدھا اور ہموار رکھیں۔ کمپاس ڈائل کے اوپر بڑا ہندسہ آپ کی سمت کو ڈگری (0° سے 359°) میں اور انگریزی مخفف (N, NE, E, SE, S, SW, W, NW) رخ کی سمت ظاہر کرتا ہے۔',
 	},
 	{
-		"q": "آن لائن قطب نما: شمال کہاں ہے اور میری شمالی سمت کون سی ہے؟",
-		"a": "اس آن لائن کمپاس پر سرخ سوئی ہمیشہ اصل شمال (0°/360°) کی طرف اشارہ کرتی ہے۔ موبائل کو ہتھیلی پر ہموار رکھیں۔ سوئی کا سرخ سرا جس طرف اشارہ کرے وہی آپ کے مقام سے اصل شمال ہے۔ اگر سوئی بالکل سامنے ہے تو آپ کا رخ شمال کی طرف ہے۔"
+		q: 'شمال کہاں ہے اور میں اسے کیسے تلاش کروں؟',
+		a: 'سرخ سوئی ہمیشہ اصل شمال (ڈائل کے اوپر 0°/360°) کی طرف اشارہ کرتی ہے۔ "اصل شمال" موڈ کو فعال کریں تاکہ مقناطیسی انحراف خودکار طور پر درست ہو کر جغرافیائی نقشوں کے مطابق ہو جائے۔',
 	},
 	{
-		"q": "میرا رخ کس طرف ہے اور کمپاس پر میرا اینگل کیا ہے؟",
-		"a": "آپ کا رخ (ایزیمتھ) آپ کے فون کے اوپری کنارے سے طے ہوتا ہے۔ جیسے ہی آپ گھومتے ہیں، کمپاس کا رنگ اوپر والے نشان کے نیچے گھومتا ہے اور تمام سمتیں (شمال، جنوب، مشرق، مغرب) اور ڈگری ریڈنگ حقیقی وقت میں ظاہر کرتا ہے۔"
+		q: 'مشرق، مغرب، شمال اور جنوب کیسے متعین ہوتے ہیں؟',
+		a: '360 ڈگری دائرے میں: شمال 0°، مشرق 90° (شمال کی طرف منہ کر کے دائیں)، جنوب 180° (بالکل پیچھے)، اور مغرب 270° (بائیں ہاتھ) پر ہے۔ دن کے وقت سورج عموماً مشرق سے طلوع اور مغرب میں غروب ہوتا ہے۔',
 	},
 	{
-		"q": "آن لائن قطب نما کیسے استعمال کریں؟",
-		"a": "طریقہ نہایت آسان ہے: (1) فون کے براؤزر (کروم یا سفاری) میں trueonlinecompass.com کھولیں۔ (2) \"لائیو کمپاس فعال کریں\" پر کلک کریں اور سینسرز کی اجازت دیں۔ (3) فون کو دھاتی اشیاء سے دور ہموار رکھیں۔ (4) مڑیں؛ 360 ڈگری ڈائل فوری طور پر آپ کی سمت اور GPS کوآرڈینیٹس دکھائے گا۔"
+		q: 'موبائل میں آن لائن قطب نما کیسے استعمال کریں؟',
+		a: 'اپنے فون کے براؤزر میں یہ صفحہ کھولیں، "لائیو قطب نما فعال کریں" پر ٹیپ کریں اور سینسرز کی اجازت دیں۔ فون کو ہموار رکھیں۔ سوئی لرزنے کی صورت میں ہوا میں 8 کے ہندسے کی شکل بنا کر کیلیبریٹ کریں۔',
 	},
 	{
-		"q": "کیا میں اپنے فون کو بطور قطب نما استعمال کر سکتا ہوں؟",
-		"a": "جی ہاں۔ تمام جدید اسمارٹ فونز میں ہارڈویئر میگنیٹومیٹر (الیکٹرانک مقناطیسی سینسر) موجود ہوتا ہے۔ ہمارا ویب کمپاس کسی بھی ایپ کو انسٹال کیے بغیر براہ راست براؤزر میں ان سینسرز کی مدد سے کام کرتا ہے۔"
+		q: 'کیا میں اپنے فون کو بطور قطب نما استعمال کر سکتا ہوں؟',
+		a: 'جی ہاں۔ تمام جدید اسمارٹ فونز میں 3-axis میگنیٹومیٹر اور موشن سینسرز ہوتے ہیں۔ یہ ویب سائٹ بنا کسی ایپ کو انسٹال کیے براہ راست براؤزر میں ان سینسرز کی مدد سے کام کرتی ہے۔',
 	},
 	{
-		"q": "کیا میرا فون بتا سکتا ہے کہ میرا رخ کس سمت میں ہے؟",
-		"a": "جی ہاں۔ سینسر فیوژن کے الگورتھم مقناطیسی لہروں اور کشش ثقل کے جھکاؤ کو ملا کر زمین کے قطبین کے لحاظ سے آپ کی درست ترین سمت 0.1 ڈگری تک بتا دیتے ہیں۔"
+		q: 'مقناطیسی شمال اور اصل شمال میں کیا فرق ہے؟',
+		a: 'مقناطیسی شمال وہ سمت ہے جس کی طرف مقناطیسی سوئی اشارہ کرتی ہے؛ اصل شمال زمین کا جغرافیائی قطب شمالی ہے۔ ان دونوں کے درمیانی زاویے کو مقناطیسی انحراف کہتے ہیں جسے ہمارا کمپاس خود بخود درست کرتا ہے۔',
 	},
 	{
-		"q": "گوگل میں میرا قطب نما کہاں ہے (گوگل میپس اور کروم)؟",
-		"a": "گوگل میپس میں جب آپ نقشہ گھماتے ہیں تو اوپر دائیں جانب لال اور سفید رنگ کا چھوٹا سا قطب نما بن جاتا ہے جس پر ٹیپ کرنے سے نقشہ شمال کی طرف ہو جاتا ہے۔ گوگل کروم میں بلٹ ان کمپاس نہیں ہوتا، اس لیے آپ trueonlinecompass.com کھول کر مکمل 360 ڈگری کمپاس استعمال کر سکتے ہیں۔"
+		q: 'مقام (لوکیشن) کی اجازت کیوں مانگی جاتی ہے؟',
+		a: 'مقام کی اجازت صرف مقامی مقناطیسی انحراف، قبلہ رخ اور سورج کی پوزیشن کا درست حساب لگانے کے لیے استعمال ہوتی ہے۔ یہ اختیاری ہے اور تمام حساب آپ کے موبائل میں ہی ہوتا ہے۔',
 	},
 	{
-		"q": "میرے فون میں کمپاس کہاں ہوتا ہے اور اسے کیسے دیکھیں؟",
-		"a": "آئی فون میں ایپل کی پہلے سے موجود \"Compass\" ایپ کھولیں یا سفاری میں یہ سائٹ دیکھیں۔ اینڈرائیڈ میں گوگل کروم میں اس سائٹ کو کھولیں۔ اصل فزیکل سینسر فون کے اندر مدر بورڈ پر لگی ایک مائیکرو چپ ہوتی ہے۔"
+		q: 'کیا میری لوکیشن کا ڈیٹا محفوظ یا شیئر کیا جاتا ہے؟',
+		a: 'ہرگز نہیں۔ ہم کوئی ٹریکرز یا سرور ڈیٹا بیس استعمال نہیں کرتے۔ تمام سینسر اور جی پی ایس ڈیٹا صرف آپ کے براؤزر میں رہتا ہے اور صفحہ بند کرنے پر ختم ہو جاتا ہے۔',
 	},
-	{
-		"q": "کن موبائل فونز میں کمپاس سینسر ہوتا ہے؟",
-		"a": "تمام ایپل آئی فونز (iPhone 3GS سے لے کر iPhone 16 / Pro تک) اور زیادہ تر درمیانے و فلیگ شپ اینڈرائیڈ فونز (سام سنگ، گوگل پکسل، شیاؤمی، موٹرولا) میں میگنیٹومیٹر سینسر پایا جاتا ہے۔"
-	},
-	{
-		"q": "آن لائن قطب نما کے بغیر سمت کیسے معلوم کریں؟",
-		"a": "قدرتی طریقوں سے سمت معلوم کی جا سکتی ہے: (1) سورج اور سائے: سورج مشرق سے نکلتا ہے اور دوپہر کے وقت جنوب میں ہوتا ہے (شمالی نصف کرہ میں) اور مغرب میں غروب ہوتا ہے۔ (2) سوئیوں والی گھڑی: گھنٹے والی سوئی کو سورج کی طرف کریں، سوئی اور 12 بجے کے بیچ کا مقام جنوب کی طرف اشارہ کرتا ہے۔ (3) رات کے ستارے: قطبی ستارہ (Polaris) ہمیشہ اصل شمال کی نشاندہی کرتا ہے۔ (4) آن لائن سن پوزیشن ٹول: ہماری سائٹ پر سورج کی پوزیشن دیکھیں۔"
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "لندن، برطانیہ",
-		"value": "≈ +0.2° مشرق",
-		"impact": "نقشے میں معمولی سا فرق"
-	},
-	{
-		"place": "نیویارک، امریکہ",
-		"value": "≈ −12.8° مغرب",
-		"impact": "زیادہ: فی کلومیٹر 225 میٹر کا ہٹاؤ"
-	},
-	{
-		"place": "لاس اینجلس، امریکہ",
-		"value": "≈ +11.6° مشرق",
-		"impact": "زیادہ: فی کلومیٹر 205 میٹر کا ہٹاؤ"
-	},
-	{
-		"place": "سڈنی، آسٹریلیا",
-		"value": "≈ +12.5° مشرق",
-		"impact": "مشرق کی جانب واضح انحراف"
-	},
-	{
-		"place": "کیپ ٹاؤن، جنوبی افریقہ",
-		"value": "≈ −25.4° مغرب",
-		"impact": "شدید: فی کلومیٹر 450 میٹر کا فرق"
-	},
-	{
-		"place": "ٹوکیو، جاپان",
-		"value": "≈ −8.2° مغرب",
-		"impact": "مسلسل مغربی درستگی لازمی"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "شمال (North)",
-		"quadrant": "بنیادی سمت"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "شمال-شمال مشرق",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "شمال مشرق",
-		"quadrant": "درمیانی سمت"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "مشرق-شمال مشرق",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "مشرق (East)",
-		"quadrant": "بنیادی سمت"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "مشرق-جنوب مشرق",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "جنوب مشرق",
-		"quadrant": "درمیانی سمت"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "جنوب-جنوب مشرق",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "جنوب (South)",
-		"quadrant": "بنیادی سمت"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "جنوب-جنوب مغرب",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "جنوب مغرب",
-		"quadrant": "درمیانی سمت"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "مغرب-جنوب مغرب",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "مغرب (West)",
-		"quadrant": "بنیادی سمت"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "مغرب-شمال مغرب",
-		"quadrant": "ثانوی سمت"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "شمال مغرب",
-		"quadrant": "درمیانی سمت"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "شمال-شمال مغرب",
-		"quadrant": "ثانوی سمت"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "براؤزر میمز کمپاس (سینسر فیوژن)",
-		"operatingPrinciple": "تھری ایکسیئل ہال میگنیٹومیٹر، کیپیسیٹو ایکسلرومیٹر اور جائروسکوپ کا ملاپ",
-		"accuracy": "±1.0° تا ±2.5° (ٹلٹ کمپنسیشن اور خودکار WMM انحراف کے ساتھ)",
-		"advantages": "بغیر انسٹالیشن فوری دستیابی، نقشے کے ساتھ خودکار سیدھ، نائٹ موڈ HUD، قبلہ رخ",
-		"limitations": "ہارڈویئر مقناطیسی چِپ لازمی ہے؛ قریبی دھاتی اشیاء اور مقناطیس سے متاثر ہوتا ہے"
-	},
-	{
-		"tech": "روایتی مائع مقناطیسی کمپاس",
-		"operatingPrinciple": "سیال میں تیرتی مقناطیسی سوئی جو زمین کی افقی مقناطیسی لہروں پر سیدھی ہوتی ہے",
-		"accuracy": "±2.0° تا ±5.0° (سیال کی قسم اور صارف کے افقی پکڑنے پر منحصر ہے)",
-		"advantages": "بیٹری کی ضرورت بالکل نہیں، سافٹ ویئر خرابی کا کوئی خطرہ نہیں",
-		"limitations": "صرف مقناطیسی شمال دکھاتا ہے؛ دستی حساب درکار ہے؛ اونچائی پر بلبلے بننے کا خطرہ"
-	},
-	{
-		"tech": "سیٹلائٹ جی پی ایس کائنی میٹک کمپاس (COG)",
-		"operatingPrinciple": "مائیکرو ویو کیریئر ڈوپلر شفٹ اور متواتر جی این ایس ایس پوزیشن ویکٹرز",
-		"accuracy": "±0.5° تا ±1.0° (3 کلومیٹر فی گھنٹہ سے زائد رفتار پر مسلسل حرکت کے دوران)",
-		"advantages": "لوہے کے جہاز، گاڑیوں کے باڈی فریم اور زیر زمین لوہے کے ذخائر سے بے اثر",
-		"limitations": "کھڑے ہونے کی صورت میں مکمل طور پر غیر فعال؛ سرنگوں اور گھنے جنگلات میں سگنل کی گمشدگی"
-	},
-	{
-		"tech": "بحری و ہوابازی کا جائیرو کمپاس",
-		"operatingPrinciple": "برقی طور پر تیز گھومنے والے جائروسکوپ جو زمین کی محوری گردش سے ہم آہنگ ہوتے ہیں",
-		"accuracy": "±0.1° تا ±0.3° (خالص حقیقی جغرافیائی شمال)",
-		"advantages": "لوہے کے بنے جنگی جہازوں پر بغیر کسی مقناطیسی انحراف کے سیدھا اصل شمال بتاتا ہے",
-		"limitations": "انتہائی وزنی، مسلسل ہائی وولٹیج بجلی درکار ہے اور سیٹ ہونے میں گھنٹوں لگتے ہیں"
-	}
 ];
 ---
 
 <Layout
 	path="/ur/"
-	title="شمال کس طرف ہے؟ آن لائن قطب نما (حقیقی شمال لائیو)"
-	description="اپنے موجودہ مقام سے فوری طور پر معلوم کریں کہ شمال کس طرف ہے۔ بغیر کسی ایپ کو انسٹال کیے براؤزر میں بالکل مفت اور درست آن لائن قطب نما۔"
-	keywords="شمال کس طرف ہے, شمال کا رخ, آن لائن قطب نما, ڈیجیٹل کمپاس, قبلہ رخ, سمت معلوم کرنے کا طریقہ, شمال کی سمت"
+	title="آن لائن قطب نما — سمت اور قبلہ معلوم کرنے کا مفت ڈیجیٹل کمپاس"
+	description="اپنے مقام سے اصل شمال اور قبلہ رخ معلوم کرنے کے لیے مفت آن لائن قطب نما۔ حقیقی وقت میں مقناطیسی سمت، زاویہ انحراف اور سورج کی پوزیشن۔"
+	keywords="آن لائن قطب نما, قبلہ رخ قطب نما, شمال کہاں ہے, قبلہ کی سمت, ڈیجیٹل کمپاس, مفت قطب نما"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">مفت · نجی · کوئی انسٹال نہیں</div>
+				<div class="badge mx-auto">مفت · نجی · بغیر انسٹالیشن</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					شمال کس طرف ہے؟ حقیقی شمال بتانے والا لائیو آن لائن قطب نما
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">صرف مقناطیسی ہی نہیں، اصل شمال بتانے والا ڈیجیٹل کمپاس۔</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					خودکار مائلت، GPS کوآرڈینیٹس، قبلہ کی سمت، اور سورج کی پوزیشن کے ساتھ ریئل ٹائم ڈیوائس ہیڈنگ — سب آپ کے براؤزر میں۔ کوئی چیز انسٹال نہیں کرنی، کوئی چیز اپلوڈ نہیں ہوتی۔
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">خودکار مقناطیسی انحراف، GPS کوآرڈینیٹس، قبلہ رخ اور سورج کی پوزیشن — سب کچھ آپ کے براؤزر میں۔</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">شمال کی سمت معلوم کریں</a>
-					<a href="#compass" class="btn-secondary">فل اسکرین کمپاس کھولیں</a>
+					<a href="/ur/location/" class="btn-primary">میرا مقام</a>
+					<a href="#about" class="btn-secondary">یہ کیسے کام کرتا ہے</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
-				<p class="eyebrow mb-2">حقیقی بمقابلہ مقناطیسی شمال</p>
+				<p class="eyebrow mb-2">اصل شمال بمقابلہ مقناطیسی شمال</p>
 				<p class="text-sm text-body leading-6">
-					عالمی ماڈل (WMM) کے ذریعے فوری حساب شدہ مقناطیسی انحراف تاکہ آپ کا رخ دنیا کے کسی بھی کونے میں ٹوپوگرافک نقشوں سے بالکل میل کھائے۔
-				</p>
-			</div>
-			<div class="p-4">
-				<p class="eyebrow mb-2">100% آن ڈیوائس پرائیویسی</p>
-				<p class="text-sm text-body leading-6">
-					تمام سینسر فیوژن، کیلیبریشن اور حساب کتاب صرف آپ کے براؤزر کے لوکل جاوا اسکرپٹ انجن میں چلتا ہے۔ کوئی اکاؤنٹ یا سرور ٹریکنگ نہیں ہے۔
+					ورلڈ میگنیٹک ماڈل کی مدد سے انحراف کا خودکار حساب — دونوں سمتیں ایک ہی نظر میں دیکھیں۔
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">آف لائن پروگریسو ویب ایپ</p>
+				<p class="eyebrow mb-2">مکمل رازداری</p>
 				<p class="text-sm text-body leading-6">
-					سروس ورکر کے ذریعے ہوم اسکرین پر انسٹال ہو جاتی ہے۔ قطب نما، واٹر لیول اور اسپیڈومیٹر بغیر کسی انٹرنیٹ یا موبائل سگنل کے جنگل و بیابان میں بھی فعال رہتے ہیں۔
+					تمام سینسر پراسیسنگ آپ کے ڈیوائس پر ہوتی ہے۔ کوئی اکاؤنٹ نہیں اور کوئی ڈیٹا سرور پر نہیں جاتا۔
+				</p>
+			</div>
+			<div class="p-4">
+				<p class="eyebrow mb-2">ہر براؤزر پر فعال</p>
+				<p class="text-sm text-body leading-6">
+					آئی او ایس اور اینڈرائیڈ پر کروم، سفاری اور فائر فاکس کے ساتھ مکمل طور پر ہم آہنگ۔
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">فوری سمت کا تعین</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					میرے موجودہ مقام سے شمال کس طرف ہے؟
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>براہِ راست جواب:</strong> اپنے مقام سے فوراً شمال معلوم کرنے کے لیے اپنے موبائل کو ہتھیلی پر بالکل سیدھا اور ہموار رکھیں۔ اوپر قطب نما کے ڈائل پر دیکھیں: جب سوئی بالکل اوپر <strong class="text-ink font-semibold">0° (N)</strong> کی طرف اشارہ کرے تو آپ کا فون <strong class="text-ink font-semibold">حقیقی شمال</strong> کی طرف ہے۔ اگر ڈائل پر <strong class="text-ink font-semibold">90° (E)</strong> نظر آئے تو آپ کا رخ مشرق کی طرف ہے اور شمال بالکل آپ کے بائیں جانب ہے۔
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. فوری نشاندہی</p>
-						<h3 class="text-base font-semibold text-ink mb-2">جی پی ایس اور میگنیٹومیٹر</h3>
-						<p class="text-sm text-body leading-6">
-							آپ کا موبائل براؤزر کسی بھی ایپ کو ڈاؤن لوڈ کیے بغیر فون کے اندرونی مقناطیسی سینسر اور جی پی ایس سے فوراً درست زاویہ معلوم کر لیتا ہے۔
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. حقیقی بمقابلہ مقناطیسی شمال</p>
-						<h3 class="text-base font-semibold text-ink mb-2">خودکار تصحیح</h3>
-						<p class="text-sm text-body leading-6">
-							عام مقناطیسی سوئی مقناطیسی قطب کی طرف اشارہ کرتی ہے جس میں 20 درجے تک فرق ہو سکتا ہے۔ ہمارا قطب نما سرکاری NOAA ماڈل کے تحت اصلی جغرافیائی شمال دکھاتا ہے۔
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. آپ کا رخ</p>
-						<h3 class="text-base font-semibold text-ink mb-2">میرا رخ کس طرف ہے؟</h3>
-						<p class="text-sm text-body leading-6">
-							ڈائل کے اوپری حصے پر موجود نمبر آپ کے رخ کی درست سمت بتاتا ہے: 0° شمال، 90° مشرق، 180° جنوب اور 270° مغرب ہے۔
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">رہنما: میرا رخ کس سمت میں ہے؟ ←</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">اپنے مکان یا کھڑکی کا رخ معلوم کریں ←</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">موبائل قطب نما کی درستگی اور کیلیبریشن ←</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">ریاضی اور ہندسہ</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					قطب نما کی ہندسہ اور ریاضی: 360 ڈگری کا دائرہ
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					قطب نما میں 360 ڈگری کیوں ہوتی ہیں اور دائرے کی ہندسہ نیویگیشن سے کیسے جڑی ہے؟ ایزیمتھ، بیک بیئرنگ اور تکونیات کی بنیادی ریاضی جانیے۔
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. 360 ڈگری دائرے کی جیومیٹری</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							ایک مکمل چکر 360 ڈگری کا ہوتا ہے۔ بابلی تہذیب نے 360 کا انتخاب اس لیے کیا کیونکہ اس کے 24 مکمل تقسیمی عدد ہیں، جس سے دائرے کو بغیر کسر کے 4 چوتھائیوں اور 8 سمتوں میں تقسیم کرنا آسان ہو جاتا ہے۔
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. کمپاس کی ڈگریاں بمقابلہ ریڈین</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							ملاح ڈگری (0° سے 360°) پڑھتے ہیں جبکہ فزکس اور ریاضیاتی کمپیوٹر انجن ریڈین میں کام کرتے ہیں۔ تبدیلی کا فارمولا: ریڈین = ڈگری × (π / 180°)۔
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. ہندسی پرکار بمقابلہ سمتی قطب نما</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							اردو میں دائرہ بنانے والے آلے کو پرکار اور سمت بتانے والے آلے کو قطب نما کہتے ہیں۔ تاہم دونوں دائرے کے یکساں ہندسی اصولوں پر قائم ہیں۔ اگر آپ کو ہندسی اشکال بنانے، زاویوں کے خاکے تیار کرنے یا ڈرائنگ کے لیے ڈیجیٹل کینوس درکار ہو تو آپ بغیر کسی ایپ انسٹالیشن کے براہِ راست اپنے براؤزر میں <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> استعمال کر سکتے ہیں:
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">ہندسی پرکار اور ڈیجیٹل قطب نما کا تقابل</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">خصوصیت</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">ہندسی پرکار (ڈرائنگ)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">ڈیجیٹل آن لائن قطب نما</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">واپسی کے راستے (Back-Bearing) کا ریاضیاتی فارمولا</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						اسی راستے پر عین درستگی سے واپس آنے کے لیے:
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						مثال: اگر آپ 045° (شمال مشرق) پر گئے ہیں تو واپسی کا اصل زاویہ 045° + 180° = 225° (جنوب مغرب) ہوگا۔
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">قبلہ رخ کی سمت</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					آن لائن قبلہ نما: مکہ مکرمہ خانہ کعبہ کی درست سمت
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					اپنے موجودہ GPS مقام سے خانہ کعبہ کی سمت اصل شمال کے درست ترین حساب سے لمحوں میں تلاش کریں۔
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">قبلہ رخ کے ایزیمتھ کا جیوڈیٹک حساب</h3>
-						<p class="text-sm text-body leading-6">
-							قبلہ آپ کے مقام سے مکہ مکرمہ میں خانہ کعبہ (21° 25′ 21″ N, 39° 49′ 34″ E) تک کروی تکونیات کی مدد سے نکالا گیا مختصر ترین عظیم دائرے کا راستہ ہے:
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							عظیم دائرے کا فارمولا زمین کے خم کو مدنظر رکھ کر مکہ تک مختصر ترین فاصلہ فراہم کرتا ہے۔
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">قبلہ رخ کے تعین کا طریقہ کار</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>براؤزر کو اپنے GPS مقام تک رسائی کی اجازت دیں۔</li>
-								<li>موبائل کو ہتھیلی پر بالکل ہموار اور سیدھا رکھیں۔</li>
-								<li>ڈائل کے بیرونی کنارے پر سبز زمردی رنگ کا خانہ کعبہ آئیکن دیکھیں۔</li>
-								<li>اپنا رخ اس وقت تک موڑیں جب تک سوئی کعبہ کے نشان کے برابر نہ ہو جائے۔</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/ur/qibla/" class="text-link text-xs font-semibold hover:underline">مکہ مکرمہ کے فاصلے کے ساتھ مخصوص قبلہ کا صفحہ کھولیں ←</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">براؤزر کی مطابقت</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					گوگل کروم اور موبائل براؤزرز پر آن لائن قطب نما
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					بہت سے لوگ گوگل پر کمپاس تلاش کرتے ہیں۔ گوگل میپس ڈرائیونگ میں کام آتا ہے مگر اس میں لیول گیج کے ساتھ آزاد 360 ڈگری کمپاس موجود نہیں ہوتا۔
-				</p>
-				<p class="mt-4 text-body leading-7">
-					ہمارا ویب قطب نما گوگل کروم، اینڈرائیڈ، آئی فون کے سفاری اور فائر فاکس پر فوری اور رواں کام کرتا ہے۔
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">اینڈرائیڈ پر گوگل کروم</h3>
-						<p class="text-xs text-body leading-5">
-							W3C موشن سینسرز تک فوری رسائی۔ بس "اجازت دیں" پر ٹیپ کریں۔
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">آئی فون پر ایپل سفاری</h3>
-						<p class="text-xs text-body leading-5">
-							ایپ انسٹال کیے بغیر درست اصل شمال فراہم کرنے والی webkitCompassHeading سپورٹ۔
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">گوگل میپس کے ساتھ تصدیق</h3>
-						<p class="text-xs text-body leading-5">
-							اپنی سمت کو گوگل میپس کی سیٹلائٹ تصاویر اور گلیوں کے نقشوں سے ملا کر تصدیق کریں۔
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">مکمل نیویگیشن ٹول کٹ</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				آٹھ پیشہ ورانہ جیوڈیٹک ٹولز۔ ایک جامع پلیٹ فارم۔
+			<p class="eyebrow">ٹولز</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				ایک قطب نما، آپ کی ضرورت کی تمام پیمائشیں۔
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				ہر یوٹیلیٹی بیرونی سرور پر انحصار کیے بغیر فوری براؤزر اسپیڈ اور پیشہ ورانہ ریاضیاتی درستگی کے ساتھ کام کرتی ہے۔
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				نیویگیشن اور پیمائش کے تمام ٹولز علیحدہ صفحات پر اور آپ کے موبائل میں محفوظ طریقے سے فعال۔
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">کمپاس</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">ڈیجیٹل قطب نما</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							360 ڈگری گھومنے والی رواں سوئی، لائیو ڈگری ریڈنگ، 16 روایتی سمتیں، ٹلٹ کی خودکار درستگی اور ایک کلک پر حقیقی شمال کی تبدیلی۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">کمپاس چلائیں →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">قطب نما</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">لائیو سمت</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ہموار سوئی، مقناطیسی اور اصل شمال اور درستگی انڈیکیٹر کے ساتھ 360 ڈگری کمپاس ڈائل۔
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/ur/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">انکلائنو میٹر</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">اسپرٹ واٹر لیول</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							دائروی اور نلی نما واٹر لیول جو پچ، رول، مرکب زاویہ اور ڈھلوان کا فیصد ہینڈل کرتے ہیں؛ وائبریشن اور ریلیٹو زیرو کی سہولت کے ساتھ۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">لیول کھولیں →</span>
+				<a href="/ur/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">مقام</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS کوآرڈینیٹس</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						عرض بلد، طول بلد، اونچائی اور درستگی اعشاری، DMS اور UTM فارمیٹس میں۔
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/ur/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">رفتار و اونچائی</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">جی پی ایس اسپیڈومیٹر</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							سیٹلائٹ ڈوپلر شفٹ کے ذریعے سفر کی رفتار، یونٹس کی تبدیلی (km/h, mph, knots, m/s)، اونچائی اور فاصلہ ناپنے کا میٹر۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">اسپیڈومیٹر کھولیں →</span>
+				<a href="/ur/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">قبلہ</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">قبلہ رخ</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						اپنے مقام کے کوآرڈینیٹس سے مکہ مکرمہ میں خانہ کعبہ کی سمت اور فاصلہ معلوم کریں۔
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/ur/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">نیویگیشن</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">بیرنگ کیلکولیٹر</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							دو مقامات کے درمیان گریٹ سرکل زاویہ، واپسی کی سمت اور فاصلے کا حساب، بشمول ڈیسیمل، ڈی ایم ایس، یو ٹی ایم کوآرڈینیٹس کی تبدیلی۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">کیلکولیٹر کھولیں →</span>
+				<a href="/ur/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">بیئرنگ</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">بیئرنگ کیلکولیٹر</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ہائیکنگ اور نیویگیشن کے لیے دو مقامات کے درمیان فاصلہ اور زاویہ معلوم کریں۔
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/ur/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">مقام</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">جی پی ایس کوآرڈینیٹس</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							انتہائی درست عرض بلد، طول بلد، سطح سمندر سے بلندی اور دائرہ درستگی؛ ایک کلک پر کاپی اور نقشوں میں دیکھنے کی سہولت۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">کوآرڈینیٹس دیکھیں →</span>
+				<a href="/ur/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">سورج</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">سورج کی پوزیشن</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						سورج کا زاویہ، بلندی اور طلوع و غروب کا درست وقت معلوم کریں۔
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/ur/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">قبلہ</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">مکہ مکرمہ کی سمت</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							مکہ مکرمہ میں کعبۃ اللہ شریف کی جانب زاویہ، کلومیٹر اور بحری میل میں فاصلہ اور کمپاس پر درست سمت دکھانے والا سبز مارکر۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">قبلہ تلاش کریں →</span>
+				<a href="/ur/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">سورج اور چاند</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">سورج اور چاند کی سمت</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						دن اور رات سمت کا تعین کرنے کے لیے سورج اور چاند کی پوزیشن ایک ساتھ دیکھیں۔
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/ur/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">فلکیات</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">سورج کی پوزیشن</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							سورج کا لائیو زاویہ، بلندی، طلوع و غروب اور نصف النہار کا وقت؛ فن تعمیر کی روشنی، فوٹوگرافی اور سولر پینل سیدھا کرنے کے لیے۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">سورج کا رخ دیکھیں →</span>
+				<a href="/ur/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">لیول</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">ببل لیول</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						سطح کے جھکاؤ اور ہمواری کی پیمائش کے لیے ڈیجیٹل اسپرٹ لیول۔
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/ur/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">آسمانی اجسام</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">شمس و قمر کمپاس</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							کمپاس کے حلقے پر سورج اور چاند کی لائیو آسمانی سمت کا خاکہ، دن اور رات کے وقت آسمانی رہنمائی اور سمت شناسی کے لیے۔
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">فلکی کمپاس کھولیں →</span>
+				<a href="/ur/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">اسپیڈومیٹر</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS اسپیڈومیٹر</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						سیٹلائٹ رفتار، اونچائی اور سفر کی سمت (km/h، mph، knot میں)۔
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						کوئی رجسٹریشن یا ٹریکنگ نہیں۔ تمام حساب براؤزر میں ہوتا ہے اور ٹیب بند کرنے پر ختم ہو جاتا ہے۔
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">سینسر فزکس اور کمپیوٹر سائنس</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					ویب براؤزر میں سینسر فیوژن کے پیچھے پوشیدہ انجینئرنگ
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					اکثر لوگ سمجھتے ہیں کہ موبائل کا کمپاس مقناطیس کو پڑھنے والی محض ایک معمولی ڈیجیٹل سوئی ہے۔ درحقیقت شیشے کی اسکرین پر بغیر کسی کپکپاہٹ کے مستحکم 360 ڈگری رخ تیار کرنا جدید برقی اور خلائی انجینئرنگ کا شاہکار ہے۔
-				</p>
-				<p class="mt-4 text-body leading-7">
-					جب آپ اپنے موبائل پر یہ سائٹ کھولتے ہیں تو ہمارا سافٹ ویئر W3C DeviceOrientationEvent اور DeviceMotionEvent کے ذریعے سلیکون چپ پر کندہ 3 مائیکرو الیکٹرو مکینیکل سسٹمز (MEMS) کو فعال کرتا ہے:
-				</p>
+			<p class="eyebrow">طریقہ کار</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">اعلیٰ ترین درستگی کے لیے تیار کردہ۔</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				آپ کے فون کے میگنیٹومیٹر، جائروسکوپ اور ایکسلرومیٹر ڈیٹا کو ورلڈ میگنیٹک ماڈل کی مدد سے اصل شمال کے ساتھ ہم آہنگ کیا جاتا ہے۔
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. تھری ایکسیئل میگنیٹومیٹر (مقناطیسی لہروں کا سینسر)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							ہال ایفیکٹ یا انیسوٹروپک میگنیٹو ریزسٹنس (AMR) پر کام کرتے ہوئے تینوں باہمی عمودی محوروں (X, Y, Z) پر مائیکرو ٹیسلا (µT) میں فیلڈ ناپتا ہے۔ چونکہ زمین کی فیلڈ بہت کمزور (30 سے 60 µT) ہوتی ہے، اس لیے یہ قریبی برقی لہروں سے فوراً متاثر ہو جاتا ہے۔
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. تھری ایکسیئل کیپیسیٹو ایکسلرومیٹر (کشش ثقل کا ریفرنس)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							مائیکرو اسپرنگز پر لٹکے پولی سلیکون اجسام زمین کی کشش ثقل (1g ≈ 9.80665 m/s²) کے کھنچاؤ سے جھکتے ہیں۔ کیپیسیٹنس میں آنے والی تبدیلی سے یہ نیچے کی سمت معلوم کر کے پچ (β) اور رول (γ) کے زاویے فراہم کرتا ہے۔
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. تھری ایکسیئل وائبریٹری جائروسکوپ (گردش کی رفتار)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							تھرکتے ہوئے سلیکون کے چھلے گردش کے دوران کوریولس قوت محسوس کرتے ہیں جس سے گھومنے کی رفتار (rad/s) کی مناسبت سے وولٹیج بنتا ہے۔ یہ مقناطیسی خلل سے محفوظ ہوتا ہے مگر وقت کے ساتھ ساتھ اس میں ڈرفٹ آ جاتی ہے۔
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">سینسر فیوژن</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						حرکت اور مقناطیسی سینسرز کو یکجا کر کے ریڈنگ کو ہموار رکھا جاتا ہے تاکہ سوئی لرزے نہیں۔
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">ریاضیاتی حل: اویلر اینگل کے ذریعے ریئل ٹائم ٹلٹ کمپنسیشن</h3>
-				<p class="mt-3 text-body leading-7">
-					عام مقناطیسی سوئی تبھی درست کام کرتی ہے جب وہ بالکل ہموار رکھی جائے؛ ٹیڑھی ہونے پر کشش ثقل سوئی کو نیچے کھینچتی ہے جس سے بڑا بگاڑ پیدا ہوتا ہے۔ ڈیجیٹل کمپاس اسے <strong>اویلر اینگل روٹیشن میٹرکس</strong> کے ذریعے ٹھیک کرتا ہے۔
-				</p>
-				<p class="mt-4 text-body leading-7">
-					ایکسلرومیٹر سے حاصل کردہ پچ (θ) اور رول (φ) کے زاویوں کو استعمال کر کے میگنیٹومیٹر کی خام تھری ڈی ریڈنگز (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) کو دوبارہ افقی سطح پر پروجیکٹ کیا جاتا ہے:
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// افقی فیلڈ ویکٹر پروجیکشن میٹرکس</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// ڈگری میں کیلیبریٹ شدہ کمپاس کی سمت</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">اصل شمال کی درستگی</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						مقناطیسی انحراف کو خودکار شامل کر کے نقشوں کے مطابق اصل شمال کا تعین کیا جاتا ہے۔
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					آخر میں ہمارا سافٹ ویئر <strong>اسفیریکل لینیئر انٹرپولیشن (SLERP) اور لو پاس فلٹر</strong> لاگو کرتا ہے۔ اس سے ہاتھوں کی کپکپاہٹ اور جھٹکے زائل ہو جاتے ہیں اور سوئی 60 فریم فی سیکنڈ کی انتہائی روانی کے ساتھ حرکت کرتی ہے۔
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">مقامی رازداری</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						آپ کے کوآرڈینیٹس اور قبلہ رخ کا حساب مکمل طور پر آپ کے فون پر ہوتا ہے۔
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">نقشہ نگاری اور جیوڈیسی</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					حقیقی شمال بمقابلہ مقناطیسی شمال: نقشے کی جیومیٹری
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					بیرونی سفر میں سب سے خطرناک غلط فہمی یہ سمجھنا ہے کہ کمپاس نقشے کے اوپری کنارے کی طرف اشارہ کرتا ہے۔ ایسا بالکل نہیں ہے۔ تین مختلف شمال کے درمیان فرق نہ سمجھنا ہی مسافروں اور کوہ پیماؤں کے بھٹکنے کی بنیادی وجہ بنتا ہے۔
+				<p class="eyebrow text-center">مفت ڈیجیٹل قطب نما</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">آن لائن قطب نما کیا ہے؟</h2>
+				<p class="mt-6 text-body-lg text-body">
+					<strong>آن لائن قطب نما</strong> ایک جدید ڈیجیٹل ٹول ہے جو بغیر کسی ایپ کو انسٹال کیے سیدھا آپ کے موبائل براؤزر میں کام کرتا ہے۔ یہ فون کے سینسرز کی مدد سے آپ کی رخ والی سمت، بنیادی سمتیں اور اصل شمال کو درستگی کے ساتھ دکھاتا ہے۔
 				</p>
+				<p class="mt-4 text-body leading-7">
+					روایتی کمپاس کے برعکس جو جھکنے پر پھنس سکتا ہے، یہ جدید سینسر فیوژن کے ساتھ ہر حالت میں درست ریڈنگ دیتا ہے۔
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">جغرافیائی</p>
-						<h3 class="text-base font-semibold text-ink">حقیقی شمال (TN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">زمین کا محوری قطب شمالی۔ تمام طول بلد خطوط یہاں ملتے ہیں۔ زمینی نقشوں، جی پی ایس سیٹلائٹ اور سروے کا بنیادی معیار۔</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">مقناطیسی</p>
-						<h3 class="text-base font-semibold text-ink">مقناطیسی شمال (MN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">شمالی قطبی سمندر کا وہ مقام جہاں مقناطیسی فیلڈ زمین کے اندر گرتی ہے۔ پگھلے ہوئے کور کی وجہ سے ہر سال 40 سے 55 کلومیٹر کھسکتا ہے۔</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">نقشے کا گرڈ</p>
-						<h3 class="text-base font-semibold text-ink">گرڈ شمال (GN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">کاغذ پر بنے فلیٹ پروجیکشن نقشوں (جیسے UTM) پر عمودی لکیریں۔ زمین کے گول ہونے کی وجہ سے یہ اصل شمال سے ذرا مختلف ہوتا ہے۔</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">ہندسی پرکار بمقابلہ قطب نما</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						ہندسہ میں دائرے بنانے کے لیے پرکار استعمال ہوتی ہے جبکہ سمت جاننے کے لیے قطب نما۔ یہاں آپ دو مقامات کے درمیان فاصلہ اور زاویہ بھی باآسانی ناپ سکتے ہیں۔
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">نماز کے لیے قبلہ رخ</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						نماز کی ادائیگی کے لیے موجودہ مقام سے خانہ کعبہ کی سمت اور کلومیٹر میں فاصلہ باآسانی معلوم کریں۔
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">مقناطیسی انحراف کا حسابی اصول</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">اپنے رخ کی سمت معلوم کرنے کا طریقہ</h3>
 				<p class="mt-3 text-body leading-7">
-					آپ کے مقام پر حقیقی شمال اور مقناطیسی شمال کے درمیان کا زاویاتی فرق <strong>مقناطیسی انحراف (Magnetic Declination)</strong> کہلاتا ہے:
+					فون کو اپنے سامنے بالکل ہموار پکڑیں۔ فون کا اوپری کنارہ آپ کا ہدف ہے: اوپر کا عدد ڈگری (0° سے 359°) اور سمت کا مخفف ظاہر کرے گا۔
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">حقیقی رخ = مقناطیسی رخ + مقناطیسی انحراف</p>
-					<p class="text-xs text-mute mt-2">(مشرقی انحراف مثبت [+] اور مغربی انحراف منفی [−] مانا جاتا ہے)</p>
-				</div>
-
-				<p class="text-body leading-7">
-					جہاز رانوں کا صدیوں پرانا مقولہ: مقناطیسی رخ سے اصل رخ معلوم کرتے وقت <em>"مشرق جمع، مغرب منفی"</em> کا کلیہ اپنایا جاتا ہے۔
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>نیویارک میں (انحراف ≈ −13° مغرب):</strong> اگر آپ کا قطب نما 90° (مشرق) دکھا رہا ہے تو آپ کا اصل رخ 90° + (−13°) = <strong>77°</strong> ہوگا۔ آپ درحقیقت اصل مشرق سے 13 ڈگری شمال کی جانب جا رہے ہیں!</li>
-					<li><strong>لاس اینجلس میں (انحراف ≈ +12° مشرق):</strong> اگر کمپاس 90° دکھائے تو اصل رخ 90° + (+12°) = <strong>102°</strong> ہوگا۔</li>
+				<h3 class="mt-10 text-display-sm text-ink">بنیادی سمتوں کے ڈگری درجات</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">شمال (0° یا 360°):</strong> جغرافیائی قطب کی طرف بنیادی حوالہ جاتی سمت۔</li>
+					<li><strong class="text-ink font-medium">مشرق (90°):</strong> شمال کے دائیں جانب 90 درجے؛ سورج نکلنے کی سمت۔</li>
+					<li><strong class="text-ink font-medium">جنوب (180°):</strong> شمال کے عین مخالف؛ دوپہر میں سورج کی بلندی کی سمت۔</li>
+					<li><strong class="text-ink font-medium">مغرب (270°):</strong> مشرق کے مخالف؛ سورج غروب ہونے کی سمت۔</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					ہمارے کمپاس پر <strong>"حقیقی شمال"</strong> کے بٹن کو دباتے ہی NOAA / WMM ماڈل خود بخود لاگو ہو جاتا ہے اور اسکرین کی سوئی آپ کے نقشے کے اصل شمال کے ساتھ سیدھی ہو جاتی ہے۔
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">دنیا کے مختلف مقامات پر مقناطیسی انحراف کے تقابلی اعدادوشمار</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">عالمی مقام</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">مقناطیسی انحراف</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">نیویگیشن پر اثر (فی 1 کلومیٹر سفر)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					یہ پیمانے موجودہ ورلڈ میگنیٹک ماڈل پر مبنی ہیں۔ بالکل درست ریڈنگ کے لیے فون کی جی پی ایس لوکیشن آن رکھیں۔
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">فیلڈ گائیڈ</p>
-				<h2 class="mt-3 text-display-lg text-ink">مختلف شعبہ ہائے زندگی میں عملی استعمالات</h2>
-				<p class="mt-4 text-body-lg text-body">
-					سول انجینئرنگ اور سولر پلانٹس سے لے کر کوہ پیمائی اور ریسکیو آپریشنز تک:
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">کوہ پیمائی اور نقشہ خوانی</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						کاغذی ٹوپوگرافک نقشے کو سیکنڈوں میں زمین کے مطابق سیدھا کریں۔ انٹرنیٹ کے بغیر اپنے مقام کا تعین کرنے کے لیے ہمارے <a href="/ur/bearing/" class="text-link underline hover:text-ink">بیرنگ کیلکولیٹر</a> سے دو چوٹیوں کی سمت لے کر نقشے پر ملائیں۔
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">تعمیرات اور پلمبنگ کے کام</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						<a href="/ur/level/" class="text-link underline hover:text-ink">ڈیجیٹل اسپرٹ لیول</a> کے ذریعے نکاسی آب کے پائپوں کی ضروری 2 فیصد ڈھلوان، معذوروں کے ریمپ کے زاویے اور چھت کے بیم کی ڈھلوان چیک کریں۔
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">سولر پینلز کی درست تنصیب</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						سولر پلیٹوں کا رخ بالکل حقیقی جنوب (شمالی نصف کرہ میں) کر کے زیادہ سے زیادہ بجلی حاصل کریں اور جھکاؤ کا زاویہ سیٹ کرنے کے لیے ہمارے انکلائنو میٹر کا استعمال کریں۔
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">کیمپر وین اور گاڑیوں کو بیلنس کرنا</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						امونیا سے چلنے والے پورٹیبل فریج 3 ڈگری سے زیادہ جھکاؤ پر جل جاتے ہیں۔ گاڑی کے ٹیبل پر موبائل رکھ کر دائرے والے ببل لیول کو سبز مرکز میں لا کر وین سیدھی کریں۔
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">جائیداد اور دھوپ کا جائزہ</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						گھر کے اندر قدرتی روشنی، سردیوں کی دھوپ اور ہوا کے رخ کا جائزہ لیں۔ ہمارے <a href="/ur/sun/" class="text-link underline hover:text-ink">سورج کے ٹول</a> سے صبح اور شام کی دھوپ کے راستے دیکھیں۔
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">فوٹوگرافی اور مووی شوٹنگ لوکیشن</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						گولڈن اور بلیو آور کے اوقات اور زاویے کئی دن پہلے معلوم کریں۔ کیمرے کا رخ اسکرین پر سورج کے مارکر کی طرف کریں تاکہ پتا چل سکے کہ صبح کا پہلا اجالا کن پہاڑوں پر پڑے گا۔
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">خرابیوں کا ازالہ اور درستگی</p>
-					<h2 class="mt-3 text-display-lg text-ink">میگنیٹومیٹر کی کیلیبریشن اور مقناطیسی خلل کا خاتمہ</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						کیمرے کے لینز یا جی پی ایس سیٹلائٹ کے برعکس، موبائل کا مقناطیسی سینسر تنہا کوئی سگنل نہیں پڑھتا بلکہ <em>ارد گرد موجود تمام مقناطیسی لہروں کا مجموعہ</em> ریکارڈ کرتا ہے۔
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						الیکٹریکل انجینئرز مقناطیسی بگاڑ کو دو بنیادی اقسام میں بانٹتے ہیں:
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">ہارڈ آئرن کا بگاڑ (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								یہ خود موبائل کے اندر موجود مستقل مقناطیسوں (جیسے اسپیکر، کیمرے کا او آئی ایس سسٹم اور میگ سیف رِنگ) سے پیدا ہوتا ہے۔ یہ پیمائشی دائرے کے مرکز کو ایک طرف ہٹا دیتا ہے۔
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">سافٹ آئرن کا بگاڑ (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								یہ ارد گرد موجود لوہے کی چیزوں (گاڑی کی باڈی، چھت کا سریا، الماری اور لوہے کے پائپ) سے پیدا ہوتا ہے جو زمین کے متوازن مقناطیسی دائرے کو کھینچ کر انڈے کی طرح ٹیڑھا کر دیتی ہیں۔
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						مشہور <strong>"8 کا ہندسہ گھمانا"</strong> کوئی اتفاق نہیں بلکہ ریاضی کا ایک باقاعدہ فارمولا ہے: ہوا میں موبائل گھمانے سے آپریٹنگ سسٹم کا کالمان فلٹر بگاڑ کو ناپ کر الٹا میٹرکس تیار کرتا ہے اور کمپاس کا دائرہ بالکل سیدھا کر دیتا ہے۔
+					<p class="eyebrow">کیلیبریشن</p>
+					<h2 class="mt-3 text-display-lg text-ink">درست ترین پیمائش حاصل کریں۔</h2>
+					<p class="mt-3 text-body-lg text-body">
+						قریبی دھات فون کے مقناطیسی سینسر پر اثر ڈال سکتی ہے۔ چند سیکنڈ کی کیلیبریشن سوئی کو مستحکم بنا دیتی ہے۔
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">کیلیبریشن کے 4 آسان اقدامات</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">دھاتی کور اتار دیں</h4>
-								<p class="mt-1 text-xs text-body leading-5">موبائل سے میگنیٹ والا کور ہٹا دیں اور لیپ ٹاپ، گاڑی کے انجن اور بڑے اسپیکرز سے کم از کم ڈیڑھ میٹر دور چلے جائیں۔</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">ہتھیلی پر سیدھا رکھیں</h4>
-								<p class="mt-1 text-xs text-body leading-5">فون کو اپنی ہتھیلی پر افقی سطح پر سیدھا رکھیں تاکہ اسکرین آسمان کی طرف ہو اور زمین کا مقناطیسی ویکٹر پورا مل سکے۔</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">تھری ڈی میں 8 بنائیں</h4>
-								<p class="mt-1 text-xs text-body leading-5">اپنی کلائی کو 8 سے 10 سیکنڈ تک مسلسل لامتناہی (∞) یا آٹھ کے ہندسے کی شکل میں گھمائیں جب تک اسکرین پر سبز رنگ ظاہر نہ ہو۔</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">سورج کی سمت سے تصدیق</h4>
-								<p class="mt-1 text-xs text-body leading-5">صاف دن میں کمپاس پر موجود پیلے سورج کے نشان کو آسمان پر سورج کی اصل پوزیشن سے ملائیں؛ اگر دونوں مل جائیں تو فون 100% کیلیبریٹ ہو چکا ہے۔</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">آلات کا موازنہ</p>
-				<h2 class="mt-3 text-display-lg text-ink">جدید کمپاس ٹیکنالوجیز کا باہمی موازنہ</h2>
-				<p class="mt-4 text-body-lg text-body">
-					مختلف قطب نماؤں کی فزکس اور خامیوں کو سمجھیں تاکہ ہر سفر کے لیے درست ترین آلے کا انتخاب کر سکیں:
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">نیویگیشن سینسر ٹیکنالوجیز کا وضاحتی موازنہ چارٹ</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">ٹیکنالوجی</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">طبیعیاتی اصول</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">معمول کی درستگی</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">بنیادی فوائد</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">ماحولیاتی حدود</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">نقشہ خوانی کا پیمانہ</p>
-				<h2 class="mt-3 text-display-lg text-ink">16 رخی روایتی بحری قطب نما گلاب</h2>
-				<p class="mt-4 text-body-lg text-body">
-					بین الاقوامی ہوابازی اور بحری موسمیات میں مستعمل 16 روایتی سمتیں، زاویاتی تقسیم اور 0.0° سے 360.0° تک کی درجہ بندی۔
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">فون ہموار رکھیں</p>
+							<p class="mt-1 text-sm text-body">اسکرین کو زمین کے متوازی اپنی ہتھیلی پر رکھیں۔</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">8 کی شکل میں گھمائیں</p>
+							<p class="mt-1 text-sm text-body">موبائل کو ہوا میں آہستہ آہستہ 8 کے ہندسے کی طرح گھمائیں۔</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">دھات اور مقناطیس سے دور رہیں</p>
+							<p class="mt-1 text-sm text-body">لیپ ٹاپ، میگنیٹک کور اور اسپیکر سے دور رہیں۔</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">سورج کی سمت سے تصدیق کریں</p>
+							<p class="mt-1 text-sm text-body">دن کے وقت ڈائل پر موجود سورج کے نشان سے سمت کی تصدیق کریں۔</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow text-center">اکثر پوچھے گئے سوالات</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">کمپاس نیویگیشن کے متعلق تمام ضروری معلومات</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				میگنیٹومیٹر سینسرز، جیومیٹرک حساب اور براؤزر ٹولز سے متعلق تکنیکی سوالات کے تفصیلی جوابات۔
-			</p>
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow text-center">عام سوالات</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">اکثر پوچھے جانے والے سوالات</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">براؤزر سے چلنے والا قطب نما</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">اپنی درست سمت جاننے کے لیے تیار ہیں؟</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				مفت، نجی اور براہ راست اپنے فون پر فوری اور قابل اعتماد رخ جاننے کے لیے ابھی براؤزر کمپاس کھولیں۔
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">ہمیشہ دستیاب</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">اپنی درست سمت معلوم کریں۔</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				اپنے فون سے شمال تلاش کریں، قبلہ رخ معلوم کریں یا بیئرنگ کا حساب لگائیں — بالکل مفت۔
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">لائیو کمپاس چلائیں</a>
-				<a href="/ur/level/" class="btn-secondary-inverted">اسپرٹ لیول آزمائیں</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">قطب نما کھولیں</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'آن لائن قطب نما',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/ur/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'مفت اور درست آن لائن ڈیجیٹل قطب نما جو حقیقی اور مقناطیسی شمال کی سمت فوری بتاتا ہے۔',
+				description: 'اپنے مقام سے اصل شمال اور قبلہ رخ معلوم کرنے کے لیے مفت آن لائن قطب نما۔ حقیقی وقت میں مقناطیسی سمت۔',
 			},
 			{
 				'@type': 'FAQPage',

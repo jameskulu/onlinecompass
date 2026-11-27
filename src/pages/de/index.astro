@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "Hauptzweck",
-		"geometryCompass": "Zeichnen geometrischer Kreise, Winkelhalbierung und Messen euklidischer Strecken auf Papier",
-		"digitalCompass": "Messung von Echtzeit-Azimutkursen, Himmelsrichtungen und Orientierungswinkeln zur Erde"
-	},
-	{
-		"feature": "Masseinheiten",
-		"geometryCompass": "Radiusabstand (cm, Zoll) und Kreisbogen-Radianten für die geometrische Konstruktion",
-		"digitalCompass": "Fortlaufende 360°-Grade (0.0° bis 359.9°), Winkel-Mils und 16-teilige Kompassrose"
-	},
-	{
-		"feature": "Mathematische Basis",
-		"geometryCompass": "Euklidische Planimetrie (Zirkel- und Lineal-Konstruktionen, Satz des Pythagoras)",
-		"digitalCompass": "Sphärische Trigonometrie (Euler-Rotationsmatrizen, WGS84-Geodäsie und Großkreisnavigation)"
-	},
-	{
-		"feature": "Referenzsystem",
-		"geometryCompass": "Lokale zweidimensionale Ebene (kartesische x, y-Koordinaten)",
-		"digitalCompass": "Globales 3D-Koordinatensystem (Wahrer Norden, Magnetischer Norden und Erdgravitationsvektor)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "In welche Richtung blicke ich mit dem Online-Kompass?",
-		"a": "Halten Sie Ihr Smartphone waagerecht in der Hand und blicken Sie auf den oberen Rand des Kompasses. Die große Zahl zeigt Ihren genauen Kurs in Grad (0° bis 360°) und der Buchstabe die Himmelsrichtung an: 0° ist Norden (N), 90° Osten (E), 180° Süden (S) und 270° Westen (W). Bei 45° blicken Sie nach Nordosten (NE); bei 225° nach Südwesten (SW)."
+		q: 'In welche Richtung blicke ich mit diesem Online-Kompass?',
+		a: 'Halten Sie Ihr Smartphone flach in der Hand. Die große Gradzahl oben auf der Skala zeigt Ihren genauen Kurs (0° bis 359°) und die Himmelsrichtung (N, NO, O, SO, S, SW, W, NW) an, in die Sie blicken.',
 	},
 	{
-		"q": "Online-Kompass: Wo ist Norden und in welcher Richtung liegt mein Norden?",
-		"a": "Auf diesem Online-Kompass weist die rote Pfeilspitze immer zuverlässig auf den Wahren Norden (0°/360°). Halten Sie Ihr Smartphone flach in der Hand. Die Richtung, in die die rote Spitze zeigt, ist Ihre Nordrichtung. Zeigt die Nadel geradeaus, blicken Sie nach Norden; zeigt sie nach links, liegt Norden links von Ihnen."
+		q: 'Wo ist Norden und wie finde ich es?',
+		a: 'Die rote Nadelspitze weist immer nach Norden (0°/360° oben auf der Skala). Aktivieren Sie "Wahrer Norden", um die magnetische Deklination an Ihrem Standort auszugleichen.',
 	},
 	{
-		"q": "Welchen Kurs habe ich / in welche Richtung schaue ich?",
-		"a": "Ihre Blickrichtung (Azimut) wird durch die obere Kante Ihres Smartphones definiert. Wenn Sie sich drehen, rotiert die Kompassrose unter der feststehenden Peilmarke und zeigt Ihre Himmelsrichtung (N, NE, E, SE, S, SW, W, NW) sowie den 360°-Winkel in Echtzeit an."
+		q: 'Wo liegen Osten, Westen, Norden und Süden?',
+		a: 'Auf einem 360°-Kompasskreis: Norden ist 0°, Osten ist 90° (rechts von Ihnen bei Blick nach Norden), Süden ist 180° (genau hinter Ihnen) und Westen ist 270° (links von Ihnen). Tagsüber geht die Sonne im Osten auf und im Westen unter.',
 	},
 	{
-		"q": "Wie benutze ich einen Online-Kompass?",
-		"a": "Die Bedienung ist unkompliziert: (1) Öffnen Sie trueonlinecompass.com in Ihrem Browser (Safari, Chrome, Firefox). (2) Tippen Sie auf „Live-Kompass aktivieren“ und erlauben Sie Sensor- und Standortrechte. (3) Halten Sie das Smartphone flach und fern von Metall. (4) Drehen Sie sich; das Zifferblatt reagiert flüssig mit 60 Bildern pro Sekunde."
+		q: 'Wie verwende ich diesen Online-Kompass auf dem Smartphone?',
+		a: 'Öffnen Sie diese Seite auf Ihrem Smartphone, tippen Sie auf "Live-Kompass aktivieren", halten Sie das Gerät waagerecht und lesen Sie Ihren Kurs ab. Bei Abweichungen bewegen Sie das Handy in einer Acht durch die Luft.',
 	},
 	{
-		"q": "Kann ich mein Smartphone als Kompass verwenden?",
-		"a": "Ja. Nahezu alle modernen Smartphones besitzen ein dreiachsiges MEMS-Magnetometer (elektronischer Kompass-Chip) zusammen mit Beschleunigungsmessern und Gyroskopen. Unser Online-Kompass liest diese Sensoren direkt im Browser ohne App-Download aus."
+		q: 'Kann mein Smartphone als echter Kompass dienen?',
+		a: 'Ja. Moderne Smartphones besitzen ein Magnetometer und Bewegungssensoren. Diese Webseite liest die Sensoren direkt im Browser aus – ganz ohne App-Installation.',
 	},
 	{
-		"q": "Kann mir mein Smartphone sagen, in welche Richtung ich blicke?",
-		"a": "Ja. Beim Öffnen dieses Online-Kompasses berechnet ein Sensorfusionsfilter aus Magnetfeld- und Erdbeschleunigungsdaten Ihre Ausrichtung auf 0.1° genau im Bezug auf die Pole der Erde."
+		q: 'Was ist der Unterschied zwischen magnetischem und wahrem Norden?',
+		a: 'Der magnetische Norden ist die Richtung der Erdmagnetfeldlinien; der wahre Norden ist der geografische Nordpol. Den Winkel dazwischen nennt man Deklination – unser Kompass korrigiert diesen automatisch.',
 	},
 	{
-		"q": "Wo finde ich den Kompass in Google (Google Maps & Chrome)?",
-		"a": "In der mobilen Google Maps-App erscheint der Kompass oben rechts als kleine rot-weiße Nadel, wenn die Karte gedreht wird; ein Antippen richtet die Karte nach Norden aus. In Chrome gibt es keinen integrierten Vollbildkompass; über trueonlinecompass.com öffnen Sie direkt einen vollständigen 360°-Digitalkompass."
+		q: 'Warum wird mein Standort abgefragt?',
+		a: 'Der Standort ermöglicht die präzise Berechnung der magnetischen Deklination, der Qibla-Richtung und des Sonnenstands. Die Angabe ist optional; alle Berechnungen laufen lokal auf Ihrem Gerät.',
 	},
 	{
-		"q": "Wo befindet sich der Kompass auf meinem Smartphone?",
-		"a": "Auf dem iPhone finden Sie die vorinstallierte App „Kompass“ im Ordner Dienstprogramme oder nutzen diese Webseite in Safari. Bei Android-Geräten öffnen Sie die Seite in Chrome oder nutzen Hersteller-Tools. Der physische Sensor ist ein winziger MEMS-Mikrochip auf der Hauptplatine."
+		q: 'Werden meine Standortdaten gespeichert oder geteilt?',
+		a: 'Nein. Es gibt keine Tracker, keine Analyseprogramme und keine Serverprotokolle. Alle Sensordaten werden lokal im Browser verarbeitet und beim Schließen gelöscht.',
 	},
-	{
-		"q": "Welche Smartphones besitzen einen Kompass-Sensor?",
-		"a": "Praktisch alle Apple iPhones (ab iPhone 3GS bis iPhone 16 / Pro) sowie die meisten Android-Smartphones der Mittel- und Oberklasse (Samsung Galaxy S/A, Google Pixel, Xiaomi, Motorola, OnePlus) verfügen über ein Magnetometer. Nur wenige Einsteigergeräte verzichten darauf."
-	},
-	{
-		"q": "Wie bestimme ich die Himmelsrichtung ohne Kompass online?",
-		"a": "Nutzen Sie Naturmethoden: (1) Sonnenstand: Die Sonne geht im Osten auf, steht mittags im Süden (Nordhalbkugel) und geht im Westen unter. Ein Schattenstab wandert von West nach Ost. (2) Analoguhr: Stundenzeiger zur Sonne richten; die Mitte zwischen Zeiger und 12 Uhr weist nach Süden. (3) Sternenhimmel: Der Polarstern über dem Großen Wagen markiert exakt Norden. (4) Online-Sonnenrechner: Nutzen Sie unser Sonnenstands-Tool."
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "London, Vereinigtes Königreich",
-		"value": "≈ +0.2° Ost",
-		"impact": "Zu vernachlässigende Kartenabweichung"
-	},
-	{
-		"place": "New York, Vereinigte Staaten",
-		"value": "≈ −12.8° West",
-		"impact": "Hoch: 225 m Kursversatz pro Kilometer"
-	},
-	{
-		"place": "Los Angeles, Vereinigte Staaten",
-		"value": "≈ +11.6° Ost",
-		"impact": "Hoch: 205 m Kursversatz pro Kilometer"
-	},
-	{
-		"place": "Sydney, Australien",
-		"value": "≈ +12.5° Ost",
-		"impact": "Starke östliche Abweichung"
-	},
-	{
-		"place": "Kapstadt, Südafrika",
-		"value": "≈ −25.4° West",
-		"impact": "Extrem: 450 m Kursversatz pro Kilometer"
-	},
-	{
-		"place": "Tokio, Japan",
-		"value": "≈ −8.2° West",
-		"impact": "Konstante westliche Korrektur"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "Norden",
-		"quadrant": "Kardinal"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "Nord-Nordost",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "Nordost",
-		"quadrant": "Interkardinal"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "Ost-Nordost",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "Osten",
-		"quadrant": "Kardinal"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "Ost-Südost",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "Südost",
-		"quadrant": "Interkardinal"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "Süd-Südost",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "Süden",
-		"quadrant": "Kardinal"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "Süd-Südwest",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "Südwest",
-		"quadrant": "Interkardinal"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "West-Südwest",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "Westen",
-		"quadrant": "Kardinal"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "West-Nordwest",
-		"quadrant": "Sekundär-Interkardinal"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "Nordwest",
-		"quadrant": "Interkardinal"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "Nord-Nordwest",
-		"quadrant": "Sekundär-Interkardinal"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "Browser-MEMS-Kompass (Sensorfusion)",
-		"operatingPrinciple": "Dreiachsiges Hall-Magnetometer fusioniert mit kapazitivem Beschleunigungssensor und Gyroskop",
-		"accuracy": "±1.0° bis ±2.5° (mit Neigungskompensation & automatischer Deklinationskorrektur)",
-		"advantages": "Ohne Download, automatische Kartenausrichtung, Nacht-HUD, Qibla & Koordinaten",
-		"limitations": "Erfordert Hardware-Magnetometer; empfindlich gegenüber ferromagnetischen Hüllen"
-	},
-	{
-		"tech": "Traditioneller Flüssigkeits-Magnetkompass",
-		"operatingPrinciple": "In Flüssigkeit gelagerte magnetisierte Stahlnadel, ausgerichtet am Erdmagnetfeld",
-		"accuracy": "±2.0° bis ±5.0° (abhängig von Kapseldämpfung und exakter horizontaler Lage)",
-		"advantages": "Absolut stromunabhängig, keine Software- oder Elektronikstörungen möglich",
-		"limitations": "Zeigt nur magnetischen Norden; erfordert manuelle Rechenschritte; Luftblasen in großer Höhe"
-	},
-	{
-		"tech": "Satelliten-GPS-Kinetikkompass (COG)",
-		"operatingPrinciple": "Mikrowellen-Dopplerverschiebung der Trägerphase und sequentielle GNSS-Positionsvektoren",
-		"accuracy": "±0.5° bis ±1.0° (bei kontinuierlicher Vorwärtsbewegung über 3 km/h)",
-		"advantages": "Vollkommen unempfindlich gegenüber Fahrzeugstahl, Metallkarossen und Erzlagerstätten",
-		"limitations": "Im Stillstand vollkommen funktionslos; Signalverlust in Tunnels und dichten Wäldern"
-	},
-	{
-		"tech": "Schiffs- & Luftfahrt-Kreiselkompass",
-		"operatingPrinciple": "Präzession elektrisch angetriebener Hochgeschwindigkeitskreisel, gekoppelt an die Erdrotation",
-		"accuracy": "±0.1° bis ±0.3° (echte geografische Referenz ohne Abweichung)",
-		"advantages": "Zeigt auf Stahlschiffen direkt zum wahren Norden ohne jede magnetische Störung",
-		"limitations": "Sehr schwer, benötigt kontinuierliche Kilowatt-Stromversorgung und Stunden zum Einpendeln"
-	}
 ];
 ---
 
 <Layout
 	path="/de/"
-	title="Kompass Online — Wo ist Norden? Kostenloser Digitaler Kompass"
-	description="Wo ist Norden? Kostenloser digitaler Online-Kompass für Ihr Smartphone. Zeigt sofort den wahren und magnetischen Norden mit automatischer WMM-Deklination. Ohne App-Installation direkt im Browser."
-	keywords="kompass online, online kompass, wo ist norden, kompass online kostenlos, digitaler kompass kostenlos, wahrer norden vs magnetisch, magnetische deklination, kompass handy"
+	title="Online-Kompass — Kostenloses Tool um Norden zu finden"
+	description="Kostenloser Online-Kompass, um Norden von Ihrem Standort aus zu finden. Echtzeit-Kurs mit wahrem und magnetischem Norden, Deklination, Qibla-Finder und Sonnenstand."
+	keywords="online kompass, kompass online, norden finden, in welche richtung blicke ich, kompass grad, wahrer norden, handy kompass"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">kostenlos · privat · keine installation</div>
+				<div class="badge mx-auto">kostenlos · privat · ohne installation</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					Wo ist Norden? Live Online-Kompass mit Wahrem Norden
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">Ein Kompass, der zum wahren Norden zeigt, nicht nur zum magnetischen.</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					Echtzeit-Gerätekurs mit automatischer Deklination, GPS-Koordinaten, Qibla-Richtung und Sonnenposition — alles in Ihrem Browser. Nichts zu installieren, nichts wird hochgeladen.
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">Echtzeit-Kurs mit automatischer Deklination, GPS-Koordinaten, Qibla-Richtung und Sonnenstand — direkt in Ihrem Browser.</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">Wo ist Norden finden</a>
-					<a href="#compass" class="btn-secondary">Vollbild-Kompass Öffnen</a>
+					<a href="/de/location/" class="btn-primary">Standort ermitteln</a>
+					<a href="#about" class="btn-secondary">Funktionsweise</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
-				<p class="eyebrow mb-2">wahrer vs magnetischer norden</p>
+				<p class="eyebrow mb-2">wahrer vs. magnetischer norden</p>
 				<p class="text-sm text-body leading-6">
-					Automatische Deklination in Echtzeit über das World Magnetic Model (WMM) von NOAA/BGS, damit Ihr Kompasskurs überall auf der Erde exakt mit Landkarten übereinstimmt.
-				</p>
-			</div>
-			<div class="p-4">
-				<p class="eyebrow mb-2">100% datenschutz auf dem gerät</p>
-				<p class="text-sm text-body leading-6">
-					Die gesamte Sensorfusion, Magnetometer-Kalibrierung und sphärische Trigonometrie läuft lokal in der JavaScript-Engine Ihres Browsers. Keine Benutzerkonten, kein Servertracking.
+					Die Deklination wird automatisch aus dem World Magnetic Model berechnet — beide Kurse auf einen Blick.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">offline-fähige progressive web app</p>
+				<p class="eyebrow mb-2">voller datenschutz</p>
 				<p class="text-sm text-body leading-6">
-					Lässt sich per Service Worker direkt auf dem Startbildschirm installieren. Kompass, Neigungsmesser und Koordinatenrechner funktionieren mitten in der Natur ganz ohne Netz.
+					Alle Sensordaten werden ausschließlich auf Ihrem Gerät verarbeitet. Keine Benutzerkonten, kein Tracking.
+				</p>
+			</div>
+			<div class="p-4">
+				<p class="eyebrow mb-2">überall einsetzbar</p>
+				<p class="text-sm text-body leading-6">
+					Funktioniert in Chrome, Safari und Firefox unter iOS und Android mit automatischem GPS-Kursabgleich in Bewegung.
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">sofortige richtungsbestimmung</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Wo Ist Norden Von Meinem Standort Aus Gerade Jetzt?
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>Direkte Antwort:</strong> Um Norden von Ihrem aktuellen Standort sofort zu finden, halten Sie Ihr Smartphone waagerecht in der Handfläche. Sehen Sie auf das Zifferblatt oben: Sobald die Nadel senkrecht auf <strong class="text-ink font-semibold">0° (N)</strong> zeigt, blickt Ihr Smartphone exakt nach <strong class="text-ink font-semibold">Wahrem Norden</strong>. Zeigt das Zifferblatt <strong class="text-ink font-semibold">90° (E)</strong>, blicken Sie nach Osten und Norden liegt direkt links von Ihnen.
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. sofortige erkennung</p>
-						<h3 class="text-base font-semibold text-ink mb-2">GPS & Magnetometer</h3>
-						<p class="text-sm text-body leading-6">
-							Ihr mobiler Browser fragt das 3-Achsen-Magnetometer und die GPS-Koordinaten in Echtzeit ab, um Ihren Kurs ohne App-Download stabil zu bestimmen.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. wahrer vs magnetischer norden</p>
-						<h3 class="text-base font-semibold text-ink mb-2">Deklination Korrigiert</h3>
-						<p class="text-sm text-body leading-6">
-							Klassische Nadeln weisen zum magnetischen Norden (bis zu 20° Abweichung). Unser Kompass nutzt das NOAA World Magnetic Model für echten geografischen Norden.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. blickrichtung</p>
-						<h3 class="text-base font-semibold text-ink mb-2">In Welche Richtung Blicke Ich?</h3>
-						<p class="text-sm text-body leading-6">
-							Die Gradzahl am oberen Zifferblattrand zeigt Ihre genaue Blickrichtung: 0° ist Norden, 90° Osten, 180° Süden und 270° Westen.
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">Leitfaden: In welche Richtung blicke ich? →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">Hausausrichtung ermitteln →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">Handy-Kompass kalibrieren →</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">mathematik & geometrie</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Kompass-Geometrie & Mathematik: Der 360°-Vollkreis
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Warum hat ein Kompass 360 Grad und wie hängen Kreisgeometrie und Navigation zusammen? Mathematisches Grundwissen für Azimut, Rückpeilung und Triangulation.
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. Die Geometrie des 360°-Kreises</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Ein Vollkreis umfasst genau 360 Grad. Die babylonische Sexagesimalteilung wurde gewählt, weil 360 genau 24 ganzzahlige Teiler besitzt, was das Teilen in Quadranten ohne Rest ermöglicht.
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. Kompassgrade vs. Bogenmaß (Radiant)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Während Navigatoren Grad (0°–360°) ablesen, rechnen Grafik- und Physik-Engines in Radiant. Die Umrechnung lautet: Bogenmaß = Grad × (π / 180°).
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Geometrie-Zirkel vs. Navigations-Kompass</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Im Deutschen unterscheidet man zwischen dem Zirkel (Zeichengerät für Kreise) und dem Navigations-Kompass (Richtungsmesser). Beide basieren auf denselben Kreisgesetzen. Wenn Sie eine digitale Zeichenfläche suchen, um geometrische Formen zu skizzieren oder Diagramme zu zeichnen, können Sie <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> kostenlos im Browser nutzen:
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">Vergleich: Geometrischer Zirkel vs. Digitaler Kompass</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Merkmal</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Geometrischer Zirkel (Zeichengerät)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">Digitaler Online-Kompass</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">Mathematische Rückpeilung (Gegenkurs)</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						Um auf demselben Pfad zurückzukehren:
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						Beispiel: Hinweg mit Kurs 045° (Nordost) ergibt einen Rückkurs von 045° + 180° = 225° (Südwest).
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">qibla-gebetsrichtung</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Online-Kompass für Qibla: Genaue Ausrichtung nach Mekka
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Ermitteln Sie die exakte Gebetsrichtung zur Kaaba in Mekka von Ihrem aktuellen GPS-Standort aus, präzise zum Wahren Norden ausgerichtet.
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">Berechnung des Qibla-Azimuts</h3>
-						<p class="text-sm text-body leading-6">
-							Die Qibla ist der Großkreis-Azimut von Ihren Koordinaten zur Kaaba in Mekka (21° 25′ 21″ N, 39° 49′ 34″ E), berechnet über die sphärische Trigonometrie:
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							Die Großkreisformel berücksichtigt die Erdkrümmung für die kürzeste Entfernung.
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">Schritt-für-Schritt zur Ausrichtung nach Mekka</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>Standortzugriff im Browser gestatten.</li>
-								<li>Smartphone flach waagerecht in der Hand halten.</li>
-								<li>Smaragdgrünes Kaaba-Symbol auf dem äußeren Kompassring suchen.</li>
-								<li>Körper drehen, bis die Kompassnadel mit dem Symbol übereinstimmt.</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/de/qibla/" class="text-link text-xs font-semibold hover:underline">Spezielle Qibla-Seite mit Mekka-Entfernung öffnen →</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">browser-kompatibilität</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Online-Kompass in Google Chrome & mobilen Browsern
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Viele suchen nach einem Kompass in Google. Während Google Maps beim Fahren hilft, fehlt ein Vollbild-Kompass mit 360°-Gradanzeige und Wasserwaage.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Unser browserbasierter Kompass läuft direkt in Google Chrome, Android, Safari auf iOS, Firefox und Samsung Internet.
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Google Chrome auf Android</h3>
-						<p class="text-xs text-body leading-5">
-							Direkter Zugriff auf Bewegungssensoren über die W3C DeviceOrientation-API. Einfach auf „Erlauben“ tippen.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Apple Safari auf iOS</h3>
-						<p class="text-xs text-body leading-5">
-							Volle Unterstützung der webkitCompassHeading-Schnittstelle für echten Norden ohne App Store.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Abgleich mit Google Maps</h3>
-						<p class="text-xs text-body leading-5">
-							Vergleichen Sie Ihre Richtung mit Satellitenbildern, GPS-Koordinaten und Katasterkarten.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">die vollständige navigationssuite</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				Acht Geodätische Präzisionswerkzeuge. Eine Einheitliche Plattform.
+			<p class="eyebrow">werkzeuge</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				Ein Kompass, alle Navigationswerkzeuge an einem Ort.
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				Jedes Werkzeug ist auf sofortige Ausführung im Browser optimiert – ohne externe APIs, mit minimaler Latenz und professioneller mathematischer Exaktheit.
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Praktische Navigations- und Messwerkzeuge, jeweils auf einer eigenen Unterseite, lokal im Browser berechnet.
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">kompass</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Digitaler Kompass</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Reaktionsschnelles 360°-Zifferblatt mit flüssiger Nadelbewegung, Gradanzeige in Echtzeit, 16 Himmelsrichtungen, Neigungskompensation und Umschaltung auf wahren Norden.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Kompass starten →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">kompass</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Live-Kurs</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						360°-Skala mit ruhiger Kompassnadel, wahrem und magnetischem Norden sowie Genauigkeitsanzeige.
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/de/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">neigungsmesser</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Digitale Wasserwaage</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Dosenlibelle und Röhrenlibellen zur Messung von Nickwinkel, Rollwinkel, Gesamtwinkel und Neigung in Prozent mit Relativ-Null-Kalibrierung und haptischem Feedback.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Wasserwaage starten →</span>
+				<a href="/de/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">standort</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS-Koordinaten</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Breite, Länge, Höhe und Genauigkeit in Dezimal, DMS und UTM — mit Kopieren und Kartenansicht.
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/de/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">tempo & höhe</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS-Tachometer</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Kinetische Geschwindigkeitsmessung per Satelliten-Dopplerverschiebung mit Einheitenwahl (km/h, mph, Knoten, m/s), WGS84-Höhe und digitalem Streckenzähler.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Tachometer starten →</span>
+				<a href="/de/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">qibla</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Richtung nach Mekka</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Großkreiskurs und exakte Distanz zur Kaaba in Mekka von Ihren aktuellen Koordinaten.
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/de/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">navigation</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Kurs & Peilung</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Großkreis-Azimutberechnung, Gegenkurs und Haversine-Distanzen kombiniert mit universeller Koordinatenkonvertierung zwischen Dezimalgrad, GMS, UTM und Plus Codes.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Peilungsrechner starten →</span>
+				<a href="/de/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">peilung</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Kursrechner</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Peilung und Großkreisdistanz zwischen zwei beliebigen Punkten für Routenplanung und Outdoor-Touren.
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/de/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">standort</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS-Koordinaten</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Hochpräzise geodätische Breitengrade, Längengrade, Höhe über dem Meeresspiegel und Positionsgenauigkeit mit Schnellkopie und direkter Kartenweiterleitung.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Koordinaten anzeigen →</span>
+				<a href="/de/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">sonne</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Sonnenstand</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Aktueller Sonnenazimut, Höhenwinkel sowie Sonnenaufgang, wahrer Mittag und Untergang.
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/de/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">qibla</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Gebetsrichtung Mekka</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Sub-Grad-genaues Großkreis-Azimut zur Kaaba in Mekka mit geodätischer Distanz in Kilometern und Seemeilen sowie optischem Peilmarker auf dem Kompassring.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Qibla ermitteln →</span>
+				<a href="/de/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">sonne & mond</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Sonne & Mond Richtung</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Gleichzeitige Position von Sonne und Mond direkt auf der Kompassrose zur Orientierung bei Tag und Nacht.
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/de/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">astronomie</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Sonnenposition</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Echtzeit-Sonnenazimut, Höhenwinkel über dem Horizont, Dämmerungszeiten und wahrer Sonnenmittag für Architekturbeleuchtung, Fotografie und Photovoltaik.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Sonnenstand ansehen →</span>
+				<a href="/de/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">wasserwaage</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Wasserwaage</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Digitale Dosenlibelle und Neigungsmesser mit Gradanzeige für Wohnmobile, Handwerk und DIY.
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/de/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">himmelskörper</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Sonne- & Mond-Kompass</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Sonnen- und Mondpositionen direkt auf den Kompassring projiziert für astronomische Orientierung und visuelle Navigation bei Tag und Nacht.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Himmelskompass öffnen →</span>
+				<a href="/de/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">tachometer</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS-Tachometer</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Echtzeit-Geschwindigkeit über Grund, Höhe und Kurs mit frei wählbaren Einheiten (km/h, mph, Knoten).
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						Ohne Registrierung. Alle Berechnungen laufen auf Ihrem Gerät und werden beim Verlassen gelöscht.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">sensor-physik & computertechnik</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Die Ingenieurkunst Hinter Moderner Browser-Sensorfusion
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Viele glauben, ein Smartphone-Kompass sei lediglich eine digitale Nadel, die auf ein Magnetfeld reagiert. In Wirklichkeit ist die Erzeugung eines stabilen, zitterfreien 360-Grad-Kurses auf einem Touchscreen eine Meisterleistung der modernen Elektronik- und Luftfahrttechnik.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Beim Aufruf dieser Seite stellt unsere Webanwendung eine Direktverbindung zu den W3C-Schnittstellen DeviceOrientationEvent und DeviceMotionEvent her und liest drei mikroskopische MEMS-Sensorsysteme aus:
-				</p>
+			<p class="eyebrow">funktionsweise</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">Entwickelt für zuverlässige Präzision.</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Magnetometer, Gyroskop und Beschleunigungssensor Ihres Smartphones speisen ein neigungskompensiertes System, korrigiert nach dem World Magnetic Model.
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. Das Dreiachs-Magnetometer (Flusssensor)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Mittels Hall-Effekt oder anisotroper Magnetoresistenz (AMR) erfasst es die magnetische Flussdichte entlang dreier Achsen (X, Y und Z) in Mikrotesla (µT). Das Erdmagnetfeld ist mit 30 bis 60 µT extrem schwach, weshalb der Sensor hochgradig empfindlich auf elektrische Nahfeldstörungen reagiert.
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. Der Kapazitive Dreiachs-Beschleunigungsmesser (Schwerkraft-Referenz)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Mikroskopische Polysilizium-Massen an Federbalken lenken unter der Erdbeschleunigung aus (1g ≈ 9.80665 m/s²). Durch kapazitive Messung erkennt der Sensor die Lotrichtung und liefert präzise Nick- (β) und Rollwinkel (γ).
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Das Dreiachs-Vibrationsgyroskop (Winkelgeschwindigkeit)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Schwingende Siliziumringe unterliegen bei Rotation Corioliskräften, die proportionale Spannungssignale für Drehgeschwindigkeiten (rad/s) erzeugen. Es ist immun gegen Magnetstörungen, unterliegt jedoch zeitlicher Integrationsdrift.
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">Sensorfusion</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Der Kurs wird aus Orientierungs- und Magnetometerdaten berechnet und geglättet, damit die Nadel ruhig bleibt.
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">Die Mathematische Lösung: Neigungskompensation in Echtzeit</h3>
-				<p class="mt-3 text-body leading-7">
-					Eine physische Nadel funktioniert nur exakt waagerecht; kippt das Gerät, zieht die Schwerkraft die Nadel nach unten (Inklinationsfehler). Der digitale Kompass löst dies durch eine <strong>dreidimensionale Euler-Winkel-Rotationsmatrix</strong>.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Mit den Nick- (θ) und Rollwinkeln (φ) des Beschleunigungsmessers werden die rohen Raumvektoren des Magnetometers (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) rechnerisch in die Horizontalebene zurückgedreht:
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// Horizontale Vektor-Projektionsmatrix</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// Kalibrierter Kompasskurs in Grad</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Korrektur zum wahren Norden</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Die Deklination schwankt weltweit zwischen −30° und +30°. Das Modell sorgt für eine exakte Übereinstimmung mit topografischen Karten.
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					Schließlich wendet unsere Software eine kontinuierliche <strong>sphärische lineare Interpolation (SLERP) und Tiefpassfilterung</strong> an. Dies tilgt Handzittern und Schwingungen und sorgt für eine flüssige Nadelbewegung mit 60 Bildern pro Sekunde.
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Lokale Datenverarbeitung</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Koordinaten, Qibla-Winkel und Himmelskörperpositionen werden auf Ihrem Smartphone ermittelt. Kein Serverkontakt nötig.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">kartografie & geodäsie</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Wahrer Norden vs. Magnetischer Norden: Die Geometrie von Landkarten
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Einer der folgenschwersten Irrtümer bei Wanderungen ist die Annahme, ein Kompass zeige zum oberen Kartenrand. Das tut er nicht. Die Nichtbeachtung der drei verschiedenen Nordrichtungen ist die Hauptursache für Orientierungsverlust in freier Natur.
+				<p class="eyebrow text-center">der kostenlose digitale kompass</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">Was ist ein Online-Kompass?</h2>
+				<p class="mt-6 text-body-lg text-body">
+					Ein <strong>Online-Kompass</strong> ist ein digitales Navigationsinstrument, das direkt in Ihrem Webbrowser läuft – ohne Download und vollständig kostenlos. Auf dem Smartphone verwandelt er die internen Sensoren in einen präzisen Peilkompass mit Gradanzeige und Himmelsrichtungen.
 				</p>
+				<p class="mt-4 text-body leading-7">
+					Anders als eine mechanische Nadel, die bei Neigung hängenbleiben kann, nutzt der digitale Kompass Sensorfusion für eine stets stabile Richtungsanzeige.
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">geografisch</p>
-						<h3 class="text-base font-semibold text-ink">Wahrer Norden (WN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Die feste Rotationsachse der Erde am geografischen Nordpol. Hier schneiden sich alle Meridiane. Maßstab aller Landkarten und GPS-Satelliten.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">geomagnetisch</p>
-						<h3 class="text-base font-semibold text-ink">Magnetischer Norden (MN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Der Punkt in der Arktis, an dem die magnetischen Feldlinien senkrecht stehen. Er wandert jährlich um 40 bis 55 km durch Strömungen im flüssigen Erdkern.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">projiziert</p>
-						<h3 class="text-base font-semibold text-ink">Gitternorden (GN)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Die senkrechten Gitterlinien auf geebneten Kartenprojektionen (wie UTM oder Gauß-Krüger). Weicht durch sphärische Verzerrung leicht vom wahren Norden ab.</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Kompass für Geometrie und Mathematik</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Winkel messen, Kurse in Himmelsrichtungen umrechnen und Großkreisdistanzen zwischen zwei Koordinaten auf der Erde exakt ermitteln.
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Qibla-Finder für das Gebet</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Berechnen Sie die genaue Richtung zur Kaaba in Mekka von Ihrem Standort aus, inklusive Gradangabe und Distanz in Kilometern.
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">Mathematische Rechenregel der Deklination</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">Wie Sie Ihre Blickrichtung herausfinden</h3>
 				<p class="mt-3 text-body leading-7">
-					Die Winkeldifferenz zwischen Wahrem Norden und Magnetischem Norden an Ihrem Aufenthaltsort heißt <strong>Magnetische Deklination</strong> (Missweisung in der Seefahrt):
+					Halten Sie das Smartphone waagerecht vor sich. Die Oberkante zeigt Ihre Sichtachse: Die obere Gradzahl nennt den Azimutwinkel (0° bis 359°) und die Himmelsrichtungsbezeichnung sagt Ihnen, ob Sie nach Norden, Nordosten, Osten, Südosten, Süden, Südwesten, Westen oder Nordwesten schauen.
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">Wahrer Kurs = Magnetischer Kurs + Deklination</p>
-					<p class="text-xs text-mute mt-2">(Östliche Deklination ist positiv [+], Westliche Deklination ist negativ [−])</p>
-				</div>
-
-				<p class="text-body leading-7">
-					In der Seefahrt gilt seit Jahrhunderten die Faustregel: <em>"Vom Magnetkurs zum wahren Kurs: Ost dekliniert mit Plus, West mit Minus"</em>.
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>In New York (Deklination ≈ −13° West):</strong> Zeigt der Magnetkompass 90° (Osten), beträgt Ihr tatsächlicher wahrer Kurs 90° + (−13°) = <strong>77°</strong>. Sie steuern 13 Grad zu weit nördlich!</li>
-					<li><strong>In Los Angeles (Deklination ≈ +12° Ost):</strong> Zeigt der Kompass 90°, beträgt Ihr wahrer Kurs 90° + (+12°) = <strong>102°</strong>.</li>
+				<h3 class="mt-10 text-display-sm text-ink">Die Himmelsrichtungen: Norden, Osten, Süden, Westen</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">Norden (0° bzw. 360°):</strong> Die primäre Bezugsrichtung zum geografischen Pol.</li>
+					<li><strong class="text-ink font-medium">Osten (90°):</strong> Eine Vierteldrehung nach rechts von Norden; dort geht die Sonne auf.</li>
+					<li><strong class="text-ink font-medium">Süden (180°):</strong> Gegenüber von Norden; Höchststand der Sonne am Mittag auf der Nordhalbkugel.</li>
+					<li><strong class="text-ink font-medium">Westen (270°):</strong> Gegenüber von Osten; dort geht die Sonne unter.</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					Wenn Sie auf <strong>"Wahrer Norden"</strong> tippen, berechnet unser Kompass automatisch den lokalen WMM-Deklinationswert und richtet die Skala direkt an den Koordinatenlinien Ihrer Karte aus.
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Weltweite Vergleichswerte der Magnetischen Deklination</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Weltweiter Standort</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Geomagnetische Deklination</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Auswirkung auf die Navigation (pro 1 km Wegstrecke)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					Berechnet nach der aktuellen Epoche des World Magnetic Model. Aktivieren Sie GPS für sub-kilometergenaue Echtzeitkorrekturen.
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">praxisleitfaden für das gelände</p>
-				<h2 class="mt-3 text-display-lg text-ink">Praktische Einsatzbereiche in Beruf und Outdoor</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Vom Bauwesen und der Photovoltaik bis hin zu Gebirgsexpeditionen und Such- und Rettungsdiensten:
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">Wandern & Orientierung im Gelände</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Bringen Sie topografische Papierkarten sekundenschnell in Deckung. Nutzen Sie Landmarken mit unserem <a href="/de/bearing/" class="text-link underline hover:text-ink">Peilungsrechner</a> für einen doppelten Rückwärtsschnitt zur exakten Standortbestimmung ganz ohne Netz.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">Bauhandwerk & Heimwerken</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Prüfen Sie mit der <a href="/de/level/" class="text-link underline hover:text-ink">digitalen Wasserwaage</a> das vorschriftsmäßige Abwassergefälle (2 cm pro Meter), kontrollieren Sie rollstuhlgerechte Rampen und bestimmen Sie die Dachneigung an Dachsparren.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">Photovoltaik- & Solaranlagenausrichtung</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Maximieren Sie den Solarertrag durch Ausrichtung der Module nach exakt Wahrem Süden (auf der Nordhalbkugel) mit deklinationskorrigiertem Kompass und justieren Sie den Neigungswinkel mit dem Inclinometer.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">Wohnmobil- & Camper-Nivellierung</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Verhindern Sie Ausfälle von Ammoniak-Absorberkühlschränken (die bei über 3° Neigung überhitzen und irreversibel blockieren). Smartphone auf die Arbeitsplatte legen und Dosenlibelle auf Grün bringen.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">Immobilien- & Sonnenlicht-Analyse</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Prüfen Sie Lichteinfall, passive Solarwärme und Hauptwindrichtungen. Vergleichen Sie Morgensonne auf dem Balkon mit abendlicher Terrassenbeleuchtung über unser <a href="/de/sun/" class="text-link underline hover:text-ink">Sonnenstand-Werkzeug</a>.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">Fotografie & Film-Scouting</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Bestimmen Sie das Azimut der Goldenen und Blauen Stunde Tage im Voraus. Richten Sie das Smartphone nach der Sonnenmarkierung aus, um genau zu sehen, wo das Morgenlicht auf Berggipfel und Fassaden trifft.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">präzisions-problemlösung</p>
-					<h2 class="mt-3 text-display-lg text-ink">Magnetometer-Kalibrierung & Störfeld-Kompensation</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						Anders als ein optischer Sensor oder ein GPS-Empfänger misst ein elektronisches Magnetometer kein isoliertes Signal: Es erfasst die Summe <em>aller magnetischen Vektoren in seiner Umgebung</em>.
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						Elektroingenieure unterscheiden Störungen in zwei fundamentale Klassen:
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Hartmagnetische Verzerrung (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Erzeugt durch permanent magnetisierte Bauteile im Smartphone selbst (Lautsprechermagnete, optische Bildstabilisatoren, MagSafe-Ringe). Dies verschiebt den Nullpunkt der magnetischen Koordinatenkugel dauerhaft.
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Weichmagnetische Verzerrung (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Verursacht durch passive ferromagnetische Massen in der Umgebung (Stahlträger, Baustahl in Decken, Autotüren, Gussheizkörper), die das symmetrische Erdmagnetfeld zu einer Ellipse verzerren.
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						Die bekannte <strong>"Achter-Bewegung"</strong> ist kein Zufall, sondern ein mathematischer Algorithmus: Durch das Schwenken im Raum erfasst das Kalman-Filter des Betriebssystems die verzerrte Ellipsoid-Hülle und errechnet die inverse Korrekturmatrix für eine ideale Kugel.
+					<p class="eyebrow">kalibrierung</p>
+					<h2 class="mt-3 text-display-lg text-ink">Höchste Messgenauigkeit erzielen.</h2>
+					<p class="mt-3 text-body-lg text-body">
+						Sensoren reagieren auf nahes Metall und Elektronik. Wenige Sekunden Kalibrierung sorgen für verlässliche Richtungsangaben.
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">4-Schritte-Kalibrierungs-Checkliste</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Metallische Hüllen Entfernen</h4>
-								<p class="mt-1 text-xs text-body leading-5">Legen Sie Hüllen mit Magnetverschlüssen oder Metallständern ab und halten Sie 1,5 Meter Abstand zu Laptops, laufenden Kfz-Motoren und Audioboxen.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Waagerecht in die Handfläche Legen</h4>
-								<p class="mt-1 text-xs text-body leading-5">Halten Sie das Gerät flach mit dem Display nach oben, parallel zum Erdboden, um den maximalen horizontalen Feldvektor zu erfassen.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Die 3D-Acht Durchführen</h4>
-								<p class="mt-1 text-xs text-body leading-5">Drehen und neigen Sie das Handgelenk 8 bis 10 Sekunden lang in Form eines Unendlichkeitszeichens (∞), bis der Präzisionsindikator grün leuchtet.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Gegenprobe mit Sonnenazimut</h4>
-								<p class="mt-1 text-xs text-body leading-5">Prüfen Sie an sonnigen Tagen den gelben Sonnenmarker am Kompassring: Stimmt er mit der realen Sonnenposition am Himmel überein, ist der Kompass 100% kalibriert.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">instrumenten-vergleich</p>
-				<h2 class="mt-3 text-display-lg text-ink">Vergleich Moderner Kompasstechnologien</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Die physikalischen Prinzipien und Grenzen der verschiedenen Kompassgattungen im direkten Vergleich:
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Vergleichsmatrix moderner Navigationssensoren</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Technologie</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Funktionsprinzip</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Typische Genauigkeit</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Hauptvorteile</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Einsatzgrenzen</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">kartografische referenz</p>
-				<h2 class="mt-3 text-display-lg text-ink">Die Vollständige 16-Teilige Nautische Kompassrose</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Internationale meteorologische und maritime Standard-Peilungen, Winkelsektoren und Quadranten-Einteilung von 0.0° bis 360.0°.
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Smartphone waagerecht halten</p>
+							<p class="mt-1 text-sm text-body">Halten Sie das Display parallel zum Boden in der Hand oder auf einer ebenen Fläche.</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Achterform in der Luft nachfahren</p>
+							<p class="mt-1 text-sm text-body">Schwenken Sie das Gerät einige Sekunden lang sanft in Form einer liegenden Acht (∞).</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Abstand zu Störquellen halten</p>
+							<p class="mt-1 text-sm text-body">Meiden Sie Laptops, magnetische Handyhüllen und massive Metalltische.</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Mit dem Sonnenstand gegenprüfen</p>
+							<p class="mt-1 text-sm text-body">Nutzen Sie die Sonnenanzeige auf der Skala zur Plausibilitätsprüfung am Tag.</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow text-center">häufig gestellte fragen</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">Wissenswertes Rund um die Kompassnavigation</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				Detaillierte Antworten zu Sensorik, magnetischer Deklination und browsergestützter Geonavigation.
-			</p>
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+			<p class="eyebrow text-center">faq</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">Häufig gestellte Fragen.</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">browsergestützte navigation</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">Bereit für die Exakte Orientierung?</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				Starten Sie Ihren Browser-Kompass jetzt für sofortige, verlässliche Peilung – kostenlos, privat und direkt auf Ihrem Gerät ausgeführt.
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">jederzeit einsatzbereit</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">Orientieren Sie sich sofort.</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				Richten Sie Ihr Handy nach Norden aus, ermitteln Sie die Qibla oder planen Sie Routen — kostenlos und werbefrei.
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">Live-Kompass Starten</a>
-				<a href="/de/level/" class="btn-secondary-inverted">Wasserwaage Ausprobieren</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">Kompass öffnen</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'Online-Kompass',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/de/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'Kostenloser Online-Kompass für den Browser. Zeigt wahren und magnetischen Norden sowie Richtung in Echtzeit an.',
+				description: 'Kostenloser Online-Kompass, um Norden von Ihrem Standort aus zu finden. Echtzeit-Kurs mit wahrem und magnetischem Norden.',
 			},
 			{
 				'@type': 'FAQPage',

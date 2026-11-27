@@ -1,1094 +1,365 @@
 ---
-const geometryCompassComparison = [
-	{
-		"feature": "Temel Amaç",
-		"geometryCompass": "Kağıt üzerinde geometrik daireler çizmek, açıortay almak ve Öklid doğru parçalarını ölçmek",
-		"digitalCompass": "Gerçek zamanlı azimut yönü, ana yönler ve Dünya'ya göre açısal yönelimi ölçmek"
-	},
-	{
-		"feature": "Ölçü Birimleri",
-		"geometryCompass": "Daire çizimi için yarıçap mesafesi (cm, inç) ve yay radyanları",
-		"digitalCompass": "Kesintisiz 360° derece (0.0° - 359.9°), açısal mil ve 16 yönlü pusula gülü"
-	},
-	{
-		"feature": "Matematiksel Temel",
-		"geometryCompass": "Öklid düzlem geometrisi (pergel-cetvel çizimleri, Pisagor teoremi)",
-		"digitalCompass": "Küre trigonometrisi (Euler dönüşüm matrisleri, WGS84 jeodezisi ve Büyük Daire rotaları)"
-	},
-	{
-		"feature": "Referans Sistemi",
-		"geometryCompass": "Yerel 2B düzlem (Kartezyen x, y koordinatları)",
-		"digitalCompass": "Küresel 3B coğrafi referans (Gerçek Kuzey, Manyetik Kuzey ve yerçekimi vektörü)"
-	}
-];
-
 import Layout from '../../layouts/Layout.astro';
 import Compass from '../../components/Compass.astro';
 
 const faq = [
 	{
-		"q": "Çevrimiçi pusula ile hangi yöne bakıyorum?",
-		"a": "Telefonunuzu yatay tutun ve pusula kadranının üst kısmına bakın. Büyük sayı tam yönünüzü derece (0° - 360°) cinsinden, harf ise ana yönü gösterir: 0° Kuzey (N), 90° Doğu (E), 180° Güney (S) ve 270° Batı (W). Kadran 45° gösteriyorsa Kuzeydoğuya (NE), 225° gösteriyorsa Güneybatıya (SW) bakıyorsunuzdur."
+		q: 'Çevrimiçi pusula ile hangi yöne bakıyorum?',
+		a: 'Telefonunuzu avucunuzda yatay tutun. Pusula kadranının üst kısmındaki büyük sayı baktığınız açıyı derece (0° - 359°) cinsinden, yön kısaltması (N, NE, E, SE, S, SW, W, NW) ise ana yönü gösterir.',
 	},
 	{
-		"q": "Çevrimiçi pusula: Kuzey nerede ve benim kuzey yönüm hangisi?",
-		"a": "Bu çevrimiçi pusulada kırmızı ibre ucu her zaman Gerçek Kuzeyi (0°/360°) gösterir. Akıllı telefonunuzu avucunuzda yatay tutun. Kırmızı ucun gösterdiği yön sizin Kuzey yönünüzdür. İbre tam ileri bakıyorsa Kuzeye bakıyorsunuzdur; sola bakıyorsa Kuzey solunuzdadır."
+		q: 'Kuzey nerede ve nasıl bulunur?',
+		a: 'Kırmızı ibre ucu her zaman Kuzeyi (kadranın üstündeki 0°/360°) gösterir. "Gerçek Kuzey" modunu açtığınızda pusula manyetik sapmayı otomatik düzeltir ve haritalarla tam uyumlu hale gelir.',
 	},
 	{
-		"q": "Pusulada hangi yöne dönüğüm / hangi istikametteyim?",
-		"a": "Baktığınız yön cihazınızın üst kenarı ile belirlenir. Vücudunuzu döndürdükçe pusula halkası üstteki sabit çizginin altında dönerek ana yönleri (N, NE, E, SE, S, SW, W, NW) ve 360 derece açınızı gerçek zamanlı gösterir."
+		q: 'Doğu, Batı, Kuzey ve Güney yönleri nerededir?',
+		a: '360 derecelik dairede: Kuzey 0°, Doğu 90° (kuzeye bakarken sağınızda), Güney 180° (tam arkanızda) ve Batı 270° (solunuzda) yer alır. Gündüz vakti güneş yaklaşık olarak doğudan doğar ve batıdan batar.',
 	},
 	{
-		"q": "Çevrimiçi pusula nasıl kullanılır?",
-		"a": "Kullanımı çok kolaydır: (1) Telefonunuzun tarayıcısında (Safari, Chrome, Firefox) trueonlinecompass.com adresini açın. (2) \"Canlı pusulayı etkinleştir\"e dokunun ve sensör izinlerini verin. (3) Telefonu metallerden uzakta yatay tutun. (4) Vücudunuzu döndürün; 360° kadran yönünüzü ve GPS koordinatlarınızı gösterecektir."
+		q: 'Telefonda çevrimiçi pusula nasıl kullanılır?',
+		a: 'Akıllı telefonunuzun tarayıcısında bu sayfayı açın, "Canlı pusulayı etkinleştir"e dokunun ve sensör izinlerini verin. Telefonu yatay tuttuğunuzda anlık yönünüz gösterilir. İbre titriyorsa telefonu havada 8 çizecek şekilde hareket ettirip kalibre edin.',
 	},
 	{
-		"q": "Telefonumu pusula olarak kullanabilir miyim?",
-		"a": "Evet. Neredeyse tüm modern akıllı telefonlar yüksek hassasiyetli pusula olarak çalışabilir. Telefonunuzun içinde 3 eksenli MEMS manyetometresi (elektronik manyetik sensör), ivmeölçer ve jiroskop bulunur. Web pusulamız bu sensörleri uygulama indirmeden doğrudan okur."
+		q: 'Telefonumu pusula olarak kullanabilir miyim?',
+		a: 'Evet. Neredeyse tüm modern akıllı telefonlarda 3 eksenli elektronik manyetometre ve ivmeölçer bulunur. Web sitemiz hiçbir uygulama yüklemeden doğrudan tarayıcı üzerinden bu sensörleri okur.',
 	},
 	{
-		"q": "Telefonum hangi yöne baktığımı söyleyebilir mi?",
-		"a": "Evet. Sensör füzyon algoritmaları manyetik alan ve yerçekimi eğim verilerini birleştirerek Dünya kutuplarına göre 0.1° hassasiyetle baktığınız yönü hesaplar."
+		q: 'Manyetik kuzey ile gerçek kuzey arasındaki fark nedir?',
+		a: 'Manyetik kuzey pusula ibresinin gösterdiği manyetik kutup noktasıdır; gerçek kuzey ise Dünya\'nın coğrafi Kuzey Kutbu\'dur. İkisi arasındaki açı farkına manyetik sapma denir ve pusulamız bunu otomatik olarak düzeltir.',
 	},
 	{
-		"q": "Google'da pusulam nerede (Google Haritalar ve Chrome)?",
-		"a": "Google Haritalar uygulamasında haritayı döndürdüğünüzde sağ üstte küçük kırmızı-beyaz bir ibre simgesi belirir; dokunulduğunda harita Kuzeye döner. Google Chrome'da yerleşik tam ekran pusula yoktur; Chrome'da trueonlinecompass.com adresini açarak su terazili 360° tam ekran pusulaya ulaşabilirsiniz."
+		q: 'Neden konum izni isteniyor?',
+		a: 'Konumunuz yalnızca yerel manyetik sapmayı, kesin kıble yönünü ve güneşin konumunu hesaplamak için kullanılır. İzin tamamen isteğe bağlıdır ve tüm hesaplamalar cihazınızda yerel olarak çalışır.',
 	},
 	{
-		"q": "Telefonumda pusula nerede ve mobilde nasıl görülür?",
-		"a": "iPhone'da İzlenceler klasöründeki \"Pusula\" uygulamasını açın veya Safari'de bu siteye girin. Android'de Chrome'da bu siteyi açın veya cihazın araçlarını kullanın. Fiziksel sensör, anakart üzerine lehimlenmiş mikroskobik bir MEMS çipidir."
+		q: 'Konum verilerim kaydediliyor veya paylaşılıyor mu?',
+		a: 'Hayır. İzleyici, profil çıkarma veya sunucu veritabanı kullanmıyoruz. Sensör ve GPS verileri yalnızca tarayıcınızda işlenir ve sekmeyi kapattığınız anda silinir.',
 	},
-	{
-		"q": "Hangi cep telefonlarında pusula sensörü vardır?",
-		"a": "Tüm Apple iPhone'lar (iPhone 3GS'ten iPhone 16 / Pro'ya kadar) ve orta-üst segment Android telefonların büyük çoğunluğu (Samsung Galaxy S ve A serisi, Google Pixel, Xiaomi, Motorola) manyetometre sensörüne sahiptir."
-	},
-	{
-		"q": "Çevrimiçi pusula olmadan yön nasıl bulunur?",
-		"a": "Doğal yöntemlerle yön bulabilirsiniz: (1) Güneş ve gölgeler: Güneş doğudan doğar, öğleyin güneye gelir (kuzey yarımkürede) ve batıdan batar. Yere dikilen çubuğun gölge ucu batıdan doğuya ilerler. (2) Analog saat yöntemi: Akrebi güneşe çevirin; akrep ile 12'nin ortası Güneyi gösterir. (3) Gece yıldızları: Büyük Ayı'dan Kutup Yıldızı'nı bulun, orası Gerçek Kuzeydir. (4) Çevrimiçi Güneş Hesaplayıcı: Güneş konumu aracımızı kullanın."
-	}
-];
-
-const declinationExamples = [
-	{
-		"place": "Londra, Birleşik Krallık",
-		"value": "≈ +0.2° Doğu",
-		"impact": "İhmal edilebilir harita sapması"
-	},
-	{
-		"place": "New York, Amerika Birleşik Devletleri",
-		"value": "≈ −12.8° Batı",
-		"impact": "Yüksek: Kilometre başına 225 m sapma"
-	},
-	{
-		"place": "Los Angeles, Amerika Birleşik Devletleri",
-		"value": "≈ +11.6° Doğu",
-		"impact": "Yüksek: Kilometre başına 205 m sapma"
-	},
-	{
-		"place": "Sidney, Avustralya",
-		"value": "≈ +12.5° Doğu",
-		"impact": "Belirgin doğu yönlü sapma"
-	},
-	{
-		"place": "Cape Town, Güney Afrika",
-		"value": "≈ −25.4° Batı",
-		"impact": "Aşırı: Kilometre başına 450 m sapma"
-	},
-	{
-		"place": "Tokyo, Japonya",
-		"value": "≈ −8.2° Batı",
-		"impact": "Sürekli batı yönlü düzeltme"
-	}
-];
-
-const compassRose = [
-	{
-		"point": "N",
-		"deg": "0.0°",
-		"name": "Kuzey",
-		"quadrant": "Ana Yön"
-	},
-	{
-		"point": "NNE",
-		"deg": "22.5°",
-		"name": "Kuzey-Kuzeydoğu",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "NE",
-		"deg": "45.0°",
-		"name": "Kuzeydoğu",
-		"quadrant": "Ara Yön"
-	},
-	{
-		"point": "ENE",
-		"deg": "67.5°",
-		"name": "Doğu-Kuzeydoğu",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "E",
-		"deg": "90.0°",
-		"name": "Doğu",
-		"quadrant": "Ana Yön"
-	},
-	{
-		"point": "ESE",
-		"deg": "112.5°",
-		"name": "Doğu-Güneydoğu",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "SE",
-		"deg": "135.0°",
-		"name": "Güneydoğu",
-		"quadrant": "Ara Yön"
-	},
-	{
-		"point": "SSE",
-		"deg": "157.5°",
-		"name": "Güney-Güneydoğu",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "S",
-		"deg": "180.0°",
-		"name": "Güney",
-		"quadrant": "Ana Yön"
-	},
-	{
-		"point": "SSW",
-		"deg": "202.5°",
-		"name": "Güney-Güneybatı",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "SW",
-		"deg": "225.0°",
-		"name": "Güneybatı",
-		"quadrant": "Ara Yön"
-	},
-	{
-		"point": "WSW",
-		"deg": "247.5°",
-		"name": "Batı-Güneybatı",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "W",
-		"deg": "270.0°",
-		"name": "Batı",
-		"quadrant": "Ana Yön"
-	},
-	{
-		"point": "WNW",
-		"deg": "292.5°",
-		"name": "Batı-Kuzeybatı",
-		"quadrant": "İkincil Ara Yön"
-	},
-	{
-		"point": "NW",
-		"deg": "315.0°",
-		"name": "Kuzeybatı",
-		"quadrant": "Ara Yön"
-	},
-	{
-		"point": "NNW",
-		"deg": "337.5°",
-		"name": "Kuzey-Kuzeybatı",
-		"quadrant": "İkincil Ara Yön"
-	}
-];
-
-const compassTechComparison = [
-	{
-		"tech": "Tarayıcı MEMS Pusulası (Sensör Füzyonu)",
-		"operatingPrinciple": "Üç eksenli Hall manyetometresi, kapasitif ivmeölçer ve jiroskop bileşimi",
-		"accuracy": "±1.0° ila ±2.5° (eğim telafili ve otomatik sapma açısı düzeltmeli)",
-		"advantages": "Yükleme gerektirmez, harita çizgileriyle otomatik uyum, gece modu HUD, kıble ve koordinatlar",
-		"limitations": "Donanımsal manyetometre gerektirir; yakın metal kütlelerine karşı duyarlıdır"
-	},
-	{
-		"tech": "Geleneksel Sıvılı Manyetik Pusula",
-		"operatingPrinciple": "Kapsül sıvısı içinde yüzen ve Dünya alan çizgilerini izleyen mıknatıslı çelik iğne",
-		"accuracy": "±2.0° ila ±5.0° (kapsül sönümlemesine ve kullanıcının yatay tutuşuna bağlıdır)",
-		"advantages": "Pil gereksinimi sıfırdır, yazılım veya elektronik arızalarından etkilenmez",
-		"limitations": "Sadece manyetik kuzeyi gösterir; manuel hesaplama gerektirir; irtifada hava kabarcığı riski"
-	},
-	{
-		"tech": "Uydu GPS Kinematik Pusula (COG)",
-		"operatingPrinciple": "Mikrodalga taşıyıcı Doppler frekans kayması ve sıralı GNSS konum vektörleri",
-		"accuracy": "±0.5° ila ±1.0° (3 km/s üzerinde sürekli ileri hareket halinde iken)",
-		"advantages": "Gemi sacı, araç gövdesi metalleri ve manyetik demir cevherlerinden kesinlikle etkilenmez",
-		"limitations": "Hareketsiz dururken tamamen işlevsizdir; tünellerde ve sık ormanlarda uydu sinyali kesilir"
-	},
-	{
-		"tech": "Denizcilik ve Havacılık Cayro Pusulası",
-		"operatingPrinciple": "Dünya'nın dönme eksenine kilitlenen elektrik motorlu yüksek hızlı cayroskop presesyonu",
-		"accuracy": "±0.1° ila ±0.3° (tam mutlak coğrafi gerçek referans)",
-		"advantages": "Çelik savaş gemilerinde sıfır manyetik sapma ile doğrudan Gerçek Kuzeyi gösterir",
-		"limitations": "Çok ağırdır, sürekli kilovat düzeyinde güç gerektirir ve oturması saatler sürer"
-	}
 ];
 ---
 
 <Layout
 	path="/tr/"
-	title="Kuzey Nerede? Ücretsiz Çevrim içi Pusula (Canlı Gerçek Kuzey)"
-	description="Konumunuzdan kuzeyin nerede olduğunu hemen bulun. Gerçek ve manyetik kuzeyi gösteren ücretsiz, hassas çevrim içi dijital pusula. Uygulama indirmeden doğrudan tarayıcıda."
-	keywords="kuzey nerede, kuzey yönü bulma, çevrim içi pusula, pusula online, gerçek kuzey, dijital pusula ücretsiz, telefon pusulası, kuzey yönü neresi"
+	title="Çevrimiçi Pusula — Kuzey Yönünü Bulan Ücretsiz Dijital Pusula"
+	description="Bulunduğunuz konumdan kuzey yönünü anında bulan ücretsiz çevrimiçi pusula. Gerçek ve manyetik kuzey, manyetik sapma, kıble yönü ve güneş konumu."
+	keywords="çevrimiçi pusula, online pusula, dijital pusula, kuzey nerede, kuzey yönü, kıble yönü bulma, gerçek kuzey"
 >
-	<!-- ─── Hero Section ───────────────────────────────────── -->
+	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
 		<div class="mesh-gradient" aria-hidden="true"></div>
-		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
+		<div class="relative mx-auto max-w-[1200px] px-4 pt-12 pb-20 text-center sm:px-6 md:pt-20 md:pb-28">
 			<Compass />
 			<div class="mx-auto mt-10 max-w-3xl md:mt-14">
-				<div class="badge mx-auto">ücretsiz · gizli · kurulum yok</div>
+				<div class="badge mx-auto">ücretsiz · gizlilik odaklı · yükleme gerektirmez</div>
 
-				<h1 class="mx-auto mt-6 max-w-4xl text-[34px] leading-[40px] font-bold text-ink sm:text-display-xl md:text-[54px] md:leading-[60px]">
-					Kuzey Nerede? Gerçek Kuzeyi Gösteren Canlı Çevrim içi Pusula
-				</h1>
+				<h1 class="mx-auto mt-6 max-w-3xl text-[36px] leading-[40px] text-ink sm:text-display-xl md:text-[56px] md:leading-[56px]">Sadece manyetik değil, gerçek kuzeyi gösteren çevrimiçi pusula.</h1>
 
-				<p class="mx-auto mt-4 max-w-2xl text-body-lg text-body">
-					Otomatik sapma düzeltmeli, GPS koordinatları, Kible yönü ve güneş pozisyonu ile cihazınızda gerçek zamanlı yön — hepsi tarayıcınızda. Kurulum yok, yükleme yok.
-				</p>
+				<p class="mx-auto mt-4 max-w-xl text-body-lg text-body">Otomatik manyetik sapma düzeltmesi, GPS koordinatları, kıble yönü ve güneş konumu — hepsi tarayıcınızda canlı.</p>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<a href="#find-north" class="btn-primary">Kuzeyin nerede olduğunu bul</a>
-					<a href="#compass" class="btn-secondary">Tam Ekran Pusulayı Aç</a>
+					<a href="/tr/location/" class="btn-primary">Konumumu Bul</a>
+					<a href="#about" class="btn-secondary">Nasıl Çalışır</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Feature Highlights Strip ───────────────────────── -->
+	<!-- ─── Feature strip ──────────────────────────────────── -->
 	<section class="border-y border-hairline bg-canvas">
-		<div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6">
+		<div
+			class="mx-auto grid max-w-[1200px] grid-cols-1 gap-px overflow-hidden px-4 py-12 sm:grid-cols-3 sm:px-6"
+		>
 			<div class="p-4">
-				<p class="eyebrow mb-2">gerçek kuzey vs manyetik</p>
+				<p class="eyebrow mb-2">gerçek kuzey vs manyetik kuzey</p>
 				<p class="text-sm text-body leading-6">
-					NOAA / BGS Dünya Manyetik Modeli (WMM) üzerinden anlık sapma hesabı; yönünüz Dünya'nın her yerinde haritalarla birebir örtüşür.
-				</p>
-			</div>
-			<div class="p-4">
-				<p class="eyebrow mb-2">%100 cihaz içi gizlilik</p>
-				<p class="text-sm text-body leading-6">
-					Tüm sensör füzyonu, manyetometre kalibrasyonu ve jeodezik hesaplamalar yerel olarak JavaScript motorunda çalışır. Hesap açma ve sunucu izlemesi yoktur.
+					Manyetik sapma Dünya Manyetik Modeli ile otomatik hesaplanır — her iki yönü de tek bakışta görün.
 				</p>
 			</div>
 			<div class="p-4">
-				<p class="eyebrow mb-2">çevrimdışı hazır pwa</p>
+				<p class="eyebrow mb-2">tam gizlilik garantisi</p>
 				<p class="text-sm text-body leading-6">
-					Service Worker önbelleği sayesinde doğrudan ana ekrana kurulabilir. Pusula, su terazisi ve koordinat hesaplayıcılar şebekenin olmadığı dağlarda da çalışır.
+					Tüm sensör ve hesaplama işlemleri cihazınızda gerçekleşir. Hesap açma, izleme veya sunucuya veri gönderme yoktur.
+				</p>
+			</div>
+			<div class="p-4">
+				<p class="eyebrow mb-2">tüm tarayıcılarda çalışır</p>
+				<p class="text-sm text-body leading-6">
+					iOS ve Android'de Chrome, Safari ve Firefox ile tam uyumludur; hareket halindeyken GPS ile yönü günceller.
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Where Is North Guide Section ───────────────────── -->
-	<section id="find-north" class="border-b border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 md:py-20">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">anlık yön bulucu</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Şu Anda Bulunduğum Konumdan Kuzey Nerede?
-				</h2>
-				<div class="mt-6 rounded-xl border border-hairline bg-canvas p-6 text-body leading-relaxed shadow-xs">
-					<p class="text-body-lg">
-						<strong>Doğrudan Cevap:</strong> Şu anda bulunduğunuz konumdan kuzey yönünü bulmak için telefonunuzu avucunuzun içinde yatay ve düz tutun. Yukarıdaki pusula kadranına bakın: ibre tam yukarıdaki <strong class="text-ink font-semibold">0° (K)</strong> yönünü gösterdiğinde telefonunuz <strong class="text-ink font-semibold">Gerçek Kuzeye</strong> bakmaktadır. Kadran <strong class="text-ink font-semibold">90° (D)</strong> gösteriyorsa Doğuya bakıyorsunuz demektir ve Kuzey tam solunuzdadır.
-					</p>
-				</div>
-
-				<div class="mt-8 grid gap-5 sm:grid-cols-3">
-					<div class="card p-5">
-						<p class="eyebrow mb-2">1. anında algılama</p>
-						<h3 class="text-base font-semibold text-ink mb-2">GPS ve Manyetometre</h3>
-						<p class="text-sm text-body leading-6">
-							Mobil tarayıcınız, uygulama indirmeye gerek kalmadan cihazınızın 3 eksenli manyetometresini ve GPS koordinatlarını okuyarak yönünüzü anında hesaplar.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">2. gerçek ve manyetik</p>
-						<h3 class="text-base font-semibold text-ink mb-2">Sapma Düzeltmeli</h3>
-						<p class="text-sm text-body leading-6">
-							Standart pusula ibreleri manyetik kuzeyi gösterir ve 20°'ye kadar sapabilir. Pusulamız NOAA Dünya Manyetik Modeli ile sizi gerçek coğrafi kuzeyle hizalar.
-						</p>
-					</div>
-					<div class="card p-5">
-						<p class="eyebrow mb-2">3. bakış yönü</p>
-						<h3 class="text-base font-semibold text-ink mb-2">Hangi Yöne Bakıyorum?</h3>
-						<p class="text-sm text-body leading-6">
-							Kadranın üst kısmındaki sayı baktığınız tam yönü gösterir: 0° Kuzey, 90° Doğu, 180° Güney ve 270° Batı.
-						</p>
-					</div>
-				</div>
-
-				<div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-					<a href="/blog/what-way-am-i-facing-online-compass/" class="text-link font-medium hover:underline">Rehber: Hangi yöne bakıyorum? →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/which-direction-does-my-house-face/" class="text-link font-medium hover:underline">Evinizin cephe yönünü öğrenin →</a>
-					<span class="text-mute" aria-hidden="true">·</span>
-					<a href="/blog/phone-compass-calibration-fix/" class="text-link font-medium hover:underline">Telefon pusulasını kalibre etme →</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	
-	<!-- ─── Online Compass Geometry & Math Section ──────────── -->
-	<section id="geometry-math" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">matematik ve geometri</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Pusula Geometrisi ve Matematiği: 360° Tam Daire
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Pusula neden 360 derecedir ve daire geometrisi yön bulmayla nasıl bağlantılıdır? Azimut, ters açı (back-bearing) ve nirengi hesaplarını öğrenin.
-				</p>
-
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. 360 Derecelik Daire Geometrisi</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Tam bir tur 360 derecedir. Babil altmışlık sayı sisteminden gelen 360 sayısı, tam 24 tam bölene sahip olduğu için pusulayı kesirsiz biçimde 4 kadrana ve 8 ana yöne ayırmayı sağlar.
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. Pusula Derecesi vs Radyan</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Sahada derece (0°–360°) okunurken, bilgisayar ve fizik motorları radyan ile işlem yapar. Dönüşüm formülü: Radyan = Derece × (π / 180°).
-						</p>
-						<div class="my-4 rounded-xl border border-hairline bg-canvas-soft p-4 font-mono text-xs sm:text-sm text-ink">
-							<p>θ_radians = θ_degrees × (π / 180°)</p>
-							<p class="mt-1">θ_degrees = θ_radians × (180° / π)</p>
-							<p class="mt-2 text-mute text-xs">// 0° (N) = 0 rad | 90° (E) = π/2 rad ≈ 1.5708 rad | 180° (S) = π rad ≈ 3.1416 rad | 270° (W) = 3π/2 rad ≈ 4.7124 rad</p>
-						</div>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Geometri Pergeli vs Yön Pusulası</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Türkçede daire çizen alete pergel, yön gösterene pusula denir. Ancak her ikisi de aynı geometrik açı kanunlarını paylaşır. Geometrik şekiller çizmek, açı diyagramları oluşturmak veya serbest çizim yapmak için tarayıcınızda kurulum gerektirmeden çalışan <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> aracını kullanabilirsiniz:
-						</p>
-					</div>
-				</div>
-
-				<!-- Comparison Table: Geometry Compass vs Navigational Online Compass -->
-				<div class="mt-10 overflow-x-auto">
-					<table class="w-full border-collapse text-sm">
-						<caption class="sr-only">Geometri Pergeli ile Dijital Yön Pusulası Karşılaştırması</caption>
-						<thead>
-							<tr class="border-b border-hairline-strong text-left">
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Özellik</th>
-								<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Geometri Pergeli (Çizim)</th>
-								<th scope="col" class="py-3.5 font-semibold text-ink">Dijital Çevrimiçi Pusula</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							{geometryCompassComparison.map((row) => (
-								<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-									<td class="py-4 pr-4 font-medium text-ink">{row.feature}</td>
-									<td class="py-4 pr-4 text-xs text-body leading-5">{row.geometryCompass}</td>
-									<td class="py-4 text-xs text-body leading-5 font-medium text-ink">{row.digitalCompass}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				<div class="mt-8 rounded-xl border border-hairline bg-canvas-soft p-6">
-					<h3 class="text-base font-semibold text-ink">Geri Yön (Ters Azimut) Matematiksel Hesabı</h3>
-					<p class="mt-2 text-sm text-body leading-6">
-						Doğa yürüyüşünde aynı rotadan geri dönmek için:
-					</p>
-					<div class="my-3 font-mono text-xs text-ink bg-canvas p-3 rounded border border-hairline">
-						<p>If Forward_Bearing &lt; 180°: Back_Bearing = Forward_Bearing + 180°</p>
-						<p class="mt-1">If Forward_Bearing ≥ 180°: Back_Bearing = Forward_Bearing - 180°</p>
-					</div>
-					<p class="text-xs text-mute">
-						Örnek: 045° (Kuzeydoğu) rotasıyla gittiyseniz, geri dönüş rotanız 045° + 180° = 225° (Güneybatı) olur.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Online Compass for Qibla & Kaaba Section ────────── -->
-	<section id="qibla-finder" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">kıble namaz yönü</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Kıble için Çevrimiçi Pusula: Mekke Kabe Yönü Bulucu
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Bulunduğunuz GPS konumundan Mekke'deki Kabe-i Muazzama'ya olan tam yönü Gerçek Kuzey referansıyla belirleyin.
-				</p>
-
-				<div class="mt-8 grid gap-6 sm:grid-cols-2">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink mb-2">Kıble Azimutunun Jeodezik Hesabı</h3>
-						<p class="text-sm text-body leading-6">
-							Kıble, koordinatlarınızdan Mekke'deki Kabe'ye (21° 25′ 21″ K, 39° 49′ 34″ D) uzanan Büyük Daire rotasıdır ve küresel trigonometriyle hesaplanır:
-						</p>
-						<div class="my-3 rounded-lg border border-hairline bg-canvas-soft p-3 font-mono text-xs text-ink overflow-x-auto">
-							<p>ΔL = λ_mecca - λ_user</p>
-							<p class="mt-1">y = sin(ΔL)</p>
-							<p class="mt-1">x = cos(φ_user) · tan(φ_mecca) - sin(φ_user) · cos(ΔL)</p>
-							<p class="mt-1">Qibla_Azimuth = atan2(y, x) · (180 / π)</p>
-						</div>
-						<p class="text-xs text-mute">
-							Büyük daire formülü Dünya eğriliğini hesaba katarak Mekke'ye olan en kısa mesafeyi sunar.
-						</p>
-					</div>
-
-					<div class="card p-6 flex flex-col justify-between">
-						<div>
-							<h3 class="text-display-sm text-ink mb-2">Mekke Yönüne Hizalanma Adımları</h3>
-							<ol class="space-y-3 text-sm text-body list-decimal pl-4">
-								<li>Tarayıcıda konum (GPS) erişimine izin verin.</li>
-								<li>Telefonunuzu elinizde yatay olarak düz tutun.</li>
-								<li>Pusula kadranında zümrüt yeşili Kabe simgesini bulun.</li>
-								<li>İbre zümrüt simgeyle örtüşene kadar vücudunuzu döndürün.</li>
-							</ol>
-						</div>
-						<div class="mt-4 pt-4 border-t border-hairline">
-							<a href="/tr/qibla/" class="text-link text-xs font-semibold hover:underline">Mekke mesafesini gösteren özel Kıble sayfasına git →</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Google & Browser Compatibility Section ──────────── -->
-	<section id="browser-support" class="border-t border-hairline bg-canvas-soft scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">tarayıcı uyumluluğu</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Google Chrome ve Mobil Tarayıcılarda Çevrimiçi Pusula
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Birçok kullanıcı Google'da pusula arar. Google Haritalar araç navigasyonu için haritayı çevirir fakat su terazili bağımsız bir 360° pusula sunmaz.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Web pusulamız Google Chrome, Android, Safari (iOS), Firefox ve Samsung İnternet üzerinde sorunsuz çalışır.
-				</p>
-
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Android'de Google Chrome</h3>
-						<p class="text-xs text-body leading-5">
-							W3C DeviceOrientation API ile hareket sensörlerine doğrudan erişim. "İzin Ver" demeniz yeterlidir.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Apple iOS'ta Safari</h3>
-						<p class="text-xs text-body leading-5">
-							Uygulama yüklemeden gerçek kuzeyi veren webkitCompassHeading desteği.
-						</p>
-					</div>
-					<div class="card p-5">
-						<h3 class="text-base font-semibold text-ink mb-2">Google Haritalar ile Eşleştirme</h3>
-						<p class="text-xs text-body leading-5">
-							Yönünüzü uydu görüntüleri ve sokak haritalarıyla çapraz kontrol edin.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Complete Navigation Toolkit Grid (All 8 Tools) ─── -->
+	<!-- ─── Tools grid ─────────────────────────────────────── -->
 	<section id="tools" class="scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<p class="eyebrow">eksiksiz navigasyon paketi</p>
-			<h2 class="mt-3 max-w-3xl text-display-lg text-ink">
-				Sekiz Odaklı Jeodezik Araç. Tek Bir Birleşik Platform.
+			<p class="eyebrow">araçlar</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">
+				Tek bir pusula, ihtiyacınız olan tüm ölçümler.
 			</h2>
-			<p class="mt-3 max-w-2xl text-body-lg text-body">
-				Her araç sıfır harici API bağımlılığı, ultra düşük gecikme ve profesyonel düzeyde matematiksel doğrulukla anında tarayıcınızda çalışacak şekilde optimize edilmiştir.
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Her biri ayrı sayfada yer alan ve cihazınızda yerel olarak çalışan özel navigasyon ve ölçüm araçları.
 			</p>
 
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<!-- Tool 1: Digital Compass -->
-				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="10"></circle>
-									<polygon points="12 4 15 12 12 20 9 12" fill="currentColor"></polygon>
-								</svg>
-							</span>
-							<span class="eyebrow">pusula</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Dijital Pusula</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Canlı 360° hassas ibre kadranı, gerçek zamanlı derece gösterimi, 16 yön etiketi, eğim telafisi ve tek dokunuşla gerçek kuzey düzeltmesi.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Pusulayı başlat →</span>
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<a href="#compass" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">pusula</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Canlı Yön</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Akıcı ibre, manyetik ve gerçek kuzey göstergesi ile 360° canlı pusula kadranı.
+					</p>
 				</a>
-
-				<!-- Tool 2: Bubble Level / Inclinometer -->
-				<a href="/tr/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="9"></circle>
-									<circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-								</svg>
-							</span>
-							<span class="eyebrow">eğimölçer</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Su Terazisi</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Yunuslama, yatma, bileşik açı ve eğim yüzdesini bağıl sıfırlama ve titreşimli geri bildirimle ölçen dairesel göz ve silindirik tüp su terazisi.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Teraziyi başlat →</span>
+				<a href="/tr/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">konum</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS Koordinatları</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Enlem, boylam, rakım ve hassasiyeti ondalık, DMS ve UTM formatlarında görüntüleyin ve kopyalayın.
+					</p>
 				</a>
-
-				<!-- Tool 3: GPS Speedometer & Altimeter -->
-				<a href="/tr/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">hız & irtifa</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS Hız Göstergesi</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Uydu Doppler kayması ile kinematik hız ölçümü, birim değiştirme (km/s, mph, knot, m/s), WGS84 irtifası ve gezi kilometre sayacı.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Hız göstergesini başlat →</span>
+				<a href="/tr/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">kıble</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Kıble Yönü Bulucu</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Bulunduğunuz koordinatlardan Mekke'deki Kabe'ye olan tam kerte açısını ve kuş uçuşu mesafeyi hesaplayın.
+					</p>
 				</a>
-
-				<!-- Tool 4: Coordinate Converter & Bearing Calculator -->
-				<a href="/tr/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<line x1="2" y1="12" x2="22" y2="12"></line>
-									<polyline points="12 2 22 12 12 22"></polyline>
-								</svg>
-							</span>
-							<span class="eyebrow">navigasyon</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Rota & Yön Açısı</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Büyük daire ortodromik azimut hesabı, ters yön açısı ve Haversine mesafesi ile Ondalık, DMS, UTM ve Plus Code arasında koordinat dönüştürücü.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Rotayı hesapla →</span>
+				<a href="/tr/bearing/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">kerte</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Kerte Hesaplayıcı</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Navigasyon ve doğa yürüyüşü için iki nokta arasındaki büyük daire rotasını ve mesafesini hesaplayın.
+					</p>
 				</a>
-
-				<!-- Tool 5: GPS Location & Telemetry -->
-				<a href="/tr/location/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="3"></circle>
-									<path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">konum</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS Koordinatları</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Yüksek hassasiyetli enlem, boylam, deniz seviyesinden yükseklik ve doğruluk yarıçapı; tek dokunuşla kopyalama ve haritada açma desteği.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Koordinatları gör →</span>
+				<a href="/tr/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">güneş</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Güneş Konumu</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Mevcut güneş azimutu ve yükselişi ile birlikte gün doğumu, öğle vakti ve gün batımı saatleri.
+					</p>
 				</a>
-
-				<!-- Tool 6: Direction to Makkah (Qibla) -->
-				<a href="/tr/qibla/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<rect x="4" y="4" width="16" height="16" rx="2"></rect>
-									<line x1="12" y1="4" x2="12" y2="20"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">kıble</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Kıble Yönü</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Mekke'deki Kabe'ye doğru jeodezik büyük daire açısı, kilometre ve deniz mili cinsinden mesafe ve pusula kadranında görsel hizalama işareti.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Kıbleyi bul →</span>
+				<a href="/tr/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">güneş ve ay</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Güneş ve Ay Yönü</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Gece ve gündüz yönünüzü kolayca belirlemek için güneş ve ay konumunu aynı kadranda görün.
+					</p>
 				</a>
-
-				<!-- Tool 7: Solar Position & Sun Compass -->
-				<a href="/tr/sun/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<circle cx="12" cy="12" r="5"></circle>
-									<line x1="12" y1="1" x2="12" y2="3"></line>
-									<line x1="12" y1="21" x2="12" y2="23"></line>
-									<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-									<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-									<line x1="1" y1="12" x2="3" y2="12"></line>
-									<line x1="21" y1="12" x2="23" y2="12"></line>
-								</svg>
-							</span>
-							<span class="eyebrow">astronomi</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Güneş Konumu</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Mimari aydınlatma, fotoğrafçılık ve güneş paneli montajı için canlı güneş azimutu, yükseklik açısı, gün doğumu/batımı ve gerçek öğle vakti.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Güneş konumunu gör →</span>
+				<a href="/tr/level/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">su terazisi</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Su Terazisi</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Eğim ve yatıklık açılarını derece cinsinden ölçen hassas dijital su terazisi ve eğimölçer.
+					</p>
 				</a>
-
-				<!-- Tool 8: Sun & Moon Direction Overlay -->
-				<a href="/tr/sun-moon/" class="card-lg group p-6 transition-shadow hover:shadow-modal flex flex-col justify-between">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink group-hover:border-ink transition-colors">
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-								</svg>
-							</span>
-							<span class="eyebrow">gökyüzü</span>
-						</div>
-						<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">Güneş & Ay Pusulası</h3>
-						<p class="mt-2 text-xs text-body leading-5">
-							Gündüz ve gece gökyüzüne bakarak görsel yön bulabilmeniz için doğrudan pusula halkası üzerinde canlı güneş ve ay konum izdüşümü.
-						</p>
-					</div>
-					<span class="mt-4 text-xs font-medium text-link group-hover:underline">Gök pusulasını aç →</span>
+				<a href="/tr/speedometer/" class="card-lg group p-6 transition-shadow hover:shadow-modal">
+					<p class="eyebrow mb-2">hız göstergesi</p>
+					<h3 class="text-display-sm text-ink group-hover:text-link transition-colors">GPS Hız Göstergesi</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Uydu tabanlı anlık hız, rakım ve hareket yönü (km/s, mph, knot destekli).
+					</p>
 				</a>
+				<div class="card-soft flex flex-col justify-center p-6">
+					<p class="text-sm text-body leading-6">
+						Kayıt veya veri takibi yoktur. Tüm hesaplamalar tarayıcınızda yapılır ve sekmeyi kapattığınızda silinir.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive Educational Section: Sensor Fusion ─── -->
-	<section id="engineering" class="border-t border-hairline bg-canvas scroll-mt-16">
+	<!-- ─── How it works ───────────────────────────────────── -->
+	<section id="how-it-works" class="border-y border-hairline bg-canvas scroll-mt-16">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">sensör fiziği & bilgisayar mühendisliği</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Tarayıcı Tabanlı Sensör Füzyonunun Arkasındaki Mühendislik
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Birçok kişi akıllı telefondaki pusulanın sadece mıknatısa tepki veren basit bir dijital iğne olduğunu düşünür. Oysa cam ekran üzerinde sarsıntısız, kararlı bir 360 derece yön açısı üretmek modern havacılık ve elektronik mühendisliğinin en karmaşık başarılarından biridir.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					Bu sayfayı bir cep telefonunda açtığınızda yazılımımız, W3C DeviceOrientationEvent ve DeviceMotionEvent API'leri üzerinden silikon yonga üzerine işlenmiş üç mikro-elektromekanik sistemi (MEMS) sorgular:
-				</p>
+			<p class="eyebrow">nasıl çalışır</p>
+			<h2 class="mt-3 max-w-2xl text-display-lg text-ink">Maksimum hassasiyet için tasarlandı.</h2>
+			<p class="mt-3 max-w-xl text-body-lg text-body">
+				Telefonunuzun manyetometre, jiroskop ve ivmeölçer sensörleri eğim telafili bir yön algoritmasını besler ve Dünya Manyetik Modeli ile düzeltilir.
+			</p>
 
-				<div class="mt-8 space-y-6">
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">1. Üç Eksenli Manyetometre (Akı Sensörü)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Hall etkisi veya anizotropik manyetodirenç (AMR) prensibiyle çalışarak ortam manyetik akı yoğunluğunu üç dik eksende (X, Y ve Z) mikrotesla (µT) cinsinden ölçer. Dünya'nın manyetik alanı zayıf (30–60 µT) olduğundan çevresel elektromanyetik gürültüye çok açıktır.
-						</p>
+			<div class="mt-12 grid gap-6 md:grid-cols-3">
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+							<path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="var(--color-error)" />
+						</svg>
 					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">2. Üç Eksenli Kapasitif İvmeölçer (Yerçekimi Referansı)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Mikroskopik yaylara bağlı polisilikon kütleler Dünya yerçekimi ivmesi (1g ≈ 9.80665 m/s²) altında esner. Kapasite değişimlerini izleyerek "aşağı" yönün neresi olduğunu tespit eder ve yunuslama (β) ile yatma (γ) açılarını üretir.
-						</p>
-					</div>
-
-					<div class="card p-6">
-						<h3 class="text-display-sm text-ink">3. Üç Eksenli Titreşimli Jiroskop (Açısal Hız)</h3>
-						<p class="mt-2 text-sm text-body leading-6">
-							Titreşen silikon halkalar cihaz döndürüldüğünde Coriolis kuvvetine maruz kalarak açısal dönüş hızına (rad/s) orantılı voltaj üretir. Manyetik parazitlerden etkilenmez ancak zamanla integrasyon kayması yaşar.
-						</p>
-					</div>
+					<h3 class="text-display-sm text-ink">Sensör Füzyonu</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Hareket sensörleri ve manyetometre verileri gerçek zamanlı filtrelenerek ibrenin titremesi engellenir.
+					</p>
 				</div>
-
-				<h3 class="mt-12 text-display-sm text-ink">Matematiksel Çözüm: Gerçek Zamanlı Eğim Telafisi</h3>
-				<p class="mt-3 text-body leading-7">
-					Fiziksel bir pusula iğnesi sadece tamamen düz tutulduğunda doğru çalışır; eğildiğinde yerçekimi iğneyi aşağı çekerek eğim hatasına yol açar. Dijital pusula bunu <strong>Euler açıları rotasyonel dönüşümü</strong> ile çözer.
-				</p>
-				<p class="mt-4 text-body leading-7">
-					İvmeölçer tarafından ölçülen yunuslama (θ) ve yatma (φ) açıları kullanılarak, manyetometrenin ham üç boyutlu vektörleri (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) matematiksel olarak yatay düzleme izdüşürülür:
-				</p>
-
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 font-mono text-xs sm:text-sm text-ink overflow-x-auto">
-					<p class="text-mute">// Yatay Alan Vektör Projeksiyon Matrisi</p>
-					<p class="mt-1">X_horizontal = M_x · cos(θ) + M_z · sin(θ)</p>
-					<p class="mt-1">Y_horizontal = M_x · sin(φ) · sin(θ) + M_y · cos(φ) - M_z · sin(φ) · cos(θ)</p>
-					<p class="mt-3 text-mute">// Derece Cinsinden Kalibre Edilmiş Yön Açısı</p>
-					<p class="mt-1">Magnetic_Heading = atan2(-Y_horizontal, X_horizontal) · (180 / π)</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+							<path
+								d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="12" r="3" fill="currentColor" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Gerçek Kuzey Düzeltmesi</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Dünya genelinde −30° ile +30° arasında değişen sapma açısı otomatik eklenerek harita ile tam uyumlu gerçek kuzey bulunur.
+					</p>
 				</div>
-
-				<p class="text-body leading-7">
-					Son olarak yazılımımız <strong>küresel doğrusal interpolasyon (SLERP) ve sürekli alçak geçiren filtre</strong> uygular. Bu sayede el titremeleri ve sarsıntılar bastırılır; vücudunuzu çevirdiğinizde ibre saniyede 60 kare hızında akıcı bir şekilde döner.
-				</p>
+				<div class="card p-6">
+					<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink">
+						<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+							<path
+								d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/>
+							<circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</div>
+					<h3 class="text-display-sm text-ink">Yerel Gizlilik</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Koordinatlarınız, kıble açısı ve güneş hesaplamaları tamamen cihazınızda çalışır. Verileriniz sunuculara gitmez.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Deep Dive: True North, Magnetic North & Declination ─── -->
-	<section id="true-north" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
+	<!-- ─── About the tool ─────────────────────────────────── -->
+	<section id="about" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
 			<div class="mx-auto max-w-3xl">
-				<p class="eyebrow">kartografya & jeodezi</p>
-				<h2 class="mt-3 text-display-lg text-ink">
-					Gerçek Kuzey vs. Manyetik Kuzey: Harita Navigasyonunun Geometrisi
-				</h2>
-				<p class="mt-6 text-body-lg text-body leading-relaxed">
-					Açık arazide yapılan en tehlikeli yanılgı, pusulanın haritanın üst kenarını gösterdiğini varsaymaktır. Bu doğru değildir. Üç farklı kuzey tanımını hesaba katmamak, doğada kaybolmaların bir numaralı nedenidir.
+				<p class="eyebrow text-center">ücretsiz dijital pusula</p>
+				<h2 class="mt-3 text-center text-display-lg text-ink">Çevrimiçi pusula nedir?</h2>
+				<p class="mt-6 text-body-lg text-body">
+					<strong>Çevrimiçi pusula</strong>, akıllı telefonunuzun yerleşik donanım sensörlerini kullanarak doğrudan internet tarayıcısında çalışan dijital bir yön bulma aracıdır — indirme gerektirmez, kurulumsuzdur ve tamamen ücretsizdir. Baktığınız yönü derece cinsinden gösterir, ana yönleri belirler ve manyetik kuzey ile coğrafi gerçek kuzey arasındaki sapmayı hesaplar.
 				</p>
+				<p class="mt-4 text-body leading-7">
+					Eğik tutulduğunda takılabilen geleneksel pusula iğnelerinin aksine, bu dijital pusula sensör füzyonu sayesinde her koşulda dengeli ve akıcı bir okuma sağlar.
+				</p>
+			</div>
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-3">
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">coğrafi</p>
-						<h3 class="text-base font-semibold text-ink">Gerçek Kuzey (GK)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Dünya'nın kendi etrafında döndüğü sabit coğrafi Kuzey Kutbu. Tüm boylam çizgileri burada kesişir. Haritaların ve GPS uydularının değişmez temelidir.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">jeomanyetik</p>
-						<h3 class="text-base font-semibold text-ink">Manyetik Kuzey (MK)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Manyetik alan çizgilerinin Dünya çekirdeğine dik indiği Arktik bölgesi noktasıdır. Sıvı çekirdek hareketleri yüzünden yılda 40–55 km yer değiştirir.</p>
-					</div>
-					<div class="card-soft p-5">
-						<p class="eyebrow mb-1">projeksiyon</p>
-						<h3 class="text-base font-semibold text-ink">Grid Kuzeyi (GridK)</h3>
-						<p class="mt-2 text-xs text-body leading-5">Düz harita projeksiyonları (UTM gibi) üzerindeki dikey grid çizgileridir. Yerkürenin küreselliği sebebiyle gerçek kuzeyden kıl payı ayrılır.</p>
-					</div>
+			<div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Geometri Pergeli ile Pusula Farkı</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Geometride daire çizmek için pergel kullanılırken, navigasyonda yön tayini için pusula kullanılır. Sitemizde iki nokta arası mesafe ve açı hesaplamalarını da kolayca yapabilirsiniz.
+					</p>
 				</div>
+				<div class="card p-6">
+					<h3 class="text-display-sm text-ink">Namaz İçin Kıble Yönü</h3>
+					<p class="mt-2 text-sm text-body leading-6">
+						Mevcut konumunuzdan Mekke Kabe'ye olan kesin yön açısını ve kilometre cinsinden mesafeyi anında hesaplayan kıble bulucu içerir.
+					</p>
+				</div>
+			</div>
 
-				<h3 class="mt-12 text-display-sm text-ink">Manyetik Sapma Açısı Hesaplama Kuralı</h3>
+			<div class="mx-auto mt-12 max-w-3xl">
+				<h3 class="text-display-sm text-ink">Hangi yöne baktığınızı nasıl anlarsınız?</h3>
 				<p class="mt-3 text-body leading-7">
-					Bulunduğunuz noktada Gerçek Kuzey ile Manyetik Kuzey arasındaki açısal farka <strong>Manyetik Sapma Açısı (Deklinasyon)</strong> denir:
+					Telefonunuzu önünüzde yatay tutun. Cihazın üst kenarı hedef çizginizdir: üstteki sayı baktığınız açıyı (0° - 359°) ve yön harfi (Kuzey, Kuzeydoğu, Doğu, Güneydoğu, Güney, Güneybatı, Batı veya Kuzeybatı) yönünüzü gösterir.
 				</p>
 
-				<div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-5 text-center font-mono text-sm text-ink">
-					<p class="text-display-sm font-semibold text-link">Gerçek Rota = Manyetik Rota + Sapma Açısı</p>
-					<p class="text-xs text-mute mt-2">(Doğu Sapması pozitif [+], Batı Sapması negatif [−] olarak işleme alınır)</p>
-				</div>
-
-				<p class="text-body leading-7">
-					Denizcilikte asırlardır kullanılan pratik kural: Manyetik rotayı gerçek rotaya çevirirken <em>"Doğu toplanır, Batı çıkarılır"</em>.
-				</p>
-				<ul class="mt-4 space-y-2 text-sm text-body list-disc pl-5">
-					<li><strong>New York'ta (Sapma ≈ −13° Batı):</strong> Manyetik pusulanız 90° (Doğu) gösteriyorsa, gerçek rotanız 90° + (−13°) = <strong>77°</strong> olur. Gerçekte doğunun 13 derece kuzeyine ilerlersiniz!</li>
-					<li><strong>Los Angeles'ta (Sapma ≈ +12° Doğu):</strong> Pusulanız 90° gösteriyorsa, gerçek rotanız 90° + (+12°) = <strong>102°</strong> olur.</li>
+				<h3 class="mt-10 text-display-sm text-ink">Ana Yönler ve Dereceleri</h3>
+				<ul class="mt-3 space-y-2 text-sm text-body leading-6 list-disc list-inside">
+					<li><strong class="text-ink font-medium">Kuzey (0° veya 360°):</strong> Coğrafi kutba yönelen ana referans yönü.</li>
+					<li><strong class="text-ink font-medium">Doğu (90°):</strong> Kuzeye bakarken sağdaki 90 derecelik yön; güneşin doğduğu taraf.</li>
+					<li><strong class="text-ink font-medium">Güney (180°):</strong> Kuzeyin tam zıttı; Kuzey Yarımküre'de öğle vaktinde güneşin en yüksek olduğu yön.</li>
+					<li><strong class="text-ink font-medium">Batı (270°):</strong> Doğunun tam zıttı; güneşin battığı yön.</li>
 				</ul>
-
-				<p class="mt-6 text-body leading-7">
-					Pusulamızda <strong>"Gerçek Kuzey"</strong> seçeneğine dokunduğunuzda, algoritmamız NOAA / WMM modelini anında uygulayarak ekran kadranını doğrudan haritanızın kuzey çizgilerine kilitler.
-				</p>
-			</div>
-
-			<!-- Representative World Declination Table -->
-			<div class="mx-auto mt-12 max-w-4xl overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Dünya Genelinde Manyetik Sapma Değerleri</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Dünya Konumu</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Jeomanyetik Sapma</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Seyir Sonucu (1 km Mesafe Başına)</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{declinationExamples.map((d) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors">
-								<td class="py-3.5 pr-4 font-medium text-ink">{d.place}</td>
-								<td class="py-3.5 pr-4 font-mono text-link font-semibold">{d.value}</td>
-								<td class="py-3.5 text-body text-xs leading-5">{d.impact}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-				<p class="mt-3 text-xs text-mute">
-					Değerler geçerli World Magnetic Model dönemine göre üretilmiştir. Canlı sub-kilometre hassasiyeti için konum erişimini açık tutun.
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Practical Field Applications Section ────────────── -->
-	<section id="applications" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">saha uygulama rehberi</p>
-				<h2 class="mt-3 text-display-lg text-ink">Farklı Sektörlerde Profesyonel Kullanım Alanları</h2>
-				<p class="mt-4 text-body-lg text-body">
-					İnşaat mühendisliği ve güneş mimarisinden dağcılık keşiflerine ve arama-kurtarma operasyonlarına kadar:
-				</p>
-			</div>
-
-			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">01</span>
-						<h3 class="text-display-sm text-ink">Doğa Yürüyüşü & Harita Yönlendirme</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Kağıt topografik haritaları saniyeler içinde araziye uydurun. <a href="/tr/bearing/" class="text-link underline hover:text-ink">Yön açısı hesaplayıcı</a> ile iki belirgin zirveyi kesiştirerek şebeke olmadan konumunuzu haritada işaretleyin.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">02</span>
-						<h3 class="text-display-sm text-ink">İnşaat & Ustalık İşleri</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						<a href="/tr/level/" class="text-link underline hover:text-ink">Dijital su terazisi</a> ile atık su borularındaki standart %2 eğimi doğrulayın, engelli rampalarının eğimini test edin ve çatı kirişlerinin eğim açısını ölçün.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">03</span>
-						<h3 class="text-display-sm text-ink">Güneş Paneli Verim Optimizasyonu</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Güneş panellerini pusulamız ile Gerçek Güneye (kuzey yarımkürede) veya Gerçek Kuzeye (güney yarımkürede) tam sıfırlayarak ve eğimölçer ile ideal açıyı vererek elektrik üretimini maksimize edin.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">04</span>
-						<h3 class="text-display-sm text-ink">Karavan & Kamp Aracı Dengeleme</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						3 dereceden fazla eğimde aşırı ısınıp kalıcı hasar gören amonyaklı absorpsiyon buzdolaplarını koruyun. Telefonu mutfak tezgahına koyun ve dairesel su terazisini yeşile getirin.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">05</span>
-						<h3 class="text-display-sm text-ink">Emlak & Güneş Açısı Değerlendirmesi</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Konutların doğal ışık alma kapasitesini, pasif kış ısınmasını ve rüzgar yönünü inceleyin. <a href="/tr/sun/" class="text-link underline hover:text-ink">Güneş konumu aracımızla</a> sabah ve akşam ışığını karşılaştırın.
-					</p>
-				</div>
-
-				<div class="card p-6">
-					<div class="flex items-center gap-2 mb-3">
-						<span class="text-xs font-mono font-bold text-link">06</span>
-						<h3 class="text-display-sm text-ink">Fotoğrafçılık & Sinema Keşifleri</h3>
-					</div>
-					<p class="text-sm text-body leading-6">
-						Altın Saat ve Mavi Saat yönlerini günler öncesinden öğrenin. Telefonu pusula kadranındaki güneş işaretine çevirerek ilk ışıkların hangi vadilere düşeceğini önceden görün.
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Calibration & Interference Guide ───────────────── -->
-	<section id="calibration" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+	<!-- ─── Calibration ────────────────────────────────────── -->
+	<section id="calibration" class="scroll-mt-16">
+		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-24">
+			<div class="grid gap-10 lg:grid-cols-2 lg:items-start">
 				<div>
-					<p class="eyebrow">hassasiyet ve sorun giderme</p>
-					<h2 class="mt-3 text-display-lg text-ink">Manyetometre Kalibrasyonu & Parazit Yönetimi</h2>
-					<p class="mt-4 text-body-lg text-body leading-relaxed">
-						Bir kamera veya GPS uydusu alıcısından farklı olarak elektronik bir manyetometre izole bir sinyal almaz: <em>odadaki ve çevredeki tüm manyetik vektörlerin bileşkesini</em> kaydeder.
-					</p>
-					<p class="mt-4 text-sm text-body leading-6">
-						Mühendisler manyetik parazitleri iki temel sınıfta inceler:
-					</p>
-
-					<div class="mt-6 space-y-4">
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Sert Demir Bozulması (Hard Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Telefonun kendi içinde sürekli mıknatıslanmış parçalardan (hoparlör bobinleri, kamera optik sabitleyicisi ve MagSafe mıknatısları) kaynaklanır. Ölçüm küresinin merkezini kalıcı olarak kaydırır.
-							</p>
-						</div>
-						<div class="rounded-xl border border-hairline bg-canvas-soft/50 p-4">
-							<h3 class="text-sm font-semibold text-ink">Yumuşak Demir Bozulması (Soft Iron)</h3>
-							<p class="mt-1 text-xs text-body leading-5">
-								Çevredeki pasif ferromanyetik malzemelerden (çelik kirişler, betonarme inşaat demirleri, araba kaportası ve döküm radyatörler) kaynaklanır; Dünya'nın küresel alanını elipse deforme eder.
-							</p>
-						</div>
-					</div>
-
-					<p class="mt-6 text-sm text-body leading-6">
-						Meşhur <strong>"sekiz hareketi"</strong> bir tesadüf değil, matematiksel bir zorunluluktur: Cihazı üç boyutlu uzayda çevirmek sensörün tüm oktantlarda veri toplamasını sağlar; böylece Kalman filtresi elipsi çözüp ters matris ile mükemmel küreyi yeniden kurar.
+					<p class="eyebrow">kalibrasyon</p>
+					<h2 class="mt-3 text-display-lg text-ink">En yüksek ölçüm doğruluğunu yakalayın.</h2>
+					<p class="mt-3 text-body-lg text-body">
+						Telefonların manyetik sensörleri yakınlardaki metallerden etkilenebilir. Birkaç saniyelik bir kalibrasyon güvenilir bir yön okuması sağlar.
 					</p>
 				</div>
-
-				<div class="card-soft p-6 sm:p-8">
-					<h3 class="text-display-sm text-ink mb-6">4 Adımda Hassas Kalibrasyon Protokolü</h3>
-					<ol class="space-y-6">
-						
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">1</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Metal Aksesuarları Çıkarın</h4>
-								<p class="mt-1 text-xs text-body leading-5">Mıknatıslı veya ayaklı kılıfları çıkarın; dizüstü bilgisayarlardan, çalışan araç motorlarından ve hoparlörlerden en az 1,5 metre uzakta durun.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">2</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Avuç İçinde Tam Yatay Tutun</h4>
-								<p class="mt-1 text-xs text-body leading-5">Yatay manyetik alan bileşenini en güçlü şekilde alabilmek için telefonu ekranı gökyüzüne bakacak şekilde yere paralel tutun.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">3</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">3 Boyutlu Sonsuzluk Hareketi Yapın</h4>
-								<p class="mt-1 text-xs text-body leading-5">Bileğinizi 8 ila 10 saniye boyunca sonsuzluk (∞) şeklinde çevirerek cihazı sağa, sola, öne ve arkaya yatırıp çevirin.</p>
-							</div>
-						</li>
-
-						<li class="flex gap-4">
-							<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-mono font-bold text-on-primary">4</span>
-							<div>
-								<h4 class="text-sm font-semibold text-ink">Güneş Azimutu ile Doğrulayın</h4>
-								<p class="mt-1 text-xs text-body leading-5">Açık havada kadran üzerindeki sarı güneş işaretini gökyüzündeki gerçek güneş konumuyla karşılaştırın; hizalıysa cihazınız %100 kalibredir.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── Comparative Sensor Technology Matrix ───────────── -->
-	<section id="compare" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">enstrüman karşılaştırması</p>
-				<h2 class="mt-3 text-display-lg text-ink">Modern Pusula Teknolojilerinin Karşılaştırması</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Her pusula türünün çalışma prensibini ve çevresel sınırlarını öğrenerek doğru ortamda doğru aracı seçin:
-				</p>
-			</div>
-
-			<div class="mt-12 overflow-x-auto">
-				<table class="w-full border-collapse text-sm">
-					<caption class="sr-only">Navigasyon sensör teknolojileri karşılaştırma matrisi</caption>
-					<thead>
-						<tr class="border-b border-hairline-strong text-left">
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Teknoloji</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Çalışma Prensibi</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Tipik Doğruluk</th>
-							<th scope="col" class="py-3.5 pr-4 font-semibold text-ink">Temel Avantajlar</th>
-							<th scope="col" class="py-3.5 font-semibold text-ink">Çevresel Sınırlar</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-hairline">
-						{compassTechComparison.map((c) => (
-							<tr class="hover:bg-canvas-soft/40 transition-colors align-top">
-								<td class="py-4 pr-4 font-medium text-ink">{c.tech}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.operatingPrinciple}</td>
-								<td class="py-4 pr-4 font-mono text-xs font-semibold text-link">{c.accuracy}</td>
-								<td class="py-4 pr-4 text-xs text-body leading-5">{c.advantages}</td>
-								<td class="py-4 text-xs text-mute leading-5">{c.limitations}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── The 16-Point Compass Rose Reference ─────────────── -->
-	<section id="rose" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 md:py-28">
-			<div class="mx-auto max-w-3xl text-center">
-				<p class="eyebrow">kartografik referans</p>
-				<h2 class="mt-3 text-display-lg text-ink">16 Yönlü Denizci Pusula Gülü</h2>
-				<p class="mt-4 text-body-lg text-body">
-					Uluslararası meteoroloji ve denizcilik seyrüsefer yönleri, açısal aralıklar ve 0.0°–360.0° kadran sınıflandırması.
-				</p>
-			</div>
-
-			<div class="mx-auto mt-12 max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4">
-				{compassRose.map((c) => (
-					<div class="card p-4 flex flex-col justify-between">
-						<div class="flex items-center justify-between">
-							<span class="font-mono text-base font-bold text-ink">{c.point}</span>
-							<span class="font-mono text-xs font-semibold text-link">{c.deg}</span>
+				<ol class="card-soft divide-y divide-hairline">
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">01</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Telefonu düz tutun</p>
+							<p class="mt-1 text-sm text-body">Ekranı yere paralel olacak şekilde avucunuzda veya düz bir yüzeyde tutun.</p>
 						</div>
-						<div class="mt-3">
-							<p class="text-xs font-medium text-ink">{c.name}</p>
-							<p class="text-[11px] text-mute">{c.quadrant}</p>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">02</span>
+						<div>
+							<p class="text-sm font-medium text-ink">8 çizerek hareket ettirin</p>
+							<p class="mt-1 text-sm text-body">Telefonu elinizde tutarak havada yavaşça 8 çizecek şekilde birkaç tur döndürün.</p>
 						</div>
-					</div>
-				))}
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">03</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Metal ve manyetik cisimlerden uzaklaşın</p>
+							<p class="mt-1 text-sm text-body">Bilgisayarlar, mıknatıslı kılıflar, hoparlörler ve metal masalardan uzak durun.</p>
+						</div>
+					</li>
+					<li class="flex gap-4 p-5">
+						<span class="font-mono text-sm text-mute">04</span>
+						<div>
+							<p class="text-sm font-medium text-ink">Güneşle kontrol edin</p>
+							<p class="mt-1 text-sm text-body">Gündüz saatlerinde kadrandaki güneş pozisyonu ile gerçek güneşi karşılaştırarak doğruluğu teyit edin.</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Comprehensive FAQ Section (10 In-Depth Items) ──── -->
+	<!-- ─── FAQ ────────────────────────────────────────────── -->
 	<section id="faq" class="border-t border-hairline bg-canvas scroll-mt-16">
-		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
+		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
 			<p class="eyebrow text-center">sıkça sorulan sorular</p>
-			<h2 class="mt-3 text-center text-display-lg text-ink">Pusula Navigasyonu Hakkında Bilmeniz Gereken Her Şey</h2>
-			<p class="mt-4 text-center text-body leading-relaxed">
-				Manyetometre sensörleri, jeodezik sapma ve tarayıcı araçlarına dair merak edilen teknik yanıtlar.
-			</p>
+			<h2 class="mt-3 text-center text-display-lg text-ink">Sorular & Cevaplar</h2>
 
-			<div class="mt-12 space-y-4">
+			<div class="mt-10 space-y-3">
 				{faq.map((f) => (
-					<details class="card overflow-hidden group">
-						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4.5 text-sm font-semibold text-ink group-open:border-b group-open:border-hairline transition-colors">
-							<span>{f.q}</span>
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute group-hover:text-ink transition-transform duration-200" fill="none" aria-hidden="true">
+					<details class="card overflow-hidden">
+						<summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-ink">
+							{f.q}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mute" fill="none" aria-hidden="true">
 								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</summary>
-						<p class="px-6 py-5 text-sm text-body leading-7 bg-canvas-soft/20">{f.a}</p>
+						<p class="px-6 pb-5 text-sm text-body leading-6">{f.a}</p>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── Call to Action Banner ──────────────────────────── -->
-	<section class="border-t border-hairline bg-ink text-on-primary">
+	<!-- ─── CTA band ───────────────────────────────────────── -->
+	<section class="bg-ink text-on-primary">
 		<div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 md:py-24">
-			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">tarayıcı içi navigasyon</p>
-			<h2 class="mt-4 text-display-lg text-on-primary">Rotanızı Belirlemeye Hazır mısınız?</h2>
-			<p class="mx-auto mt-3 max-w-xl text-body-lg text-on-primary/75">
-				Ücretsiz, gizliliğinizi koruyan ve doğrudan cihazınızda çalışan güvenilir pusulayı hemen tarayıcınızda kullanın.
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-on-primary/60">her zaman elinizin altında</p>
+			<h2 class="mt-4 text-display-lg text-on-primary">Yönünüzü hemen bulun.</h2>
+			<p class="mx-auto mt-3 max-w-lg text-body-lg text-on-primary/70">
+				Telefonunuzu kuzeye çevirin, kıble açınızı bulun veya mesafe hesaplayın — hepsi tek bir ücretsiz araçta.
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-90">Canlı Pusulayı Başlat</a>
-				<a href="/tr/level/" class="btn-secondary-inverted">Su Terazisini Dene</a>
+				<a href="#compass" class="btn-primary bg-on-primary text-primary hover:opacity-85">Pusulayı Aç</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Structured Data for WebApplication & FAQ Schema -->
+	<!-- Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'WebApplication',
-				name: 'Çevrim içi Pusula',
+				name: 'True Online Compass',
 				url: 'https://trueonlinecompass.com/tr/',
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'All',
@@ -1098,7 +369,7 @@ const compassTechComparison = [
 					price: '0',
 					priceCurrency: 'USD',
 				},
-				description: 'Tarayıcınızda çalışan ücretsiz, hassas canlı dijital pusula aracı ile gerçek ve manyetik kuzeyi bulun.',
+				description: 'Bulunduğunuz konumdan kuzey yönünü anında bulan ücretsiz çevrimiçi pusula. Gerçek ve manyetik kuzey, manyetik sapma.',
 			},
 			{
 				'@type': 'FAQPage',
