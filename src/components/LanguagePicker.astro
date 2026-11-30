@@ -10,12 +10,19 @@ const { variant = 'header' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const currentPath = Astro.url.pathname;
 const segments = currentPath.split('/').filter(Boolean);
-const pathWithoutLang =
-	lang === defaultLang
-		? '/' + segments.join('/')
-		: '/' + segments.slice(1).join('/');
-const hrefFor = (code: string) =>
-	code === defaultLang ? pathWithoutLang || '/' : `/${code}${pathWithoutLang}`;
+const subSegments = lang === defaultLang ? segments : segments.slice(1);
+const isBlog = subSegments[0] === 'blog';
+const subPath = subSegments.length > 0 ? `/${subSegments.join('/')}/` : '/';
+
+const hrefFor = (code: string) => {
+	if (code === defaultLang) {
+		return subPath;
+	}
+	if (isBlog) {
+		return `/${code}/`;
+	}
+	return subPath === '/' ? `/${code}/` : `/${code}${subPath}`;
+};
 ---
 
 {variant === 'header' ? (

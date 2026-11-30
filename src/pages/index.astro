@@ -4,76 +4,36 @@ import Compass from '../components/Compass.astro';
 
 const faq = [
 	{
-		q: 'Which direction am I facing — online compass?',
-		a: 'Open this page on your phone and the live heading readout below the dial shows the exact degree and compass direction (N, NE, E, SE, S, SW, W, NW) you are facing, updated in real time as you turn.',
+		q: 'Which direction am I facing with this online compass?',
+		a: 'Hold your phone flat in the palm of your hand. The large number at the top of the dial shows your exact heading in degrees (0° to 359°) and the cardinal direction (N, NE, E, SE, S, SW, W, NW) indicates which way you are facing.',
 	},
 	{
-		q: 'Online compass — where is north?',
-		a: 'The red end of the needle always points north, which reads 0°/360° at the top of the dial. Toggle to "True north" and the site corrects for magnetic declination at your location so north lines up with maps.',
+		q: 'Where is north and how do I find it?',
+		a: 'The red tip of the compass needle always points toward north (0°/360° at the top of the dial). Turn on "True north" to apply automatic magnetic declination correction so north matches your maps.',
 	},
 	{
 		q: 'Which way is East, West, North, and South?',
-		a: 'On a standard 360° compass circle: North is 0° (or 360°), East is 90° (to your right when facing North), South is 180° (directly behind you), and West is 270° (to your left). In daylight without a compass, the sun rises in the east and sets in the west, reaching its highest point due south in the northern hemisphere (or due north in the southern hemisphere) around midday.',
+		a: 'On a standard 360° compass circle: North is 0°, East is 90° (to your right when facing North), South is 180° (directly behind you), and West is 270° (to your left). In daylight, the sun rises generally in the east and sets in the west.',
 	},
 	{
-		q: 'What direction am I facing — online compass?',
-		a: 'Hold your phone flat, grant sensor access, and the heading below the dial tells you the direction you are facing both in degrees and as a compass point — for example 274° or W.',
+		q: 'How do I use this online compass on my phone?',
+		a: 'Open this page in your phone browser, tap "Enable live compass", grant motion sensor permissions, and hold the device flat. If the needle drifts, trace a gentle figure-eight motion in the air to calibrate the magnetometer.',
 	},
 	{
-		q: 'How to know direction without a compass online?',
-		a: "Use the sun: around local noon it sits due south in the northern hemisphere and due north in the southern hemisphere. This site's Sun tool shows the exact solar azimuth for any location, and the Qibla finder works as a fixed reference direction too.",
+		q: 'Can I use my smartphone as a compass?',
+		a: 'Yes. Virtually all modern smartphones include a 3-axis magnetometer and motion sensors. This website reads those hardware sensors directly in your browser without requiring any app install.',
 	},
 	{
-		q: 'What way am I facing — online compass?',
-		a: 'Grant sensor access, hold the phone flat away from metal, and read the heading readout. It updates continuously as you rotate, so you always know which way you are facing.',
+		q: 'What is the difference between magnetic north and true north?',
+		a: 'Magnetic north is the direction a physical magnetic needle points; true north is the geographic North Pole of Earth. The difference between them is called magnetic declination, which our compass corrects automatically using the World Magnetic Model.',
 	},
 	{
-		q: 'How to use an online compass?',
-		a: 'Open this page on a phone, tap "Enable live compass", hold the device flat, and read the heading. If the needle drifts, trace a figure-eight motion a few times to recalibrate the magnetometer.',
+		q: 'Why does the compass request my location?',
+		a: 'Location is only used locally to calculate your local magnetic declination, accurate Qibla direction, and solar position. It is completely optional and all processing happens on your device.',
 	},
 	{
-		q: 'Can I use my phone as a compass?',
-		a: 'Yes. Modern phones contain a magnetometer, and this website turns that sensor into a compass right in your browser — no app to download and nothing to install.',
-	},
-	{
-		q: 'Where is my compass in Google?',
-		a: 'Google Maps shows a small compass at the top-right of the map view. For a live heading in degrees, just search "online compass" on Google and open this page — it becomes a compass the moment you grant sensor access.',
-	},
-	{
-		q: "Can my phone tell me what direction I'm facing?",
-		a: "Yes. Your phone's magnetometer combined with this page gives a live heading, and the site automatically corrects for magnetic declination so north matches your maps.",
-	},
-	{
-		q: 'How to see a compass on mobile?',
-		a: 'Open this page on your phone and the compass appears instantly — no app needed. On Android, Google Maps also includes a compass, and some phones ship a built-in compass app.',
-	},
-	{
-		q: 'Which is my north direction?',
-		a: 'True north is the geographic North Pole; magnetic north is where a compass needle points. The angle between the two (declination) varies by location, and this site corrects for it automatically.',
-	},
-	{
-		q: 'Where is the compass on my phone?',
-		a: 'Many phones do not ship a dedicated compass app — but the sensor is built in. Open this website on your phone and it becomes a compass with no install.',
-	},
-	{
-		q: 'Which mobile phones have a compass sensor?',
-		a: 'Virtually every modern smartphone — every iPhone since the iPhone 3GS and almost all Android phones — includes a magnetometer, so this online compass works on nearly any device.',
-	},
-	{
-		q: 'Why does my heading jump around?',
-		a: 'Nearby metal and electronics distort the magnetometer. Follow the calibration steps above, and make sure the phone is flat. Drift of a few degrees is normal indoors.',
-	},
-	{
-		q: "What's the difference between magnetic and true north?",
-		a: 'Magnetic north is where your compass needle points. True north is the geographic North Pole, which is what maps and navigation use. The angle between them — the declination — varies by location, and this tool corrects for it automatically.',
-	},
-	{
-		q: 'Why does it ask for my location?',
-		a: 'Location lets us compute magnetic declination, Qibla bearing, and sun position with precision. It is optional — every tool works with manual coordinates too — and it never leaves your device.',
-	},
-	{
-		q: 'Do you store or sell my location?',
-		a: 'No. There are no trackers, no analytics, and no backend. All sensor and location data is processed locally in your browser and discarded when you leave.',
+		q: 'Do you store or track my location data?',
+		a: 'No. We do not use trackers, invasive analytics, or server databases. All sensor readings and GPS coordinates stay entirely in your browser and are discarded when you close the tab.',
 	},
 ];
 ---
@@ -82,7 +42,7 @@ const faq = [
 	path="/"
 	title="Online Compass — Free Live Tool to Find North"
 	description="Free online compass to find north from your location. Live heading with true and magnetic north, declination, Qibla finder, bearing calculator, and sun position — no install, works on any phone."
-	keywords="online compass, compass online, direction compass, compass direction, what direction am i facing, what direction am i facing right now, which way is east, which way is north, which way is south, which way is west, east west north south, compass degrees direction, compass, direction, online compass tool, free online compass, online compass to find north, online compass geometry, online compass math, free online compass tool, online compass for qibla, online compass live"
+	keywords="online compass, compass online, find north, true north, live digital compass"
 >
 	<!-- ─── Hero ───────────────────────────────────────────── -->
 	<section id="compass" class="relative overflow-hidden">
@@ -304,10 +264,10 @@ const faq = [
 					<p class="mt-2 text-sm text-body leading-6">
 						An <strong class="text-ink font-medium">online compass tool</strong> is also a
 						teaching aid. In geometry, a compass is used to draw circles and arcs and to measure
-						distances; on this site, the online compass for geometry works with the math instead
-						of the pencil. Measure the angle of any direction, convert between bearings and
+						distances; on this site, the online compass for geometry works with angular measurements
+						and coordinates. Measure the angle of any direction, convert between bearings and
 						compass points, and use the bearing calculator to find the direction and
-						great-circle distance between any two coordinates on Earth. If you need a clean digital canvas to sketch geometric figures, plot angle diagrams, or draw navigation bearings by hand, you can use <a href="https://simplesketchpad.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Sketchpad</a> directly in your browser without installing any software. It is the online compass math tool that turns abstract angles into a heading you can see on a dial.
+						great-circle distance between any two coordinates on Earth.
 					</p>
 					<p class="mt-3 text-sm text-body leading-6">
 						Students can check their work against a real magnetic compass, and teachers can use
@@ -317,21 +277,15 @@ const faq = [
 					</p>
 				</div>
 				<div class="card p-6">
-					<h3 class="text-display-sm text-ink">Online compass for Qibla — find the Kaaba from my location</h3>
+					<h3 class="text-display-sm text-ink">Qibla direction for prayer</h3>
 					<p class="mt-2 text-sm text-body leading-6">
-						This site includes a dedicated <strong class="text-ink font-medium">quibla finder
-						online compass</strong> that computes the direction to the Kaaba in Mecca from your
-						current coordinates. Wherever you are, the Qibla finder gives you a bearing in
-						degrees and a compass direction, plus the great-circle distance to Makkah. For many
-						travellers, the phrase they search for is "online compass kabba to find north from
-						my location" — and this page answers it: locate yourself, read the Qibla bearing,
-						then follow it on the live compass dial.
+						This site includes a dedicated Qibla finder that computes the exact direction to the Kaaba in Mecca from your
+						current coordinates. Wherever you are, it provides the precise great-circle bearing in
+						degrees and cardinal points, plus the distance to Makkah in kilometres and miles.
 					</p>
 					<p class="mt-3 text-sm text-body leading-6">
-						Because the online compass for Qibla runs entirely on your device, there is no
-						server, no account, and no location stored anywhere. Enter coordinates manually, or
-						grant one-time location access and the bearing is calculated instantly to within a
-						fraction of a degree.
+						Because the calculation runs entirely in your browser, your coordinates are never sent to a
+						server. Locate yourself or enter coordinates manually, and the bearing is calculated instantly.
 					</p>
 				</div>
 			</div>
@@ -367,7 +321,7 @@ const faq = [
 					find north.
 				</p>
 				<p class="mt-4 text-body text-body leading-7">
-					In field navigation and orienteering, tracking direction with a compass is frequently paired with pace counting (dead reckoning) to measure how far you have traveled along a bearing. Whether you are counting double-paces per hundred meters, tracking lap checkpoints on a hike, or tallying survey waypoints, you can open <a href="https://simpletallycounter.com/" target="_blank" rel="noopener" class="text-link underline hover:text-ink">Tally Counter</a> alongside this compass to keep an accurate running tally right from your phone's browser.
+					In field navigation and orienteering, tracking direction with a compass is frequently paired with pace counting (dead reckoning) to measure how far you have traveled along a bearing.
 				</p>
 			</div>
 		</div>

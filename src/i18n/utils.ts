@@ -14,6 +14,8 @@ export function useTranslations(lang: Lang) {
 }
 
 export function localizePath(lang: Lang, path: string): string {
-	if (lang === defaultLang) return path;
-	return `/${lang}${path}`;
+	const clean = path.startsWith('/') ? path : `/${path}`;
+	const withSlash = clean.endsWith('/') ? clean : `${clean}/`;
+	if (lang === defaultLang) return withSlash;
+	return `/${lang}${withSlash === '/' ? '/' : withSlash}`;
 }

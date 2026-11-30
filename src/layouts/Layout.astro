@@ -22,7 +22,9 @@ const {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const canonical = new URL(path, Astro.site).href;
+const cleanPath = path.startsWith('/') ? path : `/${path}`;
+const normalizedPath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+const canonical = new URL(normalizedPath, Astro.site).href;
 const current = Astro.url.pathname;
 const ogImage = new URL("/og.png", Astro.site).href;
 
@@ -134,16 +136,12 @@ const ogLocaleMap: Record<string, string> = {
 
 		<!-- Hreflang -->
 		{(() => {
-			const seg = path.split("/");
-			const first = seg[1];
-			const basePath =
-				first && first in languages
-					? `/${seg.slice(2).join("/")}`
-					: path;
-			const isBlog =
-				basePath.startsWith("/blog/") ||
-				basePath === "/blog" ||
-				basePath === "/blog/";
+			const seg = normalizedPath.split("/").filter(Boolean);
+			const first = seg[0];
+			const isLang = first && first in languages;
+			const subSegments = isLang ? seg.slice(1) : seg;
+			const basePath = subSegments.length > 0 ? `/${subSegments.join('/')}/` : '/';
+			const isBlog = basePath.startsWith("/blog/");
 			if (isBlog) {
 				return (
 					<>
@@ -156,8 +154,10 @@ const ogLocaleMap: Record<string, string> = {
 					</>
 				);
 			}
-			const urlFor = (l: string) =>
-				l === defaultLang ? basePath : `/${l}${basePath}`;
+			const urlFor = (l: string) => {
+				if (l === defaultLang) return basePath;
+				return basePath === '/' ? `/${l}/` : `/${l}${basePath}`;
+			};
 			return (
 				<>
 					<link rel="alternate" hreflang={lang} href={canonical} />
