@@ -20,27 +20,167 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">真の対地速度</p>
+				<p class="text-sm text-body leading-6">
+					タイヤの摩耗や車載スピードメーターの公差に左右されず、GNSS衛星信号とドップラー効果から
+					実際の運動速度を算出します。
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">高精度の高度計</p>
+				<p class="text-sm text-body leading-6">
+					WGS84測地基準楕円体モデルに基づき、現在の海抜高度を垂直方向の精度マージンとともに
+					リアルタイム表示します。
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">内蔵トリップオドメーター</p>
+				<p class="text-sm text-body leading-6">
+					累積距離と走行中の平均速度を記録。停止中に生じる偽のドリフトを除去するフィルターを
+					内蔵しています。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">gpsスピードメーター · 高度計</p>
-			<h2 class="mt-3 text-display-lg text-ink">GPSスピードメーターと高度計の仕組み</h2>
+			<p class="eyebrow">衛星運動学と測地学</p>
+			<h2 class="mt-3 text-display-lg text-ink">オンラインGPSスピードメーターと高度計の仕組み</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				GPSスピードメーターは、軌道上の複数の測位衛星からの搬送波のドップラー効果と座標変位を解析して対地速度を計算します。車のタイヤ摩耗による速度計の誤差を受けません。
+				<strong class="text-ink font-medium">オンラインGPSスピードメーター</strong>は、
+				スマートフォン、タブレット、GPS対応ノートPCに内蔵されたGNSS（全地球衛星測位システム）
+				ハードウェアと直接通信し、速度と地理的な高度をリアルタイムで計算するブラウザベースの
+				ツールです。ドライブシャフトの回転数を測る車の機械式計器とは異なり、GPS速度は地表に
+				おける<strong class="text-ink font-medium">真の対地速度</strong>を算出します。
+			</p>
+			<p class="mt-4 leading-7">
+				このページで位置情報の追跡を有効にすると、端末はHTML5ジオロケーションAPIを
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>
+				で呼び出します。OSはGPS（米国）、GLONASS（ロシア）、Galileo（EU）、BeiDou（中国）
+				などの衛星コンステレーションから電波を受信します。光速で伝わる信号が少なくとも4基の
+				衛星から届くまでの飛行時間を計算することで、受信機は緯度・経度・高度からなる3次元の
+				位置を特定します。
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">GPS速度が車のスピードメーターと異なる理由</h3>
+			<p class="mt-3 leading-7">
+				ドライバーは、GPSスピードメーターがダッシュボードの計器より3〜8 km/h低く表示される
+				ことにしばしば気づきます。これには主に2つの技術的な理由があります：
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">法定校正規格：</strong>国際的な自動車規制（欧州のUNECE
+					規則39や北米の同等のFMVSS規則など）は、スピードメーターが
+					<em>実際の速度より低い値を表示してはならない</em>と法的に定め、最大10％＋4 km/h
+					までの高めの表示を許容しています。そのためメーカーはスピード違反に関する責任を
+					避けるため、意図的に少し高めに校正しています。
+				</li>
+				<li>
+					<strong class="text-ink">タイヤの摩耗と空気圧：</strong>機械式スピードメーターは
+					車輪の回転数を数えます。空気圧不足、摩耗したトレッド、社外ホイールはタイヤの
+					転がり円周を変え、スピードメーターとオドメーターに誤差を生じさせます。GPS測定は
+					空間変位から直接速度を計算するため、ホイールサイズや機械的摩耗の影響を受けません。
+				</li>
+				<li>
+					<strong class="text-ink">ドップラー速度：</strong>現代のGNSSチップは、衛星の
+					搬送波（<span class="font-mono text-xs">L1 / L5信号</span>）のドップラー周波数
+					偏移から速度を求めます。これにより、晴天時で通常±0.1 m/s（0.36 km/h）の精度で、
+					ほぼ瞬時に速度が更新されます。
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">GPS高度測定と気圧高度計の違い</h3>
+			<p class="mt-3 leading-7">
+				地上からの高さを測ることは、衛星測位の中でも最も難しい課題の一つです。このツールは
+				<strong class="text-ink font-medium">WGS84楕円体モデル</strong>に基づいて高度を表示します：
+			</p>
+			<p class="mt-4 leading-7">
+				地球は完全な球ではなく扁平な回転楕円体（極で潰れ、赤道で膨らむ）であるため、GPS受信機は
+				数学的な基準楕円体に対する高さを計算します。航空機や登山ウォッチの気圧高度計は、気象
+				システムや寒冷前線で常に変動する気圧から高度変化を推定しますが、GPS高度は気圧が下がっても
+				ドリフトしない絶対的な幾何学高度を提供します。
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">速度単位の解説：どれをいつ使うか</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/h（キロメートル毎時）</h4>
+					<p class="leading-5">欧州、アジア、中南米、オーストラリア、アフリカの道路交通における国際標準。自動車、自転車、鉄道に最適です。</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph（マイル毎時）</h4>
+					<p class="leading-5">米国、英国、一部地域の道路交通で一般的な単位。1 mphは約1.60934 km/hに相当します。</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">ノット（海里毎時）</h4>
+					<p class="leading-5">海運・航空の世界的標準。1ノットは正確に1海里（1,852メートル）毎時、つまり海図上の緯度1分に相当します。</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s（メートル毎秒）</h4>
+					<p class="leading-5">物理学、弾道学、気象学（風速）、陸上競技（スプリント速度計測）におけるSI基本単位です。</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">トリップオドメーターと停止時ジッターフィルター</h3>
+			<p class="mt-3 leading-7">
+				スマートフォンをテーブルの上に置いたままにすると、大気の微妙な変動や衛星信号のマルチ
+				パス反射により、記録されるGPS座標が2〜5メートル揺らぐことがあります。フィルタリング
+				なしでは、赤信号で停止している間にこのノイズがオドメーターに偽の距離を蓄積してしまいます。
+			</p>
+			<p class="mt-4 leading-7">
+				当オドメーターのアルゴリズムには
+				<strong class="text-ink font-medium">運動学的ジッターフィルター</strong>を組み込んで
+				います。連続する位置情報は、速度が0.3 m/s（約1 km/h）を超え、かつ移動距離が水平方向の
+				精度しきい値を上回る場合にのみ累積距離に加算されます。これにより、距離、最高速度、
+				平均速度が実際の動きを正確に反映します。
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">よくある質問</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">なぜ車のメーターとGPSの速度が違うのですか？</h4>
-					<p class="mt-2 text-body leading-6">保安基準により、自動車のスピードメーターは実際の速度より低く表示することが禁止されており、通常数%高めに設計されているためです。</p>
+					<h4 class="font-semibold text-ink text-base">このブラウザ版GPSスピードメーターの精度はどのくらいですか？</h4>
+					<p class="mt-2 text-body leading-6">
+						開けた空の下で衛星を良好に捕捉できている場合（精度マージン5メートル未満）、
+						このウェブスピードメーターは通常±0.3 km/h以内の精度です。車、ボート、自転車など
+						屋外では、専用の携帯GPSナビゲーターに匹敵する精度を発揮します。
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">トンネルや屋内でも測れますか？</h4>
-					<p class="mt-2 text-body leading-6">衛星電波を受信する必要があるため、トンネルや地下、厚いコンクリートの屋内では測定できません。屋外の開けた場所でご利用ください。</p>
+					<h4 class="font-semibold text-ink text-base">屋内やトンネルで動作しないのはなぜですか？</h4>
+					<p class="mt-2 text-body leading-6">
+						GPS衛星は高度約20,200 kmを周回し、比較的弱い電波を送信しています。厚いコンクリートの
+						屋根、深いトンネル、金属構造物はこの電波を遮ります。信頼できる測定には、フロント
+						ガラス付近や屋外など、空への直接の見通しが必要です。
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">位置情報のプライバシーは安全ですか？</h4>
-					<p class="mt-2 text-body leading-6">すべての速度・距離・高度計算はブラウザ内部で完結しており、位置情報がサーバーに送信・記録されることは一切ありません。</p>
+					<h4 class="font-semibold text-ink text-base">このスピードメーターはバッテリーを消耗しますか？</h4>
+					<p class="mt-2 text-body leading-6">
+						GNSS受信機を高精度モードで連続使用すると、通常のウェブ閲覧より多くの電力を消費します。
+						長距離ドライブ、ボート巡航、サイクリングでは、スマートフォンを充電器やモバイル
+						バッテリーに接続しておくことをおすすめします。
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">位置情報はプライバシー保護されていますか？</h4>
+					<p class="mt-2 text-body leading-6">
+						はい、100％保護されます。座標の処理、速度計算、オドメーターの加算はすべて
+						ブラウザ内のクライアント側で完結します。座標や走行履歴をリモートサーバーや第三者に
+						送信、保存、記録することは一切ありません。
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">PWAとしてオフラインでも使えますか？</h4>
+					<p class="mt-2 text-body leading-6">
+						はい！当サイトはインストール可能なプログレッシブウェブアプリ（PWA）としてオフライン
+						動作します。ホーム画面にインストールすれば、アプリはローカルキャッシュから読み込まれ、
+						モバイルデータやWi-Fiなしでも衛星測位が機能するため、洋上の航海や電波の届かない
+						マウンテンバイクコースに最適です。
+					</p>
 				</div>
 			</div>
 		</div>

@@ -1,0 +1,60 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+import { guides } from '../i18n/guides';
+
+const lang = getLangFromUrl(Astro.url);
+const g = guides[lang].qibla;
+const names = guides[lang].cityNames;
+const dirs = guides[lang].compass16;
+
+// Shared bearings and distances for the reference table. The order matches
+// `cityNames` and `compass16` in every locale.
+const cities = [
+	{ bearing: 119, dir: 5, km: '4,790', mi: '2,976' },
+	{ bearing: 119, dir: 5, km: '4,430', mi: '2,753' },
+	{ bearing: 135, dir: 6, km: '4,120', mi: '2,560' },
+	{ bearing: 153, dir: 7, km: '2,420', mi: '1,504' },
+	{ bearing: 136, dir: 6, km: '1,290', mi: '802' },
+	{ bearing: 260, dir: 12, km: '1,650', mi: '1,025' },
+	{ bearing: 274, dir: 12, km: '2,820', mi: '1,752' },
+	{ bearing: 295, dir: 13, km: '7,920', mi: '4,921' },
+	{ bearing: 293, dir: 13, km: '7,330', mi: '4,555' },
+	{ bearing: 58, dir: 3, km: '10,300', mi: '6,400' },
+	{ bearing: 55, dir: 2, km: '10,240', mi: '6,363' },
+	{ bearing: 24, dir: 1, km: '13,400', mi: '8,326' },
+	{ bearing: 277, dir: 12, km: '12,790', mi: '7,947' },
+	{ bearing: 293, dir: 13, km: '9,480', mi: '5,891' },
+].map((city, i) => ({ ...city, name: names[i], label: dirs[city.dir] }));
+---
+
+<section class="border-t border-hairline bg-canvas">
+	<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
+		<h2 class="text-display-sm text-ink">{g.heading}</h2>
+		<p class="mt-3 leading-7 text-body">{g.intro}</p>
+
+		<div class="mt-6 overflow-x-auto rounded-lg border border-hairline bg-surface">
+			<table class="w-full text-left text-sm">
+				<thead class="border-b border-hairline bg-canvas/60 font-mono text-xs uppercase tracking-wider text-mute">
+					<tr>
+						<th class="px-4 py-3 font-medium">{g.city}</th>
+						<th class="px-4 py-3 font-medium">{g.bearing}</th>
+						<th class="px-4 py-3 font-medium">{g.direction}</th>
+						<th class="px-4 py-3 font-medium">{g.km}</th>
+						<th class="px-4 py-3 font-medium">{g.mi}</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-hairline font-mono text-body">
+					{cities.map((city) => (
+						<tr>
+							<td class="px-4 py-2.5 font-sans font-medium text-ink">{city.name}</td>
+							<td class="px-4 py-2.5 text-link">{city.bearing}°</td>
+							<td class="px-4 py-2.5">{city.label}</td>
+							<td class="px-4 py-2.5">{city.km}</td>
+							<td class="px-4 py-2.5">{city.mi}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>

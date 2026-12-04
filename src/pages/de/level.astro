@@ -19,28 +19,213 @@ import RelatedTools from '../../components/RelatedTools.astro';
 		<BubbleLevel />
 	</PageHero>
 
+	<!-- Quick Feature Callouts -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">zwei anzeigemodi</p>
+				<p class="text-sm text-body leading-6">
+					Wechseln Sie mühelos zwischen einer runden Dosenlibelle für die 360°-Nivellierung
+					ebener Flächen und zweiachsigen Röhrenlibellen für die Ausrichtung senkrechter
+					Kanten und Tischlerarbeiten.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">nullpunkt-kalibrierung</p>
+				<p class="text-sm text-body leading-6">
+					Messen Sie relative Winkel und Gefälle. Tippen Sie auf „Null setzen", um gegen eine
+					beliebige Referenzfläche, Arbeitsplatte oder Rampe zu kalibrieren und
+					Differenzmessungen durchzuführen.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">haptische &amp; visuelle signale</p>
+				<p class="text-sm text-body leading-6">
+					Die Luftblase leuchtet smaragdgrün und pulsiert, sobald sie innerhalb von ±0,5° der
+					echten Waagerechten liegt — begleitet von einem dezenten taktilen Vibrationsimpuls.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Comprehensive SEO & Educational Guide -->
 	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">wasserwaage · neigungsmesser</p>
+			<p class="eyebrow">technik &amp; sensorwissenschaft</p>
 			<h2 class="mt-3 text-display-lg text-ink">Funktionsweise digitaler Wasserwaagen und Neigungsmesser</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Eine digitale Wasserwaage nutzt die integrierten MEMS-Beschleunigungssensoren Ihres Smartphones, um die Neigungswinkel Neigung (Pitch) und Rollung (Roll) bezüglich des Erdschwerefelds zu ermitteln.
+				Eine <strong class="text-ink font-medium">digitale Wasserwaage</strong> (auch digitale
+				Libelle oder Inklinometer genannt) ist ein Messwerkzeug, mit dem sich feststellen lässt,
+				ob eine Fläche exakt waagerecht (horizontal) oder senkrecht (lotrecht) ist. Während
+				traditionelle Wasserwaagen auf einer alkoholgefüllten Glaslibelle mit schwebender
+				Luftblase beruhen, nutzen moderne webbasierte Neigungsmesser die in Smartphones
+				eingebetteten MEMS-Sensoren, um die räumliche Ausrichtung mit Genauigkeit im Bereich von
+				Zehntelgraden zu berechnen.
+			</p>
+			<p class="mt-4 leading-7">
+				Wenn Sie diese Online-Wasserwaage auf einem Smartphone oder Tablet öffnen, fragt der
+				Browser den integrierten dreiachsigen Beschleunigungssensor und das Gyroskop über die
+				W3C-<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>-API
+				ab. Indem der Beschleunigungsvektor der Erdanziehung (<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>)
+				relativ zum Gerätegehäuse gemessen wird, berechnet unser Algorithmus die Winkelabweichung
+				in Echtzeit entlang aller Raumachsen.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Pitch, Roll und zusammengesetzter Neigungswinkel</h3>
+			<p class="mt-3 leading-7">
+				Die Ausrichtung im dreidimensionalen Raum wird mathematisch durch Euler-Winkel
+				beschrieben. Bei einem digitalen Inklinometer bestimmen zwei primäre Rotationsachsen die
+				Ebenheit einer Fläche:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Pitch (Beta β):</strong> Die Neigung von vorne nach hinten um
+					die seitliche X-Achse des Geräts. Kippen Sie die Oberkante des Telefons nach oben,
+					entsteht ein positiver Pitch-Winkel; nach unten ein negativer.
+				</li>
+				<li>
+					<strong class="text-ink">Roll (Gamma γ):</strong> Die Neigung von links nach rechts um
+					die Längsachse Y. Kippen Sie das Gerät zur rechten Seite, ergibt sich ein positiver
+					Roll-Wert.
+				</li>
+				<li>
+					<strong class="text-ink">Zusammengesetzter Neigungswinkel (θ):</strong> Die
+					tatsächliche dreidimensionale Neigung gegenüber der horizontalen Ebene. Während
+					einfache Apps die Neigung durch Addition von Pitch und Roll annähern, berechnet
+					dieses Werkzeug den exakten 3D-Neigungsvektor mit der sphärisch-trigonometrischen
+					Formel:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					So bleiben die Messwerte unabhängig von der Ausrichtung des Telefons auf dem Tisch
+					mathematisch exakt.
+				</li>
+				<li>
+					<strong class="text-ink">Gefälle in Prozent:</strong> Berechnet als
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>. Die Prozentangabe beschreibt
+					das Verhältnis von Höhe zu Länge und ist entscheidend für Bauwesen, barrierefreie
+					Rampen, das Gefälle von Abwasserleitungen und Dachneigungen.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Dosenlibelle vs. zweiachsige Röhrenlibelle</h3>
+			<p class="mt-3 leading-7">
+				Je nach Aufgabe im Haushalt oder Handwerk sind unterschiedliche Darstellungen sinnvoll:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Runde Dosenlibelle (Flächenmodus):</strong> Nach
+				dem Vorbild präziser Kreislibellen an Vermessungsstativen, Plattenspielern und
+				Teleskopmontierungen. Legt man das Telefon flach auf die Rückseite, bewegt sich die
+				2D-Luftblase gleichzeitig in alle 360 Grad. Die konzentrischen Ringe markieren
+				Abweichungen von 5°, 10° und 15°. Sobald die Neigung den inneren Kreis erreicht (innerhalb
+				von ±0,5°), rastet die Anzeige ein und leuchtet smaragdgrün — ein Zeichen für echte
+				Planlage.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. Zweiachsige Röhrenlibelle (Kanten- &amp; Lotmodus):</strong>
+				Nach dem Vorbild klassischer Tischler-Richtscheite. Diese Ansicht zeigt getrennte
+				waagerechte und senkrechte Libellen. Sie eignet sich, um die lange Gerätekante an
+				Bilderrahmen, Küchenregale, Wandständer, Fliesen oder Türrahmen anzulegen und exakte
+				Waagerechte bzw. Lotrechte sicherzustellen.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Kalibrieren und relative Null-Linie setzen</h3>
+			<p class="mt-3 leading-7">
+				Moderne Smartphones haben oft eine hervorstehende Kameraeinheit, die verhindert, dass das
+				Gerät perfekt flach auf einer glatten Fläche liegt. Deshalb bietet unser Werkzeug eine
+				eigene <strong class="text-ink font-medium">„Null setzen"-Kalibrierung</strong>:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Relative Gefällemessung:</strong> Wenn Sie ein Abflussrohr
+					mit 2 % Gefälle relativ zu einem vorhandenen Betonboden verlegen möchten, legen Sie
+					das Telefon auf den Boden, tippen auf „Null setzen" und dann auf das Rohr. Die Waage
+					zeigt nun den exakten Winkel relativ zum Boden an.
+				</li>
+				<li>
+					<strong class="text-ink">Echte Ebenheitskalibrierung:</strong> Um die Abweichung durch
+					die Kameraeinheit auf einem flachen Tisch zu eliminieren, legen Sie das Telefon ab
+					und beobachten den Wert. Drehen Sie es anschließend um 180 Grad an Ort und Stelle.
+					Der wahre Mittelwert liegt genau zwischen beiden Messungen. Das Nullsetzen auf einer
+					bekannten ebenen Fläche sorgt für höchste Genauigkeit bei allen folgenden Messungen.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Praktische Anwendungen im Alltag</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Heimwerken &amp; Renovieren</h4>
+					<p class="leading-5">Hängen Sie Kunstwerke, Spiegel, Wandfernseher und Regale gerade auf, ohne erst eine sperrige Wasserwaage aus der Garage zu holen.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Wohnmobil &amp; Camper ausrichten</h4>
+					<p class="leading-5">Legen Sie das Telefon auf den Boden oder die Arbeitsplatte des Campers, während Sie Unterlegkeile justieren — für bequemen Schlaf und einen korrekt arbeitenden Kühlschrank.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Plattenspieler &amp; Audio kalibrieren</h4>
+					<p class="leading-5">Richten Sie die Plattenteller von Schallplattenspielern exakt aus, um Nadelverschleiß zu minimieren, Verzerrungen zu vermeiden und die Auflagekraft im Gleichgewicht zu halten.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Haushaltsgeräte montieren</h4>
+					<p class="leading-5">Richten Sie Waschmaschinen, Trockner und Geschirrspüler aus, um starke Vibrationen der Trommel, Lärm und vorzeitigen Verschleiß zu vermeiden.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Häufig gestellte Fragen</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Wie genau ist die Wasserwaage auf dem Handy?</h4>
-					<p class="mt-2 text-body leading-6">Moderne MEMS-Sensoren in Smartphones erfassen Winkeländerungen bis auf 0,1 Grad genau und reichen für Heimwerker- und Montagearbeiten vollkommen aus.</p>
+					<h4 class="font-semibold text-ink text-base">Wie genau ist die Wasserwaage auf dem Handy im Vergleich zu einer echten Libelle?</h4>
+					<p class="mt-2 text-body leading-6">
+						Moderne MEMS-Beschleunigungssensoren in Smartphones erfassen Winkeländerungen bis
+						auf 0,1 Grad genau. In kontrollierten Tests erreicht eine korrekt kalibrierte
+						Handy-Wasserwaage die Ablesegenauigkeit einer klassischen 25-cm-Röhrenlibelle oder
+						übertrifft sie sogar. Für große Spannweiten (etwa beim Ausrichten einer
+						3-Meter-Wand) ist eine lange Richtscheit-Libelle weiterhin empfehlenswert, um
+						Unebenheiten der Fläche zu überbrücken; für alltägliche Arbeiten liefert Ihr
+						Telefon aber Laborgenauigkeit.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Warum verlangt iOS eine Sensorfreigabe?</h4>
-					<p class="mt-2 text-body leading-6">Apple Safari verlangt aus Datenschutzgründen eine explizite Genehmigung vor dem Auslesen von Bewegungs- und Orientierungssensoren.</p>
+					<h4 class="font-semibold text-ink text-base">Warum fragt iOS nach der Berechtigung für Bewegungssensoren?</h4>
+					<p class="mt-2 text-body leading-6">
+						Seit iOS 13 und Safari 13 verlangt Apple aus Datenschutzgründen eine ausdrückliche
+						Zustimmung, bevor Websites auf Beschleunigungs- und Gyroskopdaten über
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>
+						zugreifen dürfen. Mit dem Tippen auf „Bewegungssensoren aktivieren" wird die
+						Berechtigung für diese Sitzung erteilt, ohne personenbezogene Daten zu speichern
+						oder zu übertragen.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Funktioniert das Tool auch offline?</h4>
-					<p class="mt-2 text-body leading-6">Ja, als Progressive Web App (PWA) wird die Anwendung im Browser zwischengespeichert und funktioniert auch ohne Internetverbindung im Freien.</p>
+					<h4 class="font-semibold text-ink text-base">Was kann ich gegen die Kameraeinheit auf der Rückseite tun?</h4>
+					<p class="mt-2 text-body leading-6">
+						Eine hervorstehende Kamera kann bei flach aufgelegtem Telefon eine Ruhe-Neigung
+						von 1° bis 3° verursachen. Sie können (1) das Telefon mit dem Bildschirm nach
+						unten auf ein sauberes Tuch oder eine Hülle legen, (2) die lange, ebene Seitenkante
+						im Röhrenmodus verwenden oder (3) die „Null setzen"-Kalibrierung auf einer
+						bekannten waagerechten Fläche nutzen, um den Versatz der Kamera herauszurechnen.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Funktioniert diese Online-Wasserwaage auch offline?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ja! Unsere Website ist als Progressive Web App (PWA) eingerichtet. Sobald Sie
+						diese Seite besuchen oder auf dem Startbildschirm installieren, werden HTML, CSS
+						und die mathematische Sensorlogik vom Service Worker lokal zwischengespeichert. So
+						können Sie die Wasserwaage auch in abgelegenen Gegenden, Kellern oder auf dem
+						Campingplatz ohne Mobilfunk oder WLAN nutzen.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Kann ich das Werkzeug auch am Computer verwenden?</h4>
+					<p class="mt-2 text-body leading-6">
+						Desktop-PCs und Laptops besitzen keine eingebauten 3D-Bewegungssensoren. Beim
+						Öffnen auf einem Computer erkennt das Werkzeug das Fehlen der Hardware automatisch
+						und zeigt ein interaktives Simulationsfeld mit Schiebereglern für Pitch und Roll,
+						sodass Sie Winkelberechnungen, Gefälleformeln und visuelle Nivellierungsanzeigen
+						testen können.
+					</p>
 				</div>
 			</div>
 		</div>

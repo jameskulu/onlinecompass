@@ -20,27 +20,211 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">deux modes d'affichage</p>
+				<p class="text-sm text-body leading-6">
+					Passez sans effort d'un niveau circulaire à bulle pour la mise à niveau 360° des
+					surfaces planes à des fioles tubulaires à deux axes pour l'alignement des bords
+					verticaux et la menuiserie.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">étalonnage du zéro</p>
+				<p class="text-sm text-body leading-6">
+					Mesurez des angles et des pentes relatifs. Touchez « Régler le zéro » pour étalonner
+					par rapport à toute surface de référence, plan de travail ou rampe, et effectuer des
+					mesures différentielles.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">signaux haptiques et visuels</p>
+				<p class="text-sm text-body leading-6">
+					La bulle s'illumine en vert émeraude et pulse lorsqu'elle est alignée à ±0,5° du
+					niveau réel, accompagnée d'une subtile vibration tactile.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">niveau à bulle · inclinomètre</p>
+			<p class="eyebrow">ingénierie et science des capteurs</p>
 			<h2 class="mt-3 text-display-lg text-ink">Fonctionnement des niveaux à bulle numériques et inclinomètres</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Un niveau à bulle numérique utilise les capteurs micro-électromécaniques (MEMS) intégrés à votre appareil mobile pour calculer l'orientation spatiale et l'inclinaison par rapport au vecteur de gravité terrestre.
+				Un <strong class="text-ink font-medium">niveau à bulle numérique</strong> (aussi appelé
+				niveau à bulle électronique ou inclinomètre) est un outil de mesure conçu pour déterminer
+				si une surface est parfaitement horizontale (de niveau) ou verticale (d'aplomb). Alors
+				que les niveaux traditionnels reposent sur une fiole de verre remplie d'alcool contenant
+				une bulle d'air flottante, les inclinomètres modernes basés sur le web exploitent les
+				capteurs MEMS intégrés à votre appareil mobile pour calculer l'orientation spatiale avec
+				une précision au dixième de degré.
+			</p>
+			<p class="mt-4 leading-7">
+				Lorsque vous ouvrez ce niveau à bulle en ligne sur un smartphone ou une tablette, le
+				navigateur interroge l'accéléromètre triaxial et le gyroscope internes via l'API W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>.
+				En mesurant le vecteur d'accélération de la gravité terrestre
+				(<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>) par rapport au châssis de
+				l'appareil, notre algorithme calcule le déplacement angulaire en temps réel sur tous les
+				axes de l'espace.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Tangage, roulis et angle d'inclinaison composé</h3>
+			<p class="mt-3 leading-7">
+				L'orientation dans l'espace tridimensionnel est décrite mathématiquement par les angles
+				d'Euler. Sur un inclinomètre numérique, deux axes de rotation principaux déterminent la
+				planéité d'une surface :
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Tangage (Bêta β) :</strong> l'inclinaison d'avant en arrière
+					autour de l'axe latéral X de l'appareil. En relevant le bord supérieur du téléphone,
+					le tangage est positif ; en l'abaissant, il est négatif.
+				</li>
+				<li>
+					<strong class="text-ink">Roulis (Gamma γ) :</strong> l'inclinaison de gauche à droite
+					autour de l'axe longitudinal Y. Incliner l'appareil vers la droite produit un roulis
+					positif.
+				</li>
+				<li>
+					<strong class="text-ink">Angle d'inclinaison composé (θ) :</strong> l'inclinaison
+					tridimensionnelle réelle par rapport au plan horizontal. Alors que les applications
+					simples approximent l'inclinaison en additionnant tangage et roulis, cet outil calcule
+					le vecteur 3D exact avec la formule trigonométrique sphérique :
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					Ainsi, les mesures restent mathématiquement exactes quelle que soit l'orientation du
+					téléphone sur la table.
+				</li>
+				<li>
+					<strong class="text-ink">Pente en pourcentage :</strong> calculée comme
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>. La pente exprime le rapport
+					entre le dénivelé et la distance horizontale, essentiel en génie civil, pour les
+					rampes d'accessibilité, les évacuations d'eau et les toitures.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Niveau circulaire vs. niveau tubulaire à deux axes</h3>
+			<p class="mt-3 leading-7">
+				Selon la tâche de bricolage ou le métier, une représentation visuelle différente est
+				préférable :
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Niveau circulaire à bulle (mode surface) :</strong>
+				inspiré des niveaux circulaires de précision des trépieds topographiques, des platines
+				de tourne-disque et des montures de télescope. En posant le téléphone à plat sur son dos,
+				la bulle 2D se déplace simultanément sur 360 degrés. Les anneaux concentriques marquent
+				des écarts de 5°, 10° et 15°. Lorsque l'inclinaison entre dans le cercle central (à
+				±0,5°), l'indicateur entier s'aligne et brille en vert émeraude, confirmant une planéité
+				réelle.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. Niveau tubulaire à deux axes (mode bord et aplomb) :</strong>
+				inspiré des niveaux de maçon classiques. Cette vue affiche des fioles horizontales et
+				verticales séparées. Elle est idéale pour plaquer le long bord du téléphone contre des
+				cadres, des étagères, des montants, des carreaux ou des portes afin de garantir un
+				alignement horizontal ou vertical exact.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Comment étalonner et définir une référence zéro relative</h3>
+			<p class="mt-3 leading-7">
+				Les smartphones modernes présentent souvent un bloc photo saillant qui empêche l'appareil
+				de reposer parfaitement à plat sur une surface lisse. Pour y remédier, notre outil
+				propose une fonction <strong class="text-ink font-medium">« Régler le zéro » (étalonnage)</strong> :
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Mesures de pente relatives :</strong> si vous installez un
+					tuyau d'évacuation avec une pente de 2 % par rapport à un sol en béton existant,
+					posez le téléphone sur le sol, touchez « Régler le zéro », puis posez-le sur le tuyau.
+					Le niveau affiche alors l'angle exact par rapport à votre sol de référence.
+				</li>
+				<li>
+					<strong class="text-ink">Étalonnage de planéité réelle :</strong> pour éliminer le
+					biais du bloc photo sur une table plane, posez le téléphone et observez la mesure.
+					Faites-le pivoter de 180 degrés sur place. Le point médian réel se situe exactement
+					entre les deux mesures. Régler le zéro sur une surface plane connue garantit une
+					précision maximale pour toutes les mesures suivantes.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Utilisations pratiques au quotidien</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Bricolage et rénovation</h4>
+					<p class="leading-5">Accrochez tableaux, miroirs, téléviseurs muraux et étagères bien droit, sans aller chercher un niveau encombrant au garage.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Mise à niveau camping-car et van</h4>
+					<p class="leading-5">Posez le téléphone sur le sol ou le plan de travail du camping-car pendant que vous ajustez les cales, pour dormir confortablement et faire fonctionner correctement le réfrigérateur.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Étalonnage platine et audio</h4>
+					<p class="leading-5">Mettez à niveau les platines des tourne-disques pour limiter l'usure de la pointe, éviter les distorsions et équilibrer la force d'appui.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Installation d'électroménager</h4>
+					<p class="leading-5">Mettez à niveau lave-linge, sèche-linge et lave-vaisselle pour éviter les fortes vibrations du tambour, le bruit et l'usure prématurée.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Questions fréquentes</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Quelle est la précision d'un niveau sur smartphone ?</h4>
-					<p class="mt-2 text-body leading-6">Les capteurs modernes offrent une résolution allant jusqu'à 0,1 degré, équivalente ou supérieure à la lecture visuelle d'un niveau torpille standard de bricolage.</p>
+					<h4 class="font-semibold text-ink text-base">Quelle est la précision d'un niveau à bulle sur smartphone par rapport à un niveau physique ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Les accéléromètres MEMS des smartphones modernes résolvent des variations
+						angulaires jusqu'à 0,1 degré. Lors de tests contrôlés, un niveau à bulle de
+						téléphone correctement étalonné égale ou dépasse la précision de lecture visuelle
+						d'un niveau torpille standard de 25 cm. Pour de grandes portées (comme
+						l'alignement d'un mur de 3 mètres), une longue règle-niveau reste recommandée pour
+						combler les irrégularités de la surface, mais pour les tâches courantes, votre
+						téléphone offre une précision de laboratoire.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Pourquoi iOS demande-t-il une autorisation ?</h4>
-					<p class="mt-2 text-body leading-6">Safari sur iOS exige le consentement de l'utilisateur pour accéder aux capteurs de mouvement. Vos données restent strictement confidentielles sur votre appareil.</p>
+					<h4 class="font-semibold text-ink text-base">Pourquoi iOS demande-t-il l'autorisation des capteurs de mouvement ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Depuis iOS 13 et Safari 13, Apple exige le consentement explicite de l'utilisateur
+						avant qu'un site web accède aux flux de l'accéléromètre et du gyroscope via
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>.
+						En touchant « Activer les capteurs de mouvement », vous accordez une autorisation
+						temporaire pour cette session, sans stockage ni transmission de données
+						personnelles.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Fonctionne-t-il hors ligne ?</h4>
-					<p class="mt-2 text-body leading-6">Oui, grâce à notre statut de Progressive Web App (PWA), l'application est mise en cache localement et fonctionne sans connexion internet.</p>
+					<h4 class="font-semibold text-ink text-base">Que faire si mon téléphone a un bloc photo saillant ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Un bloc photo saillant peut provoquer une inclinaison au repos de 1° à 3° lorsque
+						le téléphone est posé face vers le haut. Vous pouvez (1) poser le téléphone face
+						vers le bas sur un chiffon propre ou une coque, (2) utiliser le long bord latéral
+						plat en mode tubulaire, ou (3) utiliser l'étalonnage « Régler le zéro » sur une
+						surface plane connue pour soustraire le décalage du bloc photo.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Ce niveau à bulle en ligne fonctionne-t-il hors ligne ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Oui ! Notre site est configuré en Progressive Web App (PWA). Dès que vous visitez
+						cette page ou l'installez sur l'écran d'accueil, le service worker met en cache
+						localement le HTML, le CSS et la logique mathématique des capteurs. Vous pouvez
+						ainsi utiliser le niveau dans des zones reculées, des caves ou des campings, sans
+						réseau mobile ni Wi-Fi.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Puis-je utiliser cet outil sur un ordinateur de bureau ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Les ordinateurs de bureau et les ordinateurs portables n'ont pas d'accéléromètre
+						3D intégré. À l'ouverture sur un ordinateur, l'outil détecte automatiquement
+						l'absence de capteurs et affiche un panneau de simulation interactif avec des
+						curseurs de tangage et de roulis, vous permettant de tester les calculs d'angle,
+						les formules de pente et les indications visuelles de mise à niveau.
+					</p>
 				</div>
 			</div>
 		</div>

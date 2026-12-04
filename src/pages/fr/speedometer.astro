@@ -20,27 +20,190 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">vitesse sol réelle</p>
+				<p class="text-sm text-body leading-6">
+					Contourne l'usure des pneus et la tolérance du compteur du véhicule pour calculer la
+					vitesse cinématique réelle via les signaux satellites GNSS et le décalage Doppler.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altimètre haute précision</p>
+				<p class="text-sm text-body leading-6">
+					Mesure l'altitude actuelle au-dessus du niveau moyen de la mer selon le modèle
+					géodésique de référence WGS84, avec des marges de précision verticale en temps réel.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">compteur journalier intégré</p>
+				<p class="text-sm text-body leading-6">
+					Enregistre la distance cumulée et la vitesse moyenne en mouvement grâce à des filtres
+					intégrés qui éliminent la fausse dérive à l'arrêt.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">compteur gps · altimètre</p>
-			<h2 class="mt-3 text-display-lg text-ink">Comment fonctionnent les compteurs de vitesse GPS en ligne</h2>
+			<p class="eyebrow">cinématique satellitaire et géodésie</p>
+			<h2 class="mt-3 text-display-lg text-ink">Comment fonctionnent les compteurs de vitesse GPS et les altimètres en ligne</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Le tachymètre GPS calcule la vélocité cinématique exacte par effet Doppler et calcul de positionnement GNSS par rapport aux satellites en orbite, éliminant les erreurs d'usure des pneus de voiture.
+				Un <strong class="text-ink font-medium">tachymètre GPS en ligne</strong> est un outil
+				basé sur le navigateur qui calcule la vitesse et l'altitude géographique en temps réel
+				en communiquant directement avec le matériel GNSS (système global de navigation par
+				satellite) intégré à votre téléphone, tablette ou ordinateur portable compatible GPS.
+				Contrairement aux instruments mécaniques du véhicule, qui mesurent les rotations de
+				l'arbre de transmission, la vitesse GPS calcule la
+				<strong class="text-ink font-medium">vitesse sol réelle</strong> à la surface de la
+				Terre.
+			</p>
+			<p class="mt-4 leading-7">
+				Lorsque vous activez le suivi de localisation sur cette page, votre appareil appelle
+				l'API de géolocalisation HTML5 avec
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>.
+				Le système d'exploitation sous-jacent reçoit les signaux radio de constellations telles
+				que GPS (États-Unis), GLONASS (Russie), Galileo (Union européenne) et BeiDou (Chine). En
+				calculant le temps de vol des signaux se propageant à la vitesse de la lumière depuis au
+				moins quatre satellites, le récepteur détermine votre position tridimensionnelle en
+				latitude, longitude et altitude.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Pourquoi la vitesse GPS diffère du compteur de la voiture</h3>
+			<p class="mt-3 leading-7">
+				Les conducteurs remarquent souvent qu'un tachymètre GPS indique 3 à 8 km/h de moins que
+				le compteur du tableau de bord. Deux raisons techniques principales expliquent cet écart :
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Normes d'étalonnage légales :</strong> la réglementation
+					automobile internationale (comme le règlement UNECE 39 en Europe et les règles FMVSS
+					équivalentes en Amérique du Nord) impose légalement aux compteurs de
+					<em>ne jamais indiquer une vitesse inférieure à la vitesse réelle</em> et autorise
+					jusqu'à 10 % + 4 km/h de plus. Les constructeurs les étalonnent donc volontairement
+					légèrement au-dessus pour éviter tout risque de responsabilité en cas d'excès de
+					vitesse.
+				</li>
+				<li>
+					<strong class="text-ink">Usure et pression des pneus :</strong> les compteurs
+					mécaniques comptent les tours de roue. Une pression insuffisante, une bande de
+					roulement usée ou des jantes de rechange modifient la circonférence de roulement du
+					pneu et introduisent des erreurs dans le compteur et l'odomètre. Les mesures GPS sont
+					insensibles à la taille des roues et à l'usure mécanique, car elles calculent la
+					vitesse directement à partir du déplacement spatial.
+				</li>
+				<li>
+					<strong class="text-ink">Vitesse par effet Doppler :</strong> les puces GNSS modernes
+					déterminent la vitesse grâce au décalage de fréquence Doppler des ondes porteuses des
+					satellites (<span class="font-mono text-xs">signaux L1 / L5</span>). Cela fournit des
+					mesures de vitesse quasi instantanées, avec une précision typique de ±0,1 m/s
+					(0,36 km/h) sous un ciel dégagé.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Altimétrie GPS vs altimètres barométriques</h3>
+			<p class="mt-3 leading-7">
+				Mesurer la hauteur au-dessus du sol est l'un des aspects les plus difficiles de la
+				navigation par satellite. Cet outil indique l'altitude selon le
+				<strong class="text-ink font-medium">modèle ellipsoïdal WGS84</strong> :
+			</p>
+			<p class="mt-4 leading-7">
+				La Terre étant un ellipsoïde aplati (aplati aux pôles et renflé à l'équateur) et non une
+				sphère parfaite, les récepteurs GPS calculent l'altitude par rapport à un ellipsoïde de
+				référence mathématique. Alors que les altimètres barométriques des avions et des montres
+				de randonnée déduisent les variations d'altitude de la pression atmosphérique — qui
+				fluctue constamment avec les systèmes météorologiques et les fronts froids —, l'altitude
+				GPS fournit une altitude géométrique absolue qui ne dérive pas lorsque la pression
+				barométrique chute.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Les unités de vitesse expliquées : laquelle utiliser</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/h (kilomètres par heure)</h4>
+					<p class="leading-5">La norme internationale pour la circulation routière en Europe, Asie, Amérique latine, Australie et Afrique. Idéal pour la voiture, le vélo et le train.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (miles par heure)</h4>
+					<p class="leading-5">L'unité de vitesse automobile standard aux États-Unis, au Royaume-Uni et dans certains territoires. 1 mph équivaut à environ 1,60934 km/h.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">nœuds (milles marins par heure)</h4>
+					<p class="leading-5">La norme universelle en marine et en aviation. Un nœud équivaut exactement à un mille marin (1 852 mètres) par heure, soit une minute de latitude sur une carte marine.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s (mètres par seconde)</h4>
+					<p class="leading-5">L'unité fondamentale du SI pour la physique, la balistique, la météorologie (vitesse du vent) et l'athlétisme (suivi de vitesse au sprint).</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Compteur journalier et filtre de vibration à l'arrêt</h3>
+			<p class="mt-3 leading-7">
+				Lorsqu'un téléphone reste immobile sur une table, de légères variations atmosphériques et
+				des réflexions multiples des signaux satellites peuvent faire osciller les coordonnées
+				GPS enregistrées de 2 à 5 mètres. Sans filtrage, ce bruit accumulerait faussement de la
+				distance sur le compteur journalier pendant que vous êtes arrêté à un feu rouge.
+			</p>
+			<p class="mt-4 leading-7">
+				Notre algorithme de compteur journalier intègre un
+				<strong class="text-ink font-medium">filtre cinématique anti-vibration</strong> : les
+				positions successives ne sont ajoutées à la distance cumulée que si votre vitesse dépasse
+				0,3 m/s (environ 1 km/h) et si le déplacement dépasse le seuil de précision horizontale.
+				Ainsi, la distance, la vitesse de pointe et la vitesse moyenne reflètent fidèlement le
+				mouvement réel.
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">Questions fréquentes</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Pourquoi le compteur de ma voiture indique-t-il une vitesse supérieure au GPS ?</h4>
-					<p class="mt-2 text-body leading-6">La réglementation automobile internationale oblige les constructeurs à calibrer les compteurs légèrement au-dessus de la vitesse réelle pour des raisons légales de sécurité.</p>
+					<h4 class="font-semibold text-ink text-base">Quelle est la précision de ce tachymètre GPS dans le navigateur ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sous un ciel dégagé avec une bonne réception satellite (marge de précision
+						&lt; 5 mètres), ce tachymètre web est généralement précis à ±0,3 km/h près. En
+						voiture, en bateau ou à vélo en extérieur, il offre une précision équivalente à
+						celle des navigateurs GPS portables dédiés.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">L'application fonctionne-t-elle en tunnel ?</h4>
-					<p class="mt-2 text-body leading-6">Non, les signaux radio des satellites GPS nécessitent une vue dégagée vers le ciel pour établir une triangulation 3D.</p>
+					<h4 class="font-semibold text-ink text-base">Pourquoi le tachymètre ne fonctionne-t-il pas à l'intérieur ou dans les tunnels ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Les satellites GPS orbitent à environ 20 200 km d'altitude et émettent des signaux
+						radio de faible puissance qui ne traversent ni les toits épais en béton, ni les
+						tunnels profonds, ni les structures métalliques. Pour des mesures fiables,
+						l'appareil doit avoir une ligne de vue directe vers le ciel, par exemple près du
+						pare-brise ou en extérieur.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Mes données de localisation sont-elles protégées ?</h4>
-					<p class="mt-2 text-body leading-6">Oui, le calcul s'effectue intégralement en local dans votre navigateur. Aucune coordonnée n'est transmise ni enregistrée sur nos serveurs.</p>
+					<h4 class="font-semibold text-ink text-base">Ce tachymètre vide-t-il la batterie ?</h4>
+					<p class="mt-2 text-body leading-6">
+						L'utilisation continue du récepteur GNSS en mode haute précision consomme plus
+						d'énergie que la navigation web passive. Pour de longs trajets en voiture, des
+						traversées en bateau ou des sorties à vélo, il est recommandé de garder le
+						téléphone branché à un chargeur ou à une batterie externe.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Mes données de localisation sont-elles privées et sécurisées ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Oui, à 100 %. Tout le traitement des coordonnées, les calculs de vitesse et
+						l'accumulation du compteur journalier se font entièrement côté client, dans votre
+						navigateur. Nous ne transmettons, ne stockons et n'enregistrons jamais vos
+						coordonnées ni votre historique de trajet sur un serveur distant ou auprès d'un
+						tiers.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Puis-je utiliser cet outil hors ligne en tant que PWA ?</h4>
+					<p class="mt-2 text-body leading-6">
+						Oui ! Notre site fonctionne hors ligne en tant que Progressive Web App (PWA)
+						installable. Une fois installée sur l'écran d'accueil, l'application se charge
+						depuis le cache local et le positionnement par satellite fonctionne sans données
+						mobiles ni Wi-Fi, ce qui la rend idéale pour la navigation en mer ou le VTT hors
+						réseau.
+					</p>
 				</div>
 			</div>
 		</div>

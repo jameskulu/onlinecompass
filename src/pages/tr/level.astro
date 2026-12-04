@@ -20,27 +20,200 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">iki görünüm modu</p>
+				<p class="text-sm text-body leading-6">
+					Düz yüzeyleri 360° dengelemek için yuvarlak kabarcık terazisi ile dikey kenarları
+					hizalamak ve marangozluk işleri için iki eksenli boru fiolünü kolayca değiştirin.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">sıfır noktası kalibrasyonu</p>
+				<p class="text-sm text-body leading-6">
+					Göreli açıları ve eğimleri ölçün. Herhangi bir referans yüzeye, tezgaha veya
+					rampaya göre kalibre etmek ve fark ölçümleri yapmak için «Sıfırı Ayarla»ya dokunun.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">dokunsal ve görsel sinyaller</p>
+				<p class="text-sm text-body leading-6">
+					Kabarcık gerçek düzlükten ±0,5° içinde hizalandığında zümrüt yeşili parlar ve
+					nabız gibi atar; buna hafif bir dokunsal titreşim eşlik eder.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">su terazisi · eğimölçer</p>
-			<h2 class="mt-3 text-display-lg text-ink">Dijital Su Terazisi ve Eğimölçerler Nasıl Çalışır</h2>
+			<p class="eyebrow">mühendislik ve sensör bilimi</p>
+			<h2 class="mt-3 text-display-lg text-ink">Dijital su terazileri ve eğimölçerler nasıl çalışır</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Dijital su terazisi, telefonunuzdaki 3 eksenli MEMS ivmeölçerleri kullanarak yerçekimi ivmesi vektörüne göre açısal sapmayı 0,1 derece hassasiyetle hesaplar.
+				<strong class="text-ink font-medium">Dijital su terazisi</strong> (elektronik su terazisi
+				veya eğimölçer olarak da adlandırılır), bir yüzeyin tamamen yatay (düz) veya dikey
+				(şakülünde) olup olmadığını belirlemek için kullanılan bir ölçüm aracıdır. Geleneksel su
+				terazileri, içinde yüzen hava kabarcığı bulunan alkol dolu bir cam fiol kullanırken,
+				modern web tabanlı eğimölçerler mobil cihazınıza gömülü MEMS sensörlerini kullanarak
+				mekânsal yönelimi onda bir derece hassasiyetle hesaplar.
+			</p>
+			<p class="mt-4 leading-7">
+				Bu çevrimiçi su terazisini bir akıllı telefon veya tablette açtığınızda, tarayıcı W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>
+				API'si aracılığıyla dahili üç eksenli ivmeölçere ve jiroskopa başvurur. Yerçekimi
+				ivme vektörünü (<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>) cihaz
+				gövdesine göre ölçerek algoritmamız, uzayın tüm eksenlerindeki açısal yer değiştirmeyi
+				gerçek zamanlı olarak hesaplar.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Yalpalama, eğilme ve bileşik eğim açısı</h3>
+			<p class="mt-3 leading-7">
+				Üç boyutlu uzaydaki yönelim, matematiksel olarak Euler açılarıyla tanımlanır. Dijital bir
+				eğimölçerde iki ana dönüş ekseni bir yüzeyin düzlüğünü belirler:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Yalpalama (Beta β):</strong> cihazın yanal X ekseni
+					etrafında önden arkaya eğim. Telefonun üst kenarını kaldırmak pozitif yalpalama
+					oluşturur; indirmek negatif oluşturur.
+				</li>
+				<li>
+					<strong class="text-ink">Eğilme (Gama γ):</strong> boyuna Y ekseni etrafında soldan
+					sağa eğim. Cihazı sağa yatırmak pozitif eğilme üretir.
+				</li>
+				<li>
+					<strong class="text-ink">Bileşik eğim açısı (θ):</strong> yatay düzleme göre gerçek
+					üç boyutlu eğim. Basit uygulamalar yalpalama ve eğilmeyi toplayarak eğimi
+					yaklaşık hesaplarken, bu araç kesin 3D eğim vektörünü küresel trigonometri
+					formülüyle hesaplar:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					Böylece telefon masanın üzerinde hangi yönde olursa olsun okumalar matematiksel
+					olarak doğru kalır.
+				</li>
+				<li>
+					<strong class="text-ink">Yüzde cinsinden eğim:</strong>
+					<span class="font-mono text-xs">tan(θ) × 100 %</span> olarak hesaplanır. Yüzde,
+					yüksekliğin yatay mesafeye oranını ifade eder; inşaat mühendisliği, erişilebilir
+					rampalar, kanalizasyon eğimi ve çatı meyilleri için kritiktir.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Yuvarlak terazi ile iki eksenli boru terazisi</h3>
+			<p class="mt-3 leading-7">
+				Kendin yap işine veya mesleğe bağlı olarak farklı bir görsel gösterim daha uygundur:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Yuvarlak kabarcık terazisi (yüzey modu):</strong>
+				ölçüm tripodları, pikap tablaları ve teleskop yuvalarındaki hassas dairesel terazilerden
+				esinlenmiştir. Telefonu sırtüstü düz koyduğunuzda 2D kabarcık 360 derecenin tamamında
+				aynı anda hareket eder. Eş merkezli halkalar 5°, 10° ve 15° sapmaları işaretler. Eğim
+				merkez daireye girdiğinde (±0,5° içinde), tüm gösterge kilitlenir ve zümrüt yeşili
+				yanarak gerçek düzlüğü doğrular.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. İki eksenli boru terazisi (kenar ve şakül modu):</strong>
+				klasik marangoz su terazilerinden esinlenmiştir. Bu görünüm ayrı yatay ve dikey fiol
+				gösterir. Telefonun uzun kenarını çerçevelere, raflara, dikmelere, fayanslara veya
+				kapılara dayayarak tam yatay veya dikey hizalama sağlamak için idealdir.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Kalibrasyon ve göreli sıfır çizgisi ayarı</h3>
+			<p class="mt-3 leading-7">
+				Modern akıllı telefonlarda, cihazın düz bir yüzeye tamamen oturmasını engelleyen çıkıntılı
+				bir kamera modülü bulunur. Bunu çözmek için aracımız özel bir
+				<strong class="text-ink font-medium">«Sıfırı Ayarla» (kalibrasyon)</strong> işlevi içerir:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Göreli eğim ölçümleri:</strong> mevcut bir beton zemine
+					göre %2 eğimle bir tahliye borusu döşeyecekseniz, telefonu zemine koyun, «Sıfırı
+					Ayarla»ya dokunun ve ardından borunun üzerine koyun. Terazi, referans zemininize
+					göre tam açıyı gösterir.
+				</li>
+				<li>
+					<strong class="text-ink">Gerçek düzlük kalibrasyonu:</strong> düz bir masada
+					kamera çıkıntısının neden olduğu sapmayı ortadan kaldırmak için telefonu koyun ve
+					okumayı gözlemleyin. Aynı yerde 180 derece döndürün. Gerçek orta nokta iki
+					okumanın tam ortasındadır. Bilinen düz bir yüzeyde sıfırı ayarlamak, sonraki tüm
+					ölçümlerde maksimum doğruluk sağlar.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Günlük pratik kullanımlar</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Kendin yap ve tadilat</h4>
+					<p class="leading-5">Tabloları, aynaları, duvar televizyonlarını ve rafları garajdan büyük bir su terazisi getirmeye gerek kalmadan dümdüz asın.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Karavan ve minibüs dengeleme</h4>
+					<p class="leading-5">Karavanın zeminine veya tezgahına telefonu koyarak dengeleme takozlarını ayarlayın; rahat uyuyun ve buzdolabı doğru çalışsın.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Pikap ve ses kalibrasyonu</h4>
+					<p class="leading-5">İğne aşınmasını en aza indirmek, distorsiyonu önlemek ve izleme kuvvetini dengede tutmak için plak çalar tablalarını düzleyin.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Ev aletleri kurulumu</h4>
+					<p class="leading-5">Güçlü tambur titreşimi, gürültü ve erken aşınmayı önlemek için çamaşır makinesi, kurutucu ve bulaşık makinesini düzleyin.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Sık sorulan sorular</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Telefondaki su terazisi ne kadar hassastır?</h4>
-					<p class="mt-2 text-body leading-6">Modern akıllı telefon sensörleri 0,1 derecelik açı farklarını algılayabilir; ev tadilatı, mobilya montajı ve karavan dengeleme için fazlasıyla yeterlidir.</p>
+					<h4 class="font-semibold text-ink text-base">Telefon su terazisi gerçek bir su terazisine göre ne kadar doğru?</h4>
+					<p class="mt-2 text-body leading-6">
+						Modern akıllı telefonlardaki MEMS ivmeölçerler 0,1 dereceye kadar açısal
+						değişimleri algılayabilir. Kontrollü testlerde doğru kalibre edilmiş bir telefon
+						su terazisi, standart 25 cm torpido terazinin okuma doğruluğuna eşit veya onu
+						aşar. Uzun açıklıklarda (3 metrelik bir duvarı hizalamak gibi) yüzey
+						düzensizliklerini aşmak için uzun bir terazi hâlâ önerilir, ancak günlük işler
+						için telefonunuz laboratuvar doğruluğu sunar.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">iOS neden sensör izni istiyor?</h4>
-					<p class="mt-2 text-body leading-6">Apple Safari, gizlilik standartları gereği hareket ve yönelim sensörlerine erişim için kullanıcı onayını zorunlu kılar.</p>
+					<h4 class="font-semibold text-ink text-base">iOS neden hareket sensörü izni istiyor?</h4>
+					<p class="mt-2 text-body leading-6">
+						iOS 13 ve Safari 13'ten itibaren Apple, gizlilik nedeniyle bir web sitesinin
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>
+						aracılığıyla ivmeölçer ve jiroskop akışlarına erişmesinden önce açık kullanıcı
+						onayı ister. «Hareket sensörlerini etkinleştir»e dokunarak, kişisel verileri
+						saklamadan veya iletmeden bu oturum için geçici izin verirsiniz.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">İnternetsiz (çevrimdışı) çalışır mı?</h4>
-					<p class="mt-2 text-body leading-6">Evet! PWA desteği sayesinde tarayıcınıza önbelleğe alınır ve internet bağlantısı olmadan da her yerde çalışır.</p>
+					<h4 class="font-semibold text-ink text-base">Telefonumun kamera çıkıntısı varsa ne yapabilirim?</h4>
+					<p class="mt-2 text-body leading-6">
+						Kamera çıkıntısı, telefon ekranı yukarı bakacak şekilde konduğunda 1° ila 3°
+						arası bir dinlenme eğimine neden olabilir. (1) telefonu temiz bir bez veya kılıf
+						üzerine ekranı aşağı bakacak şekilde koyabilir, (2) boru modunda uzun düz yan
+						kenarı kullanabilir veya (3) kamera sapmasını çıkarmak için bilinen düz bir
+						yüzeyde «Sıfırı Ayarla» kalibrasyonunu kullanabilirsiniz.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Bu çevrimiçi su terazisi çevrimdışı çalışır mı?</h4>
+					<p class="mt-2 text-body leading-6">
+						Evet! Sitemiz Aşamalı Web Uygulaması (PWA) olarak yapılandırılmıştır. Bu sayfayı
+						ziyaret ettiğinizde veya ana ekrana yüklediğinizde, servis çalışanı HTML, CSS ve
+						sensörün matematiksel mantığını yerel olarak önbelleğe alır; böylece teraziyi
+						uzak bölgelerde, bodrumlarda veya cep telefonu ya da Wi-Fi olmayan kamp
+						alanlarında kullanabilirsiniz.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Bu aracı masaüstü bilgisayarda kullanabilir miyim?</h4>
+					<p class="mt-2 text-body leading-6">
+						Masaüstü PC'ler ve dizüstü bilgisayarlar dahili 3D hareket ivmeölçerine sahip
+						değildir. Bilgisayarda açıldığında araç, donanım sensörlerinin yokluğunu
+						otomatik algılar ve açı hesaplamalarını, eğim formüllerini ve görsel dengeleme
+						göstergelerini test etmeniz için yalpalama ve eğilme kaydırıcılarıyla etkileşimli
+						bir simülasyon paneli gösterir.
+					</p>
 				</div>
 			</div>
 		</div>

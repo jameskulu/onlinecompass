@@ -14,43 +14,42 @@ import OtherSites from '../../components/OtherSites.astro';
 		<h1 class="mt-4 text-display-lg text-ink">La bussola che internet merita.</h1>
 		<p class="mt-4 text-body-lg text-body">
 			Costruiamo strumenti gratuiti basati sul browser che rispettano la tua privacy. True Online
-			Compass è una bussola online veloce e gratuita che funziona interamente sul tuo dispositivo —
-			niente da installare, niente da tracciare.
+			Compass è una bussola online veloce che funziona interamente sul tuo dispositivo — niente
+			da installare, niente da tracciare e nessun account da creare.
 		</p>
 
 		<div class="mt-10 space-y-8 text-body">
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Perché l'abbiamo costruita</h2>
+				<h2 class="text-display-sm text-ink mb-3">Perché l’abbiamo creata</h2>
 				<p class="leading-7">
-					La maggior parte dei siti di "bussola online" è piena di pubblicità, richiede
-					scaricamento di app, o invia la tua posizione a un server prima di mostrarti
-					qualcosa. Volevamo uno strumento bussola online gratuito che fosse veramente utile:
-					un quadrante 360° in tempo reale alimentato dai veri sensori del tuo telefono,
-					corretto con il Modello Magnetico Mondiale, con tutto calcolato localmente
-					nel browser.
+					La maggior parte dei siti di «bussola online» è piena di pubblicità, richiede il
+					download di un’app o invia la tua posizione a un server prima di mostrarti qualcosa.
+					Volevamo uno strumento di bussola online gratuito davvero utile: un quadrante 360° in
+					tempo reale alimentato dai veri sensori del telefono, corretto con il Modello Magnetico
+					Mondiale, con tutti i calcoli eseguiti localmente nel browser.
 				</p>
 				<p class="mt-3 leading-7">
-					Così ne abbiamo costruita una — una singola pagina che trasforma il tuo telefono
-					in una bussola di precisione in secondi, più gli strumenti che viaggiatori,
-					studenti e costruttori effettivamente necessitano: coordinate GPS, un trovatore
-					Qibla, un calcolatore di rilevamento e la posizione del sole.
+					Abbiamo quindi creato una pagina che trasforma il telefono in una bussola di
+					precisione in pochi secondi, insieme agli strumenti che viaggiatori, studenti e
+					professionisti usano davvero: coordinate GPS, localizzatore qibla, calcolatore di
+					rotta e posizione del sole.
 				</p>
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Cosa ci importa</h2>
+				<h2 class="text-display-sm text-ink mb-3">Ciò in cui crediamo</h2>
 				<div class="grid gap-4 sm:grid-cols-2">
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">Privacy per impostazione predefinita</p>
-						<p class="text-sm leading-6">Nessun account, nessun tracker, nessuna analytics, nessun backend. La tua posizione non lascia mai il tuo dispositivo.</p>
+						<p class="text-sm leading-6">Nessun account, tracker, analytics o backend. La tua posizione non lascia mai il dispositivo.</p>
 					</div>
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">La precisione conta</p>
-						<p class="text-sm leading-6">Nord vero corretto con la declinazione magnetica, intestazione compensata inclinazione e feedback di precisione in tempo reale.</p>
+						<p class="text-sm leading-6">Nord vero corretto con la declinazione magnetica, rotta compensata per l’inclinazione e precisione in tempo reale.</p>
 					</div>
 					<div class="card-soft p-5">
-						<p class="text-sm font-medium text-ink mb-1">Gratuita per sempre</p>
-						<p class="text-sm leading-6">Nessun paywall, nessun livello premium. Ogni strumento è gratuito e lo sarà sempre.</p>
+						<p class="text-sm font-medium text-ink mb-1">Gratuito per sempre</p>
+						<p class="text-sm leading-6">Nessun paywall né livello premium. Ogni strumento è gratuito e sempre lo sarà.</p>
 					</div>
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">Funziona ovunque</p>
@@ -60,32 +59,123 @@ import OtherSites from '../../components/OtherSites.astro';
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Il nostro kit di strumenti</h2>
+				<h2 class="text-display-sm text-ink mb-3">Come funziona la bussola</h2>
+				<p class="leading-7">
+					La bussola legge il magnetometro e i sensori di orientamento già presenti nel
+					telefono. Il browser espone queste letture tramite l’API Device Orientation, quindi
+					non serve installare app o plugin. Il quadrante si aggiorna mentre ruoti e un filtro
+					di smussatura mantiene stabile l’ago quando il telefono è fermo.
+				</p>
+				<p class="mt-3 leading-7">
+					Il nord magnetico non coincide con il nord geografico. La differenza — la declinazione
+					magnetica — dipende da dove ti trovi e cambia lentamente nel tempo. La calcoliamo dal
+					Modello Magnetico Mondiale, così la rotta che leggi è riferita al nord vero, la stessa
+					usata da mappe e GPS.
+				</p>
+				<p class="mt-3 leading-7">
+					Se la direzione sembra sbagliata, allontanati da metalli, magneti, altoparlanti e
+					caricabatterie del computer, poi calibra ruotando il telefono a forma di otto qualche
+					volta. La qualità del sensore varia da dispositivo a dispositivo; la pagina mostra la
+					precisione segnalata dal browser, così sai quando fidarti della lettura.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Precisione e limiti</h2>
+				<ul class="list-disc space-y-2 pl-5 leading-7">
+					<li>I magnetometri dei telefoni determinano solitamente la rotta con uno scarto di pochi gradi, ma metalli e campi magnetici vicini possono alterare il risultato.</li>
+					<li>Le coordinate GPS sono generalmente precise a pochi metri all’aperto; al chiuso il segnale può essere ritardato o non disponibile.</li>
+					<li>I valori di qibla e rotta usano la geometria del cerchio massimo e sono precisi quanto le coordinate che inserisci.</li>
+					<li>Per una navigazione critica per la sicurezza — escursionismo, navigazione marittima, aviazione — porta con te una bussola, una carta o una mappa adeguate. Questi strumenti servono per l’orientamento e la pianificazione quotidiana.</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">A chi è utile</h2>
+				<p class="leading-7">
+					A chi viaggia e controlla l’orientamento di un hotel, agli escursionisti che orientano
+					una mappa, agli studenti che studiano rotte e declinazione e a chiunque abbia bisogno
+					della direzione della qibla o della posizione del sole senza installare un’app. Tutti
+					gli strumenti funzionano nel browser, su qualsiasi telefono o computer moderno, in
+					tredici lingue.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">I nostri strumenti</h2>
 				<ul class="list-disc space-y-2 pl-5 leading-7">
 					<li>
 						<a href="/it/" class="text-link underline decoration-link/30 hover:decoration-link">Bussola online</a> — intestazione in tempo reale con nord vero e magnetico
 					</li>
 					<li>
-						<a href="/it/location/" class="text-link underline decoration-link/30 hover:decoration-link">Posizione GPS</a> — coordinate in decimali e DMS
+						<a href="/it/location/" class="text-link underline decoration-link/30 hover:decoration-link">Posizione GPS</a> — coordinate in decimale e DMS
 					</li>
 					<li>
-						<a href="/it/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Trovatore Qibla</a> — direzione alla Kaaba dalla tua posizione
+						<a href="/it/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Localizzatore qibla</a> — direzione della Kaaba dalla tua posizione
 					</li>
 					<li>
-						<a href="/it/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Calcolatore di rilevamento</a> — direzione e distanza tra due punti
+						<a href="/it/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Calcolatore di rotta</a> — direzione e distanza tra due punti
 					</li>
 					<li>
 						<a href="/it/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Posizione del sole</a> — azimut, elevazione, alba e tramonto
+					</li>
+					<li>
+						<a href="/it/sun-moon/" class="text-link underline decoration-link/30 hover:decoration-link">Orari del sole e della luna</a> — luce diurna, crepuscolo e cicli lunari
+					</li>
+					<li>
+						<a href="/it/moon/" class="text-link underline decoration-link/30 hover:decoration-link">Fase della luna</a> — fase attuale, illuminazione e prossima luna piena
+					</li>
+					<li>
+						<a href="/it/level/" class="text-link underline decoration-link/30 hover:decoration-link">Livella a bolla</a> — verificare il livello di una superficie
+					</li>
+					<li>
+						<a href="/it/speedometer/" class="text-link underline decoration-link/30 hover:decoration-link">Tachimetro</a> — velocità GPS in km/h, mph e nodi
 					</li>
 				</ul>
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Contattaci</h2>
+				<h2 class="text-display-sm text-ink mb-3">Domande frequenti</h2>
+				<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+					<div class="pt-6 first:pt-0">
+						<h3 class="font-semibold text-ink text-base">True Online Compass è davvero gratuito?</h3>
+						<p class="mt-2 leading-6">
+							Sì. Ogni strumento è gratuito, senza paywall, account o livelli premium. Il
+							progetto è sostenuto dai siti elencati qui sotto, non vendendo i tuoi dati.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Funziona offline?</h3>
+						<p class="mt-2 leading-6">
+							Una volta caricata la pagina, bussola, livella e la maggior parte dei calcoli
+							continuano a funzionare senza connessione. Le funzioni che richiedono una
+							richiesta di rete potrebbero non essere disponibili.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Perché la mia bussola punta nella direzione sbagliata?</h3>
+						<p class="mt-2 leading-6">
+							Di solito per interferenze magnetiche. Allontanati dagli oggetti metallici,
+							calibra con un movimento a otto e verifica che la pagina abbia il permesso di
+							usare i sensori di movimento.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Salvate la mia posizione?</h3>
+						<p class="mt-2 leading-6">
+							No. Coordinate e letture dei sensori vengono elaborate nel tuo browser e non
+							vengono inviate a nessun server.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Scrivici</h2>
 				<p class="leading-7">
-					Domande, feedback o idee? Leggiamo tutto — contattaci tramite la
-					<a href="/it/contact/" class="text-link underline decoration-link/30 hover:decoration-link">pagina di contatto</a>,
-					oppure leggi l'
+					Domande, commenti o idee? Leggiamo tutto — scrivici tramite la
+					<a href="/it/contact/" class="text-link underline decoration-link/30 hover:decoration-link">pagina contatti</a>,
+					oppure consulta l’
 					<a href="/it/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">informativa sulla privacy</a>
 					e i
 					<a href="/it/terms/" class="text-link underline decoration-link/30 hover:decoration-link">termini e condizioni</a>.

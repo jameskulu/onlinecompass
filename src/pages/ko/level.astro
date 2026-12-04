@@ -20,27 +20,187 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">2가지 표시 모드</p>
+				<p class="text-sm text-body leading-6">
+					평면의 360° 수평 맞춤에 적합한 원형 버블 레벨과 수직 모서리 정렬 및 목공 작업에
+					적합한 2축 튜브형 레벨을 간편하게 전환할 수 있습니다.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">영점 캘리브레이션</p>
+				<p class="text-sm text-body leading-6">
+					상대적인 각도와 경사를 측정합니다. '영점 설정'을 누르면 임의의 기준면, 조리대,
+					경사로에 맞춰 보정하여 차이를 측정할 수 있습니다.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">햅틱 및 시각 피드백</p>
+				<p class="text-sm text-body leading-6">
+					기포가 실제 수평에서 ±0.5° 이내로 들어오면 에메랄드빛으로 빛나며 맥동하고, 은은한
+					촉각 진동으로 알려줍니다.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">디지털 수평계 · 경사계</p>
+			<p class="eyebrow">엔지니어링과 센서 과학</p>
 			<h2 class="mt-3 text-display-lg text-ink">디지털 수평계와 경사계의 작동 원리</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				디지털 수평계는 모바일 기기 내부에 내장된 MEMS 가속도 센서를 활용하여 지구 중력 가속도 벡터에 대한 3차원 기울기 각도를 정밀하게 계산합니다.
+				<strong class="text-ink font-medium">디지털 수평계</strong>(디지털 스피릿 레벨 또는
+				경사계라고도 함)는 표면이 완벽하게 수평인지 또는 수직인지 판별하는 측정 도구입니다.
+				알코올을 채운 유리관 속 기포를 이용하는 전통적인 수평계와 달리, 현대의 웹 기반 경사계는
+				스마트폰에 내장된 MEMS 센서를 활용하여 0.1도 단위의 정밀도로 공간 방향을 계산합니다.
+			</p>
+			<p class="mt-4 leading-7">
+				스마트폰이나 태블릿에서 이 온라인 수평계를 열면, 브라우저는 W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>
+				API를 통해 내장 3축 가속도계와 자이로스코프에 접근합니다. 지구 중력 가속도 벡터
+				(<span class="font-mono text-sm">1g ≈ 9.80665 m/s²</span>)를 기기 본체 기준으로 측정하여,
+				알고리즘이 공간의 모든 축에 대한 각도 변위를 실시간으로 계산합니다.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">피치, 롤, 합성 기울기 각도</h3>
+			<p class="mt-3 leading-7">
+				3차원 공간의 방향은 오일러 각으로 수학적으로 표현됩니다. 디지털 경사계에서는 주로 두
+				개의 회전축이 표면의 수평도를 결정합니다:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">피치(베타 β):</strong> 기기의 측면 X축을 중심으로 한 앞뒤
+					기울기입니다. 스마트폰 상단을 올리면 양의 피치, 내리면 음의 피치가 됩니다.
+				</li>
+				<li>
+					<strong class="text-ink">롤(감마 γ):</strong> 세로 방향 Y축을 중심으로 한 좌우
+					기울기입니다. 기기를 오른쪽으로 기울이면 양의 롤이 됩니다.
+				</li>
+				<li>
+					<strong class="text-ink">합성 기울기 각도(θ):</strong> 수평면에 대한 실제 3차원
+					기울기입니다. 단순한 앱은 피치와 롤을 더해 근사하지만, 이 도구는 구면 삼각법
+					공식으로 정확한 3D 기울기 벡터를 계산합니다:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					따라서 스마트폰을 어떤 방향으로 놓아도 수학적으로 정확한 측정값을 얻을 수 있습니다.
+				</li>
+				<li>
+					<strong class="text-ink">경사율(%):</strong>
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>로 계산됩니다. 경사율은 높이와
+					수평 거리의 비율을 나타내며, 토목 공학, 무장애 경사로, 배수관 경사, 지붕 기울기
+					등에서 중요합니다.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">원형 버블 레벨 vs 2축 튜브형 레벨</h3>
+			<p class="mt-3 leading-7">
+				DIY 작업이나 직업에 따라 적합한 표시 방식이 다릅니다:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. 원형 버블 레벨(면 모드):</strong> 측량 삼각대,
+				턴테이블, 천체 망원경 마운트 등에 사용되는 정밀 원형 수평계를 모델로 합니다. 스마트폰을
+				뒤집어 평평하게 놓으면 2D 기포가 360도 모든 방향으로 동시에 움직입니다. 동심원 링은
+				5°, 10°, 15°의 편차를 나타냅니다. 기울기가 중앙 원(±0.5° 이내)에 들어오면 게이지 전체가
+				정렬되어 에메랄드빛으로 빛나며 진정한 평면 균형을 확인해 줍니다.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. 2축 튜브형 레벨(모서리 및 수직 모드):</strong>
+				전통적인 목수용 빔 레벨을 모델로 합니다. 이 보기에서는 수평용과 수직용 기포관이 별도로
+				표시됩니다. 스마트폰의 긴 측면을 액자, 선반, 기둥, 타일, 문틀에 대고 정확한 수평 및 수직
+				정렬을 확인하는 데 이상적입니다.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">보정 및 상대 영점 기준 설정 방법</h3>
+			<p class="mt-3 leading-7">
+				현대 스마트폰은 카메라 돌출부 때문에 매끄러운 표면에 완전히 평평하게 놓이지 않는 경우가
+				많습니다. 이를 해결하기 위해 이 도구에는 전용
+				<strong class="text-ink font-medium">'영점 설정'(보정)</strong> 기능이 있습니다:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">상대 경사 측정:</strong> 기존 콘크리트 바닥을 기준으로 2%
+					경사로 배수관을 설치하려면, 스마트폰을 바닥에 놓고 '영점 설정'을 누른 다음 관 위에
+					올려놓습니다. 기준 바닥에 대한 정확한 각도가 표시됩니다.
+				</li>
+				<li>
+					<strong class="text-ink">실제 평탄도 보정:</strong> 평평한 테이블 위에서 카메라
+					돌출부로 인한 바이어스를 없애려면, 스마트폰을 놓고 측정값을 확인한 뒤 그 자리에서
+					180도 회전시킵니다. 실제 중간값은 두 측정값의 정확히 중간에 있습니다. 알려진 평평한
+					면에서 영점을 설정하면 이후 모든 측정에서 최고 정밀도를 보장합니다.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">일상에서의 실용적인 활용</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">DIY 및 리모델링</h4>
+					<p class="leading-5">차고에서 부피 큰 수평계를 가져오지 않고도 그림, 거울, 벽걸이 TV, 선반을 반듯하게 걸 수 있습니다.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">캠핑카 및 밴 수평 맞춤</h4>
+					<p class="leading-5">캠핑카 바닥이나 조리대에 스마트폰을 놓고 레벨링 블록을 조정하여 편안한 수면과 냉장고의 정상 작동을 보장합니다.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">턴테이블 및 오디오 보정</h4>
+					<p class="leading-5">레코드 플레이어의 턴테이블을 수평으로 맞춰 바늘 마모를 줄이고 왜곡을 방지하며 침압을 균형 있게 유지합니다.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">가전제품 설치</h4>
+					<p class="leading-5">세탁기, 건조기, 식기세척기를 수평으로 맞춰 드럼의 강한 진동과 소음, 조기 마모를 방지합니다.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">자주 묻는 질문</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">스마트폰 수평계는 얼마나 정확한가요?</h4>
-					<p class="mt-2 text-body leading-6">현대 스마트폰 센서는 0.1도 단위의 미세한 각도 변화를 감지할 수 있어 가구 조립, 액자 걸기, 캠핑카 수평 맞추기에 충분한 정밀도를 제공합니다.</p>
+					<h4 class="font-semibold text-ink text-base">스마트폰 수평계는 실제 수평계와 비교해 얼마나 정확한가요?</h4>
+					<p class="mt-2 text-body leading-6">
+						최신 스마트폰의 MEMS 가속도계는 0.1도 단위의 각도 변화를 감지할 수 있습니다.
+						통제된 테스트에서 올바르게 보정된 스마트폰 수평계는 표준 25cm 토피도 레벨과
+						동등하거나 그 이상의 판독 정밀도를 보입니다. 3m 벽 시공처럼 긴 구간에서는 표면
+						요철을 넘어 길게 뻗는 수평계가 여전히 권장되지만, 일상 작업에서는 스마트폰으로
+						충분한 정밀도를 얻을 수 있습니다.
+					</p>
 				</div>
 				<div class="pt-6">
 					<h4 class="font-semibold text-ink text-base">iOS에서 센서 권한을 요청하는 이유는 무엇인가요?</h4>
-					<p class="mt-2 text-body leading-6">Safari 브라우저는 사용자 개인정보 보호를 위해 모션 및 방향 센서 접근 시 명시적인 권한 허용을 요구합니다.</p>
+					<p class="mt-2 text-body leading-6">
+						iOS 13 및 Safari 13부터 Apple은 개인정보 보호를 위해 웹사이트가
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>
+						을 통해 가속도계와 자이로스코프 데이터에 접근하기 전에 사용자의 명시적 동의를
+						요구합니다. '모션 센서 활성화'를 누르면 개인 데이터를 저장하거나 전송하지 않고
+						이 세션 동안만 임시 권한이 부여됩니다.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">인터넷이 없는 오프라인에서도 작동하나요?</h4>
-					<p class="mt-2 text-body leading-6">네! PWA 지원을 통해 브라우저 캐시에 저장되므로 데이터 통신이 불가능한 야외에서도 정상 작동합니다.</p>
+					<h4 class="font-semibold text-ink text-base">스마트폰 카메라 돌출부가 신경 쓰이면 어떻게 해야 하나요?</h4>
+					<p class="mt-2 text-body leading-6">
+						카메라 돌출부가 있으면 화면을 위로 향하게 놓았을 때 1°~3°의 기울기가 생길 수
+						있습니다. (1) 깨끗한 천이나 케이스 위에 화면을 아래로 향하게 놓거나, (2) 튜브형
+						모드에서 길고 평평한 측면을 사용하거나, (3) 알려진 수평면에서 '영점 설정' 보정을
+						하여 카메라 돌출부만큼을 빼는 방법이 있습니다.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">이 온라인 수평계는 오프라인에서도 작동하나요?</h4>
+					<p class="mt-2 text-body leading-6">
+						네! 저희 사이트는 프로그레시브 웹 앱(PWA)으로 설정되어 있습니다. 이 페이지를 한 번
+						방문하거나 홈 화면에 설치하면 HTML, CSS, 센서 수학 로직이 서비스 워커에 의해 로컬에
+						캐시되어, 신호가 닿지 않는 산간 지역이나 지하실, 캠핑장에서도 수평계를 사용할 수
+						있습니다.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">데스크톱 PC에서도 사용할 수 있나요?</h4>
+					<p class="mt-2 text-body leading-6">
+						데스크톱 PC와 노트북에는 3D 모션 가속도 센서가 내장되어 있지 않습니다. 컴퓨터에서
+						열면 도구가 하드웨어 센서 부재를 자동으로 감지하고, 피치와 롤 슬라이더가 있는
+						대화형 시뮬레이션 패널을 표시합니다. 이를 통해 각도 계산, 경사 공식, 시각적 수평
+						표시기를 테스트할 수 있습니다.
+					</p>
 				</div>
 			</div>
 		</div>

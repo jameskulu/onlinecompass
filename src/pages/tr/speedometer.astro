@@ -20,27 +20,180 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">yerdeki gerçek hız</p>
+				<p class="text-sm text-body leading-6">
+					Lastik aşınmasını ve aracın hız göstergesi toleransını yok sayar; GNSS uydu
+					sinyalleri ve Doppler etkisiyle gerçek kinematik hızı hesaplar.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">yüksek hassasiyetli altimetre</p>
+				<p class="text-sm text-body leading-6">
+					WGS84 jeodezik referans modeline göre mevcut rakımı dikey doğruluk payıyla birlikte
+					anlık olarak ölçer.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">entegre seyahat sayacı</p>
+				<p class="text-sm text-body leading-6">
+					Kümülatif mesafeyi ve hareket halindeki ortalama hızı kaydeder; dururken oluşan
+					yanlış kaymayı ortadan kaldıran yerleşik filtreler içerir.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">gps hız göstergesi · altimetre</p>
-			<h2 class="mt-3 text-display-lg text-ink">GPS Hız Göstergeleri ve Altimetreler Nasıl Çalışır</h2>
+			<p class="eyebrow">uydu kinematiği ve jeodezi</p>
+			<h2 class="mt-3 text-display-lg text-ink">Çevrimiçi GPS hız göstergeleri ve altimetreler nasıl çalışır</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				GPS hız göstergesi, uydu sinyallerindeki Doppler kaymasını işleyerek gerçek yer hızını hesaplar; araç lastik ebadı ve aşınma payından etkilenmez.
+				<strong class="text-ink font-medium">Çevrimiçi GPS hız göstergesi</strong>, telefonunuzda,
+				tabletinizde veya GPS destekli dizüstü bilgisayarınızda yerleşik GNSS (Küresel Uydu
+				Navigasyon Sistemi) donanımıyla doğrudan iletişim kurarak hızı ve coğrafi rakımı gerçek
+				zamanlı hesaplayan tarayıcı tabanlı bir araçtır. Tahrik milinin dönüşlerini ölçen
+				araçtaki mekanik göstergelerin aksine GPS hızı, yeryüzündeki
+				<strong class="text-ink font-medium">gerçek yer hızını</strong> hesaplar.
+			</p>
+			<p class="mt-4 leading-7">
+				Bu sayfada konum takibini etkinleştirdiğinizde cihazınız, HTML5 coğrafi konum API'sini
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>
+				ile çağırır. Alttaki işletim sistemi GPS (ABD), GLONASS (Rusya), Galileo (AB) ve BeiDou
+				(Çin) gibi takımyıldızlardan radyo sinyalleri alır. Işık hızıyla yayılan sinyallerin en az
+				dört uydudan ulaşma süresini hesaplayarak alıcı; enlem, boylam ve rakımdan oluşan üç
+				boyutlu konumunuzu belirler.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">GPS hızı araç göstergesinden neden farklıdır</h3>
+			<p class="mt-3 leading-7">
+				Sürücüler, bir GPS hız göstergesinin gösterge panelindeki göstergeden 3 ila 8 km/s daha az
+				gösterdiğini sık sık fark eder. Bunun iki ana teknik nedeni vardır:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Yasal kalibrasyon düzenlemeleri:</strong> uluslararası
+					otomotiv mevzuatı (Avrupa'daki UNECE 39 Yönetmeliği ve Kuzey Amerika'daki eşdeğer
+					FMVSS kuralları gibi), hız göstergelerinin
+					<em>asla gerçek hızdan düşük bir değer göstermemesi</em> gerektiğini yasal olarak
+					zorunlu kılar ve %10 + 4 km/s'ye kadar yüksek göstermeye izin verir. Bu nedenle
+					üreticiler, hız ihlali sorumluluğunu önlemek için onları bilerek biraz yükseğe
+					kalibre eder.
+				</li>
+				<li>
+					<strong class="text-ink">Lastik aşınması ve basıncı:</strong> mekanik göstergeler
+					tekerlek dönüşlerini sayar. Düşük basınç, aşınmış diş derinliği veya değiştirme
+					jantları lastiğin yuvarlanma çevresini değiştirir ve gösterge ile sayaca hata
+					ekler. GPS ölçümleri, hızı doğrudan mekânsal yer değiştirmeden hesapladığı için
+					tekerlek boyutuna ve mekanik aşınmaya karşı bağışıktır.
+				</li>
+				<li>
+					<strong class="text-ink">Doppler hızı:</strong> modern GNSS yongaları hızı,
+					uyduların taşıyıcı dalgalarının (<span class="font-mono text-xs">L1 / L5
+					sinyalleri</span>) Doppler frekans kaymasıyla belirler. Bu, açık gökyüzü altında
+					tipik olarak ±0,1 m/s (0,36 km/s) doğrulukla neredeyse anlık hız güncellemeleri
+					sağlar.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">GPS rakım ölçümü ile barometrik altimetre karşılaştırması</h3>
+			<p class="mt-3 leading-7">
+				Yerden yüksekliği ölçmek, uydu navigasyonunun en zorlu yönlerinden biridir. Bu araç,
+				rakımı <strong class="text-ink font-medium">WGS84 elipsoid modeline</strong> göre
+				gösterir:
+			</p>
+			<p class="mt-4 leading-7">
+				Dünya kusursuz bir küre değil, basık bir döner elipsoid (kutuplarda basık, ekvatorda
+				şişkin) olduğundan GPS alıcıları rakımı matematiksel bir referans elipsoidine göre
+				hesaplar. Uçaklardaki ve yürüyüş saatlerindeki barometrik altimetreler rakım
+				değişimlerini hava sistemleri ve soğuk cephelerle sürekli dalgalanan atmosfer
+				basıncından çıkarırken, GPS rakımı barometrik basınç düştüğünde kaymayan mutlak bir
+				geometrik yükseklik sunar.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Hız birimleri açıklandı: hangisi ne zaman kullanılır</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/s (saatte kilometre)</h4>
+					<p class="leading-5">Avrupa, Asya, Latin Amerika, Avustralya ve Afrika'da karayolu trafiği için uluslararası standart. Araba, bisiklet ve tren için idealdir.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (saatte mil)</h4>
+					<p class="leading-5">ABD, Birleşik Krallık ve bazı bölgelerde yaygın trafik birimi. 1 mph yaklaşık 1,60934 km/s'ye eşittir.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">knot (saatte deniz mili)</h4>
+					<p class="leading-5">Denizcilik ve havacılıkta evrensel standart. Bir knot tam olarak saatte bir deniz miline (1.852 metre), yani deniz haritasında bir dakikalık enleme eşittir.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s (saniyede metre)</h4>
+					<p class="leading-5">Fizik, balistik, meteoroloji (rüzgâr hızı) ve atletizm (sprint hızı ölçümü) için SI temel birimidir.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Seyahat sayacı ve duruş titreme filtresi</h3>
+			<p class="mt-3 leading-7">
+				Bir telefon masanın üzerinde hareketsiz durduğunda, küçük atmosferik değişimler ve uydu
+				sinyallerinin çok yollu yansımaları kaydedilen GPS koordinatlarının 2 ila 5 metre
+				salınmasına neden olabilir. Filtreleme olmadan bu gürültü, kırmızı ışıkta dururken
+				sayacağa yanlış mesafe biriktirir.
+			</p>
+			<p class="mt-4 leading-7">
+				Sayaç algoritmamız bir
+				<strong class="text-ink font-medium">kinematik titreme filtresi</strong> içerir:
+				ardışık konumlar, yalnızca hız 0,3 m/s'yi (yaklaşık 1 km/s) aştığında ve yer değiştirme
+				yatay doğruluk eşiğini geçtiğinde kümülatif mesafeye eklenir. Böylece mesafe, zirve hızı
+				ve ortalama hız gerçek hareketi doğru şekilde yansıtır.
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">Sık sorulan sorular</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Araba hız göstergesi neden GPS'ten yüksek gösterir?</h4>
-					<p class="mt-2 text-body leading-6">Uluslararası otomotiv regülasyonları gereği araç kadranları asla gerçek hızın altında gösteremez ve üreticiler tarafından kasıtlı olarak %2–5 yüksek ayarlanır.</p>
+					<h4 class="font-semibold text-ink text-base">Bu tarayıcı GPS hız göstergesi ne kadar doğru?</h4>
+					<p class="mt-2 text-body leading-6">
+						Açık gökyüzü altında ve iyi uydu yakalama ile (5 metreden az doğruluk payı),
+						bu web hız göstergesi genellikle ±0,3 km/s içinde doğrudur. Araçta, teknede
+						veya açık havada bisiklette, özel taşınabilir GPS navigatörlerine eşdeğer
+						doğruluk sunar.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Tünellerde çalışır mı?</h4>
-					<p class="mt-2 text-body leading-6">GPS sinyalleri uzaydan geldiği için doğrudan gökyüzü görüşü gerektirir; kalın tünel veya yeraltı otoparklarında çekmez.</p>
+					<h4 class="font-semibold text-ink text-base">Neden kapalı alanda veya tünelde çalışmıyor?</h4>
+					<p class="mt-2 text-body leading-6">
+						GPS uyduları yaklaşık 20.200 km yükseklikte yörüngede döner ve kalın beton
+						çatılardan, derin tünellerden veya metal yapılardan geçmeyen nispeten zayıf
+						radyo sinyalleri yayar. Güvenilir okumalar için cihazın ön cam yakınında veya
+						açık havada olduğu gibi gökyüzüne doğrudan görüş hattı olmalıdır.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Konum verilerim güvende mi?</h4>
-					<p class="mt-2 text-body leading-6">Evet, tüm hız ve mesafe hesaplamaları yerel olarak tarayıcınızda yapılır; hiçbir veri sunucularımıza kaydedilmez.</p>
+					<h4 class="font-semibold text-ink text-base">Bu hız göstergesi pili tüketir mi?</h4>
+					<p class="mt-2 text-body leading-6">
+						GNSS alıcısını sürekli yüksek hassasiyet modunda kullanmak, pasif web
+						gezintisinden daha fazla güç harcar. Uzun araba yolculuklarında, tekne
+						seyahatlerinde veya bisiklet turlarında telefonu bir şarj cihazına veya taşınabilir
+						pile bağlı tutmanız önerilir.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Konum verilerim gizli ve güvende mi?</h4>
+					<p class="mt-2 text-body leading-6">
+						Evet, %100. Koordinat işleme, hız hesaplamaları ve sayaç toplamının tamamı
+						tarayıcınızda istemci tarafında gerçekleşir. Koordinatlarınızı veya seyahat
+						geçmişinizi hiçbir zaman uzak bir sunucuya ya da üçüncü tarafa iletmez,
+						saklamaz veya kaydetmeyiz.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Bu aracı PWA olarak çevrimdışı kullanabilir miyim?</h4>
+					<p class="mt-2 text-body leading-6">
+						Evet! Sitemiz yüklenebilir bir Aşamalı Web Uygulaması (PWA) olarak çevrimdışı
+						çalışır. Ana ekrana yüklendikten sonra uygulama yerel önbellekten yüklenir ve
+						uydu konumlandırma mobil veri veya Wi-Fi olmadan çalışır; bu da onu açık denizde
+						seyir veya ağ dışında dağ bisikleti için ideal kılar.
+					</p>
 				</div>
 			</div>
 		</div>

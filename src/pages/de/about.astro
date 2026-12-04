@@ -13,27 +13,27 @@ import OtherSites from '../../components/OtherSites.astro';
 		<p class="eyebrow">Über uns</p>
 		<h1 class="mt-4 text-display-lg text-ink">Der Kompass, den das Internet verdient.</h1>
 		<p class="mt-4 text-body-lg text-body">
-			Wir entwickeln kostenlose, browserbasierte Werkzeuge, die Ihren Datenschutz respektieren.
-			True Online Compass ist ein schneller, browserbasierter Kompass, der vollständig auf
-			Ihrem Gerät läuft — nichts zu installieren, nichts zu verfolgen.
+			Wir entwickeln kostenlose, browserbasierte Werkzeuge, die Ihre Privatsphäre respektieren.
+			True Online Compass ist ein schneller Online-Kompass, der vollständig auf Ihrem Gerät
+			läuft — nichts zu installieren, nichts zu verfolgen und kein Konto anzulegen.
 		</p>
 
 		<div class="mt-10 space-y-8 text-body">
 			<section>
 				<h2 class="text-display-sm text-ink mb-3">Warum wir ihn gebaut haben</h2>
 				<p class="leading-7">
-					Die meisten „Online-Kompass"-Seiten sind mit Werbung überladen, verlangen App-Downloads
-					oder senden Ihren Standort an einen Server, bevor sie Ihnen überhaupt etwas zeigen.
-					Wir wollten ein kostenloses Online-Kompass-Werkzeug, das wirklich nützlich ist: ein
-					live 360°-Zifferblatt, angetrieben von den echten Sensoren Ihres Smartphones,
-					korrektiert durch das Weltmagnetische Modell, mit allem, was lokal im Browser
-					berechnet wird.
+					Die meisten „Online-Kompass“-Seiten sind mit Werbung überladen, verlangen
+					App-Downloads oder senden Ihren Standort an einen Server, bevor sie Ihnen überhaupt
+					etwas zeigen. Wir wollten ein kostenloses Online-Kompass-Werkzeug, das wirklich
+					nützlich ist: ein live 360°-Zifferblatt, angetrieben von den echten Sensoren Ihres
+					Smartphones, korrigiert nach dem Weltmagnetischen Modell, mit allem, was lokal im
+					Browser berechnet wird.
 				</p>
 				<p class="mt-3 leading-7">
-					Also haben wir eines gebaut — eine einzelne Seite, die Ihr Smartphone in Sekunden
-					in einen Präzisionskompass verwandelt, plus die Werkzeuge darum, die Reisende,
-					Schüler und Entwickler tatsächlich brauchen: GPS-Koordinaten, ein Qibla-Finder,
-					ein Kursrechner und Sonnenposition.
+					Also haben wir eines gebaut — eine einzelne Seite, die Ihr Smartphone in Sekunden in
+					einen Präzisionskompass verwandelt, plus die Werkzeuge darum, die Reisende, Schüler
+					und Entwickler tatsächlich brauchen: GPS-Koordinaten, ein Qibla-Finder, ein
+					Kursrechner und Sonnenposition.
 				</p>
 			</section>
 
@@ -60,6 +60,51 @@ import OtherSites from '../../components/OtherSites.astro';
 			</section>
 
 			<section>
+				<h2 class="text-display-sm text-ink mb-3">So funktioniert der Kompass</h2>
+				<p class="leading-7">
+					Der Kompass liest das Magnetometer und die Orientierungssensoren, die Ihr Smartphone
+					bereits hat. Der Browser stellt diese Messwerte über die Device-Orientation-API
+					bereit, daher ist keine App und kein Plugin nötig. Das Zifferblatt aktualisiert sich
+					beim Drehen, und ein Glättungsfilter hält die Nadel ruhig, wenn das Telefon
+					stillgehalten wird.
+				</p>
+				<p class="mt-3 leading-7">
+					Magnetisch Nord ist nicht dasselbe wie geografisch Nord. Die Differenz — die
+					magnetische Deklination — hängt von Ihrem Standort ab und ändert sich langsam mit der
+					Zeit. Wir berechnen sie aus dem Weltmagnetischen Modell, damit der angezeigte Kurs
+					auf geografisch Nord bezogen ist, dieselbe Referenz wie bei Karten und GPS.
+				</p>
+				<p class="mt-3 leading-7">
+					Wenn die Richtung falsch erscheint, gehen Sie weg von Metall, Magneten, Lautsprechern
+					und Laptop-Netzteilen und kalibrieren Sie dann, indem Sie das Telefon einige Male in
+					einer Acht drehen. Die Sensorqualität unterscheidet sich je nach Gerät; die Seite
+					zeigt die vom Browser gemeldete Genauigkeit an, damit Sie wissen, wann Sie der
+					Messung trauen können.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Genauigkeit und Grenzen</h2>
+				<ul class="list-disc space-y-2 pl-5 leading-7">
+					<li>Magnetometer in Telefonen bestimmen den Kurs meist auf wenige Grad genau, aber Metall und Magnetfelder in der Nähe können das Ergebnis verfälschen.</li>
+					<li>GPS-Koordinaten sind draußen meist auf wenige Meter genau; drinnen kann die Ortung verzögert oder nicht verfügbar sein.</li>
+					<li>Qibla- und Kurswerte beruhen auf Großkreisgeometrie und sind nur so genau wie die eingegebenen Koordinaten.</li>
+					<li>Für sicherheitskritische Navigation — Wandern, Segeln, Luftfahrt — führen Sie einen richtigen Kompass, eine Karte oder ein Seekartenwerk mit. Diese Werkzeuge dienen der alltäglichen Orientierung und Planung.</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Für wen er gedacht ist</h2>
+				<p class="leading-7">
+					Für Reisende, die prüfen, wohin ein Hotel ausgerichtet ist, Wanderer, die eine Karte
+					ausrichten, Schüler, die Kurse und Deklination lernen, und alle, die schnell eine
+					Qibla-Richtung oder Sonnenposition brauchen, ohne eine App zu installieren. Jedes
+					Werkzeug läuft im Browser, auf jedem modernen Telefon oder Laptop, in dreizehn
+					Sprachen.
+				</p>
+			</section>
+
+			<section>
 				<h2 class="text-display-sm text-ink mb-3">Unser Werkzeug-Set</h2>
 				<ul class="list-disc space-y-2 pl-5 leading-7">
 					<li>
@@ -75,13 +120,62 @@ import OtherSites from '../../components/OtherSites.astro';
 						<a href="/de/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Kursrechner</a> — Richtung und Entfernung zwischen zwei Punkten
 					</li>
 					<li>
-						<a href="/de/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Sonnenposition</a> — Azimut, Höhenwinkel, Sonnenauf- und Untergang
+						<a href="/de/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Sonnenposition</a> — Azimut, Höhenwinkel, Sonnenauf- und -untergang
+					</li>
+					<li>
+						<a href="/de/sun-moon/" class="text-link underline decoration-link/30 hover:decoration-link">Sonnen- und Mondzeiten</a> — Tageslicht, Dämmerung und Mondzyklen
+					</li>
+					<li>
+						<a href="/de/moon/" class="text-link underline decoration-link/30 hover:decoration-link">Mondphase</a> — aktuelle Phase, Beleuchtung und nächster Vollmond
+					</li>
+					<li>
+						<a href="/de/level/" class="text-link underline decoration-link/30 hover:decoration-link">Wasserwaage</a> — prüfen, wie eben eine Fläche ist
+					</li>
+					<li>
+						<a href="/de/speedometer/" class="text-link underline decoration-link/30 hover:decoration-link">Geschwindigkeitsmesser</a> — GPS-Geschwindigkeit in km/h, mph und Knoten
 					</li>
 				</ul>
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Kontaktieren Sie uns</h2>
+				<h2 class="text-display-sm text-ink mb-3">Häufig gestellte Fragen</h2>
+				<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+					<div class="pt-6 first:pt-0">
+						<h3 class="font-semibold text-ink text-base">Ist True Online Compass wirklich kostenlos?</h3>
+						<p class="mt-2 leading-6">
+							Ja. Jedes Werkzeug ist kostenlos, ohne Bezahlschranke, Konto oder
+							Premium-Stufe. Das Projekt wird durch die unten aufgeführten Seiten
+							unterstützt, nicht durch den Verkauf Ihrer Daten.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Funktioniert es offline?</h3>
+						<p class="mt-2 leading-6">
+							Sobald die Seite geladen ist, funktionieren Kompass, Wasserwaage und die
+							meisten Berechnungen auch ohne Verbindung weiter. Funktionen, die eine
+							Netzwerkanfrage benötigen, stehen möglicherweise nicht zur Verfügung.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Warum zeigt mein Kompass in die falsche Richtung?</h3>
+						<p class="mt-2 leading-6">
+							Meist wegen magnetischer Störungen. Gehen Sie von Metallgegenständen weg,
+							kalibrieren Sie mit einer Acht-Bewegung und prüfen Sie, ob die Seite die
+							Berechtigung für Bewegungssensoren hat.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Speichern Sie meinen Standort?</h3>
+						<p class="mt-2 leading-6">
+							Nein. Koordinaten und Sensormesswerte werden in Ihrem Browser verarbeitet und
+							nicht an einen Server gesendet.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Kontakt</h2>
 				<p class="leading-7">
 					Fragen, Feedback oder Ideen? Wir lesen alles — erreichen Sie uns über die
 					<a href="/de/contact/" class="text-link underline decoration-link/30 hover:decoration-link">Kontaktseite</a>,

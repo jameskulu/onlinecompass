@@ -1,71 +1,136 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ContactGuide from '../../components/ContactGuide.astro';
 ---
 
 <Layout
 	title="お問い合わせ"
-	description="True Online Compassチームにお問い合わせ — フィードバック、バグ報告、提案。"
+	description="True Online Compassチームへのメールでのお問い合わせ — バグ報告、ご意見、機能リクエスト、プライバシーに関するご質問。"
 	path="/ja/contact/"
 >
 	<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
 		<p class="eyebrow">お問い合わせ</p>
 		<h1 class="mt-4 text-display-lg text-ink">お問い合わせ。</h1>
 		<p class="mt-4 text-body-lg text-body">
-			バグを見つけた、機能をリクエストしたい、またはフィードバックがある？すべて拝見しています。
+			バグを見つけた、機能をリクエストしたい、または各ツールへのご意見がある。直接メールで
+			お送りください。すべてのメッセージに目を通しています。
 		</p>
 
-		<form data-contact-form class="card-lg mt-10 p-6 md:p-8 space-y-5">
-			<div class="grid gap-5 sm:grid-cols-2">
-				<label class="block">
-					<span class="eyebrow block mb-1">お名前</span>
-					<input data-c-name class="field-input" type="text" autocomplete="name" placeholder="お名前" />
-				</label>
-				<label class="block">
-					<span class="eyebrow block mb-1">メールアドレス</span>
-					<input data-c-email class="field-input" type="email" autocomplete="email" placeholder="example@email.com" />
-				</label>
-			</div>
-			<label class="block">
-				<span class="eyebrow block mb-1">メッセージ</span>
-				<textarea
-					data-c-message
-					class="field-input h-36 resize-y py-2"
-					placeholder="ご意見やご要望をお聞かせください…"
-					required
-				></textarea>
-			</label>
-			<div class="flex items-center gap-3">
-				<button data-c-submit type="submit" class="btn-primary">メッセージを送信</button>
-				<p data-c-note class="text-xs text-mute"></p>
-			</div>
-		</form>
+		<div class="card-lg mt-10 p-6 md:p-8">
+			<p class="eyebrow mb-2">メール</p>
+			<a
+				href="mailto:hello@trueonlinecompass.com"
+				class="text-display-sm text-ink underline decoration-link/40 underline-offset-4 hover:decoration-link"
+			>
+				hello@trueonlinecompass.com
+			</a>
+			<p class="mt-3 text-sm text-body leading-6">
+				お問い合わせ窓口はメールのみです。フォーム、サポートポータル、作成が必要なアカウントは
+				ありません。
+			</p>
+			<p class="mt-5">
+				<a href="mailto:hello@trueonlinecompass.com" class="btn-primary">メールを送る</a>
+			</p>
+		</div>
 
-		<p class="mt-6 text-xs text-mute leading-5">
-			メールがお好きな場合は hello@trueonlinecompass.com にご連絡ください。ツールはすべてブラウザ上で完結しているため、センサーの問題を報告する際はデバイスとブラウザの情報をお知らせください。
-		</p>
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">問題を報告する</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				ツールが正しく動作しない場合は、以下の情報を添えた短い報告をいただけると、原因の再現が
+				早くなります。長い文章は不要で、正確な数行で十分です。
+			</p>
+			<ul class="mt-4 space-y-2 pl-5 list-disc text-sm text-body leading-6">
+				<li>使用していたツールとページのURL。</li>
+				<li>端末、オペレーティングシステム、ブラウザのバージョン。</li>
+				<li>期待した動作と、実際に起きたこと。</li>
+				<li>問題を再現する手順（分かる場合）。</li>
+				<li>見た目やレイアウトの問題については、スクリーンショットまたは画面録画。</li>
+			</ul>
+		</section>
 
-		<div class="card-soft mt-10 p-6">
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">ご意見・機能リクエスト</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				使用したツール、実現したいこと、どう改善されるとよいかを教えてください。一般的な評価
+				よりも具体的な例のほうが役立ちます。測定精度、プライバシー、またはツールが全く動かな
+				い問題の修正を優先します。
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">プライバシーとデータ</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				コンパス、GPS、水準器、スピードメーター、キブラ、太陽の計算はすべてブラウザ内で
+				ローカルに実行されます。アカウントは不要で、メールで位置情報を尋ねることもありません。
+				スクリーンショットを添付する場合は、共有したくない個人情報を削除してください。メールは
+				当社のメール提供事業者を通じて配信され、
+				<a href="/ja/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">プライバシーポリシー</a>
+				に従って取り扱われます。
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">対応について</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				通常、2営業日以内に返信します。True Online Compassは無料のプロジェクトのため、個別
+				サポートや機能リクエストの対応時期を保証することはできません。明確で再現可能な報告
+				から順に対応します。
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">よくある質問</h2>
+			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+				<div class="pt-6 first:pt-0">
+					<h3 class="font-semibold text-ink text-base">問い合わせにアカウントは必要ですか？</h3>
+					<p class="mt-2 text-body leading-6">
+						いいえ。任意のアドレスから hello@trueonlinecompass.com にメールしてください。
+						登録やサポートチケットは不要です。
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">位置履歴を復元してもらえますか？</h3>
+					<p class="mt-2 text-body leading-6">
+						いいえ。座標や移動データはブラウザ内で処理され、当社のサーバーには保存され
+						ないため、復元できるものはありません。
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">コンパスはナビゲーションに使える精度ですか？</h3>
+					<p class="mt-2 text-body leading-6">
+						各ツールは日常的な方向確認や屋外の計画を目的としています。スマートフォンの
+						コンパスは近くの金属や磁気干渉の影響を受けることがあります。必ずキャリブ
+						レーションを行い、安全に関わるナビゲーションでは公式の海図や地図を使用して
+						ください。
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">セキュリティやプライバシーの問題はどう報告すればよいですか？</h3>
+					<p class="mt-2 text-body leading-6">
+						件名に「セキュリティ」と記載し、問題を再現できる十分な詳細を添えてメールして
+						ください。実際の位置データやその他の機密性の高い個人情報は含めないでください。
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<ContactGuide />
+
+		<div class="card-soft mt-12 p-6">
 			<p class="text-sm font-medium text-ink mb-1">このオンラインコンパスについて</p>
 			<p class="text-sm leading-6">
-				True Online Compassは無料のブラウザベースツールキットです。真北と磁北を表示する<a href="/ja/" class="text-link underline decoration-link/30 hover:decoration-link">リアルタイムコンパス</a>、<a href="/ja/location/" class="text-link underline decoration-link/30 hover:decoration-link">GPS座標</a>、<a href="/ja/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">キブラファインダー</a>、<a href="/ja/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">方位計算機</a>、<a href="/ja/sun/" class="text-link underline decoration-link/30 hover:decoration-link">太陽位置計算機</a>を提供しています。すべてがローカルで実行 — 無料、プライベート、インストール不要。<a href="/ja/about/" class="text-link underline decoration-link/30 hover:decoration-link">詳細ページ</a>、<a href="/ja/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">プライバシーポリシー</a>、<a href="/ja/terms/" class="text-link underline decoration-link/30 hover:decoration-link">利用規約</a>をご覧ください。
+				True Online Compassは無料のブラウザベースツールキットです。真北と磁北を表示する
+				<a href="/ja/" class="text-link underline decoration-link/30 hover:decoration-link">リアルタイムコンパス</a>、
+				<a href="/ja/location/" class="text-link underline decoration-link/30 hover:decoration-link">GPS座標</a>、
+				<a href="/ja/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">キブラファインダー</a>、
+				<a href="/ja/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">方位計算機</a>、
+				<a href="/ja/sun/" class="text-link underline decoration-link/30 hover:decoration-link">太陽位置計算機</a>
+				を提供しています。すべてがローカルで実行 — 無料、プライベート、インストール不要。
+				<a href="/ja/about/" class="text-link underline decoration-link/30 hover:decoration-link">詳細ページ</a>、
+				<a href="/ja/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">プライバシーポリシー</a>、
+				<a href="/ja/terms/" class="text-link underline decoration-link/30 hover:decoration-link">利用規約</a>
+				をご覧ください。
 			</p>
 		</div>
 	</div>
 </Layout>
-
-<script>
-	const form = document.querySelector('[data-contact-form]');
-	const note = document.querySelector('[data-c-note]');
-	const submit = document.querySelector('[data-c-submit]');
-
-	form?.addEventListener('submit', (e) => {
-		e.preventDefault();
-		submit.disabled = true;
-		note.textContent = '送信中…';
-		// バックエンドなし — このフォームはエンドポイントが設定されるまでのプレースホルダーです。
-		setTimeout(() => {
-			submit.disabled = false;
-			note.textContent = 'このフォームはまだ接続されていません。メールで hello@trueonlinecompass.com にご連絡ください。';
-		}, 800);
-	});
-</script>

@@ -20,27 +20,206 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">dois modos visuais</p>
+				<p class="text-sm text-body leading-6">
+					Alterne sem esforço entre um nível circular de bolha para nivelar superfícies planas
+					em 360° e frascos tubulares de dois eixos para alinhar bordas verticais e trabalhos de
+					marcenaria.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">calibração de zero</p>
+				<p class="text-sm text-body leading-6">
+					Meça ângulos e declives relativos. Toque em «Definir zero» para calibrar contra
+					qualquer superfície de referência, bancada ou rampa e fazer medições diferenciais.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">sinais táteis e visuais</p>
+				<p class="text-sm text-body leading-6">
+					A bolha acende em verde-esmeralda e pulsa quando se alinha dentro de ±0,5° do nível
+					real, acompanhada de uma vibração tátil sutil.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">nível de bolha · inclinômetro</p>
+			<p class="eyebrow">engenharia e ciência dos sensores</p>
 			<h2 class="mt-3 text-display-lg text-ink">Como funcionam os níveis de bolha digitais e inclinômetros</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				O nível de bolha digital lê os sensores MEMS (acelerômetro de 3 eixos) do dispositivo móvel para determinar a orientação espacial em relação à gravidade terrestre.
+				Um <strong class="text-ink font-medium">nível de bolha digital</strong> (também chamado
+				de nível de mão eletrônico ou inclinômetro) é uma ferramenta de medição usada para
+				determinar se uma superfície está perfeitamente horizontal (nivelada) ou vertical (a
+				prumo). Enquanto os níveis tradicionais dependem de um frasco de vidro cheio de álcool
+				com uma bolha de ar flutuante, os inclinômetros modernos baseados na web aproveitam os
+				sensores MEMS embutidos no seu dispositivo móvel para calcular a orientação espacial com
+				precisão de décimos de grau.
+			</p>
+			<p class="mt-4 leading-7">
+				Ao abrir este nível de bolha online em um smartphone ou tablet, o navegador consulta o
+				acelerômetro de três eixos e o giroscópio internos por meio da API W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>.
+				Medindo o vetor de aceleração da gravidade terrestre
+				(<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>) em relação ao chassi do
+				dispositivo, nosso algoritmo calcula o deslocamento angular em tempo real em todos os
+				eixos do espaço.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Arfagem, rolagem e ângulo de inclinação composto</h3>
+			<p class="mt-3 leading-7">
+				A orientação no espaço tridimensional é descrita matematicamente pelos ângulos de Euler.
+				Em um inclinômetro digital, dois eixos de rotação principais determinam o nivelamento de
+				uma superfície:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Arfagem (Beta β):</strong> a inclinação de frente para trás
+					em torno do eixo lateral X do dispositivo. Levantar a borda superior do celular gera
+					uma arfagem positiva; abaixá-la, negativa.
+				</li>
+				<li>
+					<strong class="text-ink">Rolagem (Gamma γ):</strong> a inclinação de esquerda para a
+					direita em torno do eixo longitudinal Y. Inclinar o dispositivo para a direita produz
+					uma rolagem positiva.
+				</li>
+				<li>
+					<strong class="text-ink">Ângulo de inclinação composto (θ):</strong> a inclinação
+					tridimensional real em relação ao plano horizontal. Enquanto aplicativos simples
+					aproximam a inclinação somando arfagem e rolagem, esta ferramenta calcula o vetor 3D
+					exato com a fórmula trigonométrica esférica:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					Assim, as leituras permanecem matematicamente exatas independentemente de como o
+					celular está orientado sobre a mesa.
+				</li>
+				<li>
+					<strong class="text-ink">Inclinação em porcentagem:</strong> calculada como
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>. A porcentagem expressa a razão
+					entre desnível e distância horizontal, essencial em engenharia civil, rampas de
+					acessibilidade, escoamento de água e telhados.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Nível circular vs. nível tubular de dois eixos</h3>
+			<p class="mt-3 leading-7">
+				Dependendo da tarefa de bricolagem ou do ofício, uma representação visual diferente é
+				mais adequada:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Nível circular de bolha (modo superfície):</strong>
+				inspirado nos níveis circulares de precisão de tripés topográficos, pratos de toca-discos
+				e montagens de telescópio. Ao deitar o celular de costas, a bolha 2D se move nos 360
+				graus ao mesmo tempo. Os anéis concêntricos marcam desvios de 5°, 10° e 15°. Quando a
+				inclinação entra no círculo central (dentro de ±0,5°), todo o indicador se ajusta e
+				brilha em verde-esmeralda, confirmando planicidade real.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. Nível tubular de dois eixos (modo borda e prumo):</strong>
+				inspirado nos níveis de carpinteiro clássicos. Esta visualização mostra frascos
+				horizontais e verticais separados. É ideal para encostar a borda longa do celular em
+				molduras, prateleiras, montantes, azulejos ou portas e garantir alinhamento horizontal ou
+				vertical exato.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Como calibrar e definir uma referência zero relativa</h3>
+			<p class="mt-3 leading-7">
+				Smartphones modernos costumam ter um ressalto na câmera que impede que o aparelho fique
+				perfeitamente plano sobre uma superfície lisa. Para resolver isso, nossa ferramenta
+				inclui uma função <strong class="text-ink font-medium">Definir zero (calibração)</strong>:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Medições de declive relativas:</strong> se você vai instalar
+					um tubo de esgoto com 2 % de declive em relação a um piso de concreto existente,
+					coloque o celular no chão, toque em «Definir zero» e depois coloque-o sobre o tubo. O
+					nível mostrará o ângulo exato em relação ao piso de referência.
+				</li>
+				<li>
+					<strong class="text-ink">Calibração de planicidade real:</strong> para eliminar o viés
+					do ressalto da câmera sobre uma mesa plana, apoie o celular e observe a leitura.
+					Gire-o 180 graus no mesmo lugar. O ponto médio real fica exatamente entre as duas
+					leituras. Definir o zero sobre uma superfície plana conhecida garante precisão máxima
+					em todas as medições seguintes.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Usos práticos no dia a dia</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Reformas e bricolagem</h4>
+					<p class="leading-5">Pendure quadros, espelhos, TVs de parede e prateleiras no prumo sem precisar buscar um nível físico volumoso na garagem.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Nivelar motorhome e van</h4>
+					<p class="leading-5">Coloque o celular no chão ou na bancada do motorhome enquanto ajusta os calços, para dormir confortavelmente e manter a geladeira funcionando corretamente.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Calibrar toca-discos e áudio</h4>
+					<p class="leading-5">Nivele os pratos dos toca-discos para minimizar o desgaste da agulha, evitar distorções e manter a força de apoio equilibrada.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Instalação de eletrodomésticos</h4>
+					<p class="leading-5">Nivele máquinas de lavar, secadoras e lava-louças para evitar vibrações fortes do tambor, ruído e desgaste prematuro.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Perguntas frequentes</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Qual é a precisão do nível no celular?</h4>
-					<p class="mt-2 text-body leading-6">Acelerômetros modernos detectam variações de até 0,1 grau, oferecendo precisão comparável à de níveis de bolha físicos para carpintaria e bricolagem.</p>
+					<h4 class="font-semibold text-ink text-base">Qual é a precisão do nível de bolha do celular em comparação com um nível físico?</h4>
+					<p class="mt-2 text-body leading-6">
+						Acelerômetros MEMS de smartphones modernos detectam variações angulares de até
+						0,1 grau. Em testes controlados, um nível de bolha de celular corretamente
+						calibrado iguala ou supera a precisão de leitura visual de um nível torpedo padrão
+						de 25 cm. Para grandes vãos (como alinhar uma parede de 3 metros), uma régua-nível
+						longa ainda é recomendada para vencer irregularidades da superfície, mas para
+						tarefas do dia a dia o celular oferece precisão de laboratório.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Por que o iOS pede permissão de sensores?</h4>
-					<p class="mt-2 text-body leading-6">O Safari no iOS exige consentimento explícito do usuário para acessar dados de movimento. Nenhuma informação pessoal é coletada.</p>
+					<h4 class="font-semibold text-ink text-base">Por que o iOS pede permissão para os sensores de movimento?</h4>
+					<p class="mt-2 text-body leading-6">
+						A partir do iOS 13 e do Safari 13, a Apple exige consentimento explícito do
+						usuário antes que um site acesse os fluxos do acelerômetro e do giroscópio via
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>.
+						Ao tocar em «Ativar sensores de movimento», você concede permissão temporária para
+						esta sessão, sem armazenar nem transmitir dados pessoais.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Funciona sem internet (offline)?</h4>
-					<p class="mt-2 text-body leading-6">Sim! Como Progressive Web App (PWA), a ferramenta fica salva no cache do seu navegador e funciona normalmente sem conexão de rede.</p>
+					<h4 class="font-semibold text-ink text-base">O que fazer se meu celular tiver um ressalto na câmera?</h4>
+					<p class="mt-2 text-body leading-6">
+						Um ressalto na câmera pode causar uma inclinação em repouso de 1° a 3° quando o
+						celular é apoiado com a tela para cima. Você pode (1) colocar o celular com a tela
+						para baixo sobre um pano limpo ou uma capa, (2) usar a borda lateral longa e plana
+						no modo tubular, ou (3) usar a calibração «Definir zero» sobre uma superfície
+						nivelada conhecida para descontar o desvio da câmera.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Este nível de bolha online funciona offline?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sim! Nosso site é configurado como Progressive Web App (PWA). Assim que você visita
+						esta página ou a instala na tela inicial, o service worker armazena em cache local
+						o HTML, o CSS e a lógica matemática dos sensores, permitindo usar o nível em áreas
+						remotas, porões ou campings sem sinal de celular ou Wi-Fi.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Posso usar esta ferramenta em um computador de mesa?</h4>
+					<p class="mt-2 text-body leading-6">
+						Computadores de mesa e notebooks não têm acelerômetros 3D internos. Ao abrir a
+						ferramenta em um computador, ela detecta automaticamente a ausência de sensores e
+						exibe um painel de simulação interativo com controles deslizantes de arfagem e
+						rolagem, para testar cálculos de ângulo, fórmulas de declive e indicações visuais
+						de nivelamento.
+					</p>
 				</div>
 			</div>
 		</div>

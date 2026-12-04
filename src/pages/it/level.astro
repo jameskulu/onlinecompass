@@ -20,27 +20,208 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">due modalità visive</p>
+				<p class="text-sm text-body leading-6">
+					Passa senza sforzo da una livella circolare a bolla per livellare superfici piane a
+					360° a fiale tubolari a due assi per allineare bordi verticali e lavori di
+					falegnameria.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">calibrazione dello zero</p>
+				<p class="text-sm text-body leading-6">
+					Misura angoli e pendenze relative. Tocca «Imposta zero» per calibrare rispetto a
+					qualsiasi superficie di riferimento, piano di lavoro o rampa ed eseguire misurazioni
+					differenziali.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">segnali aptici e visivi</p>
+				<p class="text-sm text-body leading-6">
+					La bolla si illumina di verde smeraldo e pulsa quando è allineata entro ±0,5° dal
+					livello reale, accompagnata da una sottile vibrazione tattile.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">livella a bolla · inclinometro</p>
+			<p class="eyebrow">ingegneria e scienza dei sensori</p>
 			<h2 class="mt-3 text-display-lg text-ink">Come funzionano le livelle a bolla digitali e gli inclinometri</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Una livella a bolla digitale sfrutta i sensori accelerometrici MEMS integrati nel telefono per misurare l'inclinazione su 3 assi rispetto alla forza di gravità terrestre.
+				Una <strong class="text-ink font-medium">livella a bolla digitale</strong> (detta anche
+				livella elettronica o inclinometro) è uno strumento di misura progettato per stabilire se
+				una superficie è perfettamente orizzontale (a livello) o verticale (a piombo). Mentre le
+				livelle tradizionali si basano su una fiala di vetro riempita di alcol con una bolla d'aria
+				galleggiante, gli inclinometri moderni basati sul web sfruttano i sensori MEMS integrati
+				nel dispositivo mobile per calcolare l'orientamento spaziale con precisione al decimo di
+				grado.
+			</p>
+			<p class="mt-4 leading-7">
+				Quando apri questa livella a bolla online su uno smartphone o tablet, il browser interroga
+				l'accelerometro a tre assi e il giroscopio interni tramite l'API W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>.
+				Misurando il vettore di accelerazione della gravità terrestre
+				(<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>) rispetto allo chassis del
+				dispositivo, il nostro algoritmo calcola in tempo reale lo spostamento angolare su tutti
+				gli assi dello spazio.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Beccheggio, rollio e angolo di inclinazione composto</h3>
+			<p class="mt-3 leading-7">
+				L'orientamento nello spazio tridimensionale è descritto matematicamente dagli angoli di
+				Eulero. In un inclinometro digitale, due assi di rotazione principali determinano il
+				livellamento di una superficie:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Beccheggio (Beta β):</strong> l'inclinazione da davanti a
+					dietro attorno all'asse laterale X del dispositivo. Sollevando il bordo superiore del
+					telefono si ottiene un beccheggio positivo; abbassandolo, negativo.
+				</li>
+				<li>
+					<strong class="text-ink">Rollio (Gamma γ):</strong> l'inclinazione da sinistra a
+					destra attorno all'asse longitudinale Y. Inclinando il dispositivo verso destra si
+					produce un rollio positivo.
+				</li>
+				<li>
+					<strong class="text-ink">Angolo di inclinazione composto (θ):</strong> l'inclinazione
+					tridimensionale reale rispetto al piano orizzontale. Mentre le app più semplici
+					approssimano l'inclinazione sommando beccheggio e rollio, questo strumento calcola il
+					vettore 3D esatto con la formula trigonometrica sferica:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					Così le letture restano matematicamente esatte indipendentemente da come il telefono è
+					orientato sul tavolo.
+				</li>
+				<li>
+					<strong class="text-ink">Pendenza in percentuale:</strong> calcolata come
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>. La pendenza esprime il rapporto
+					tra dislivello e distanza orizzontale, essenziale in ingegneria civile, rampe
+					accessibili, scarichi fognari e coperture.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Livella circolare vs. livella tubolare a due assi</h3>
+			<p class="mt-3 leading-7">
+				A seconda del lavoro di bricolage o del mestiere, è preferibile una rappresentazione
+				visiva diversa:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Livella circolare a bolla (modalità superficie):</strong>
+				ispirata alle livelle circolari di precisione dei treppiedi topografici, dei giradischi e
+				delle montature dei telescopi. Appoggiando il telefono a faccia in giù sul dorso, la bolla
+				2D si muove contemporaneamente su tutti i 360 gradi. Gli anelli concentrici indicano
+				scostamenti di 5°, 10° e 15°. Quando l'inclinazione entra nel cerchio centrale (entro
+				±0,5°), l'intero indicatore si allinea e si illumina di verde smeraldo, confermando una
+				planarità reale.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. Livella tubolare a due assi (modalità bordo e piombo):</strong>
+				ispirata alle classiche livelle da falegname. Questa vista mostra fiale orizzontali e
+				verticali separate. È ideale per appoggiare il bordo lungo del telefono contro cornici,
+				scaffali, montanti, piastrelle o porte e garantire un allineamento orizzontale o verticale
+				esatto.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Come calibrare e impostare uno zero relativo</h3>
+			<p class="mt-3 leading-7">
+				Gli smartphone moderni hanno spesso uno spessore sporgente della fotocamera che impedisce
+				al dispositivo di appoggiarsi perfettamente piatto su una superficie liscia. Per ovviare a
+				questo, il nostro strumento include una funzione
+				<strong class="text-ink font-medium">«Imposta zero» (calibrazione)</strong>:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Misurazioni di pendenza relativa:</strong> se devi installare
+					un tubo di scarico con pendenza del 2 % rispetto a un pavimento in cemento esistente,
+					appoggia il telefono a terra, tocca «Imposta zero» e poi appoggialo sul tubo. La
+					livella mostrerà l'angolo esatto rispetto al pavimento di riferimento.
+				</li>
+				<li>
+					<strong class="text-ink">Calibrazione della planarità reale:</strong> per eliminare il
+					disallineamento dovuto alla sporgenza della fotocamera su un tavolo piano, appoggia il
+					telefono e osserva la lettura. Ruotalo di 180 gradi sul posto. Il punto medio reale si
+					trova esattamente tra le due letture. Impostare lo zero su una superficie piana nota
+					garantisce la massima precisione in tutte le misurazioni successive.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Usi pratici di tutti i giorni</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Fai da te e ristrutturazioni</h4>
+					<p class="leading-5">Appendi quadri, specchi, TV da parete e mensole perfettamente dritti, senza cercare una livella ingombrante in garage.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Livellare camper e van</h4>
+					<p class="leading-5">Appoggia il telefono sul pavimento o sul piano di lavoro del camper mentre regoli i cunei, per dormire comodo e far funzionare correttamente il frigorifero.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Calibrare giradischi e audio</h4>
+					<p class="leading-5">Livella i piatti dei giradischi per ridurre l'usura della puntina, evitare distorsioni e mantenere equilibrata la forza di lettura.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Installazione di elettrodomestici</h4>
+					<p class="leading-5">Livella lavatrici, asciugatrici e lavastoviglie per evitare forti vibrazioni del cestello, rumore e usura prematura.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Domande frequenti</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Quanto è precisa la livella su smartphone?</h4>
-					<p class="mt-2 text-body leading-6">I sensori degli smartphone moderni rilevano variazioni angolari fino a 0,1 gradi, garantendo massima accuratezza per lavori domestici e fai-da-te.</p>
+					<h4 class="font-semibold text-ink text-base">Quanto è precisa la livella dello smartphone rispetto a una livella fisica?</h4>
+					<p class="mt-2 text-body leading-6">
+						Gli accelerometri MEMS degli smartphone moderni rilevano variazioni angolari fino a
+						0,1 gradi. In test controllati, una livella da telefono correttamente calibrata
+						eguaglia o supera la precisione di lettura visiva di una livella torpedo standard
+						da 25 cm. Per grandi campate (come allineare una parete di 3 metri) resta
+						consigliabile una livella lunga per superare le irregolarità della superficie, ma
+						per i lavori quotidiani il telefono offre precisione da laboratorio.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Perché iOS richiede l'autorizzazione dei sensori?</h4>
-					<p class="mt-2 text-body leading-6">Apple Safari protegge la privacy richiedendo un consenso esplicito per l'accesso ai sensori di orientamento e movimento.</p>
+					<h4 class="font-semibold text-ink text-base">Perché iOS richiede l'autorizzazione dei sensori di movimento?</h4>
+					<p class="mt-2 text-body leading-6">
+						A partire da iOS 13 e Safari 13, Apple richiede il consenso esplicito dell'utente
+						prima che un sito acceda ai flussi dell'accelerometro e del giroscopio tramite
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>.
+						Toccando «Attiva sensori di movimento» concedi un'autorizzazione temporanea per
+						questa sessione, senza memorizzare né trasmettere dati personali.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Funziona offline senza connessione?</h4>
-					<p class="mt-2 text-body leading-6">Sì, grazie al supporto PWA l'applicazione viene memorizzata nella cache locale del browser e funziona anche in assenza di rete.</p>
+					<h4 class="font-semibold text-ink text-base">Cosa fare se il telefono ha la fotocamera sporgente?</h4>
+					<p class="mt-2 text-body leading-6">
+						Una fotocamera sporgente può causare un'inclinazione a riposo da 1° a 3° quando il
+						telefono è appoggiato con lo schermo verso l'alto. Puoi (1) appoggiare il telefono a
+						faccia in giù su un panno pulito o una custodia, (2) usare il bordo laterale lungo e
+						piatto in modalità tubolare, oppure (3) usare la calibrazione «Imposta zero» su una
+						superficie piana nota per sottrarre lo scostamento della fotocamera.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Questa livella a bolla online funziona offline?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sì! Il nostro sito è configurato come Progressive Web App (PWA). Appena visiti
+						questa pagina o la installi sulla schermata iniziale, il service worker memorizza
+						localmente HTML, CSS e la logica matematica dei sensori, così puoi usare la livella
+						in zone remote, cantine o campeggi senza rete mobile né Wi-Fi.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Posso usare questo strumento su un computer desktop?</h4>
+					<p class="mt-2 text-body leading-6">
+						I PC desktop e i notebook non hanno accelerometri 3D interni. All'apertura su un
+						computer, lo strumento rileva automaticamente l'assenza dei sensori e mostra un
+						pannello di simulazione interattivo con cursori di beccheggio e rollio, per testare
+						calcoli angolari, formule di pendenza e indicatori visivi di livellamento.
+					</p>
 				</div>
 			</div>
 		</div>

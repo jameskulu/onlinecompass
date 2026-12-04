@@ -20,27 +20,183 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">velocità reale sul suolo</p>
+				<p class="text-sm text-body leading-6">
+					Ignora l'usura dei pneumatici e la tolleranza del tachimetro del veicolo e calcola la
+					velocità cinematica reale tramite segnali satellitari GNSS ed effetto Doppler.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altimetro ad alta precisione</p>
+				<p class="text-sm text-body leading-6">
+					Misura l'elevazione attuale sul livello medio del mare secondo il modello geodetico di
+					riferimento WGS84, con margini di precisione verticale in tempo reale.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">contachilometri parziale integrato</p>
+				<p class="text-sm text-body leading-6">
+					Registra la distanza cumulata e la velocità media in movimento con filtri integrati
+					che eliminano la falsa deriva da fermo.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">tachimetro gps · altimetro</p>
+			<p class="eyebrow">cinematica satellitare e geodesia</p>
 			<h2 class="mt-3 text-display-lg text-ink">Come funzionano i tachimetri GPS e gli altimetri online</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Il tachimetro GPS calcola la velocità cinematica reale grazie all'effetto Doppler delle onde radio satellitari, evitando l'errore tipico dei contachilometri da cruscotto.
+				Un <strong class="text-ink font-medium">tachimetro GPS online</strong> è uno strumento
+				basato sul browser che calcola velocità ed elevazione geografica in tempo reale
+				comunicando direttamente con l'hardware GNSS (Global Navigation Satellite System)
+				integrato nel telefono, nel tablet o nel notebook con GPS. A differenza degli strumenti
+				meccanici del veicolo, che misurano i giri dell'albero di trasmissione, la velocità GPS
+				calcola la <strong class="text-ink font-medium">velocità reale sul suolo</strong> sulla
+				superficie terrestre.
+			</p>
+			<p class="mt-4 leading-7">
+				Quando attivi il tracciamento della posizione su questa pagina, il dispositivo richiama
+				l'API di geolocalizzazione HTML5 con
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>.
+				Il sistema operativo sottostante riceve i segnali radio da costellazioni come GPS (USA),
+				GLONASS (Russia), Galileo (Unione Europea) e BeiDou (Cina). Calcolando il tempo di volo
+				dei segnali che viaggiano alla velocità della luce da almeno quattro satelliti, il
+				ricevitore determina la posizione tridimensionale di latitudine, longitudine ed
+				elevazione.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Perché la velocità GPS differisce dal tachimetro dell'auto</h3>
+			<p class="mt-3 leading-7">
+				Gli automobilisti notano spesso che un tachimetro GPS segna da 3 a 8 km/h in meno rispetto
+				al tachimetro del cruscotto. Ci sono due ragioni tecniche principali:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Norme di calibrazione legali:</strong> la normativa
+					automobilistica internazionale (come il Regolamento UNECE 39 in Europa e le regole
+					FMVSS equivalenti in Nord America) impone per legge che i tachimetri
+					<em>non indichino mai una velocità inferiore a quella reale</em> e consente fino al
+					10 % + 4 km/h in più. Le case automobilistiche li tarano quindi volutamente un po'
+					più alti per evitare responsabilità da eccesso di velocità.
+				</li>
+				<li>
+					<strong class="text-ink">Usura e pressione dei pneumatici:</strong> i tachimetri
+					meccanici contano i giri della ruota. Pressione insufficiente, battistrada usurato o
+					cerchi aftermarket modificano la circonferenza di rotolamento del pneumatico e
+					introducono errori nel tachimetro e nel contachilometri. Le misurazioni GPS sono
+					immuni alle dimensioni della ruota e all'usura meccanica, perché calcolano la velocità
+					direttamente dallo spostamento spaziale.
+				</li>
+				<li>
+					<strong class="text-ink">Velocità per effetto Doppler:</strong> i chip GNSS moderni
+					determinano la velocità tramite lo spostamento di frequenza Doppler delle onde
+					portanti dei satelliti (<span class="font-mono text-xs">segnali L1 / L5</span>). Questo
+					fornisce aggiornamenti di velocità quasi istantanei, con una precisione tipica di
+					±0,1 m/s (0,36 km/h) con cielo sereno.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Altimetria GPS vs. altimetri barometrici</h3>
+			<p class="mt-3 leading-7">
+				Misurare l'altezza dal suolo è uno degli aspetti più complessi della navigazione
+				satellitare. Questo strumento riporta l'altitudine usando il
+				<strong class="text-ink font-medium">modello ellissoidale WGS84</strong>:
+			</p>
+			<p class="mt-4 leading-7">
+				Poiché la Terra è uno sferoide schiacciato (appiattito ai poli e rigonfio all'equatore) e
+				non una sfera perfetta, i ricevitori GPS calcolano l'elevazione rispetto a un ellissoide
+				di riferimento matematico. Mentre gli altimetri barometrici di aerei e orologi da trekking
+				deducono le variazioni di quota dalla pressione atmosferica — che fluttua costantemente
+				con i sistemi meteorologici e le perturbazioni —, l'elevazione GPS offre un'altitudine
+				geometrica assoluta che non va alla deriva quando la pressione barometrica scende.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Le unità di velocità spiegate: quando usarle</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/h (chilometri orari)</h4>
+					<p class="leading-5">Lo standard internazionale per la circolazione stradale in Europa, Asia, America Latina, Australia e Africa. Ideale per auto, bici e treno.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (miglia orarie)</h4>
+					<p class="leading-5">L'unità automobilistica standard negli Stati Uniti, nel Regno Unito e in alcuni territori. 1 mph equivale a circa 1,60934 km/h.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">nodi (miglia nautiche orarie)</h4>
+					<p class="leading-5">Lo standard universale in marina e aviazione. Un nodo equivale esattamente a un miglio nautico (1.852 metri) orari, cioè un minuto di latitudine su una carta nautica.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s (metri al secondo)</h4>
+					<p class="leading-5">L'unità fondamentale del SI per fisica, balistica, meteorologia (velocità del vento) e atletica (rilevamento della velocità negli sprint).</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Contachilometri parziale e filtro anti-vibrazione da fermo</h3>
+			<p class="mt-3 leading-7">
+				Quando un telefono resta fermo su un tavolo, lievi variazioni atmosferiche e riflessioni
+				multiple dei segnali satellitari possono far oscillare le coordinate GPS rilevate di 2-5
+				metri. Senza filtraggio, questo rumore accumulerebbe falsamente distanza sul
+				contachilometri parziale mentre sei fermo al semaforo.
+			</p>
+			<p class="mt-4 leading-7">
+				Il nostro algoritmo del contachilometri integra un
+				<strong class="text-ink font-medium">filtro cinematico anti-vibrazione</strong>: le
+				posizioni consecutive vengono sommate alla distanza cumulata solo se la velocità supera
+				0,3 m/s (circa 1 km/h) e lo spostamento supera la soglia di precisione orizzontale. Così
+				distanza, velocità di punta e velocità media rispecchiano fedelmente il movimento reale.
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">Domande frequenti</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Perché il tachimetro dell'auto segna più del GPS?</h4>
-					<p class="mt-2 text-body leading-6">Le normative europee UNECE vietano che i tachimetri delle auto indichino velocità inferiori al reale, per cui le case automobilistiche li tarano con un margine prudenziale del 2-5%.</p>
+					<h4 class="font-semibold text-ink text-base">Quanto è preciso questo tachimetro GPS nel browser?</h4>
+					<p class="mt-2 text-body leading-6">
+						Con cielo aperto e un buon aggancio satellitare (margine di precisione &lt; 5
+						metri), questo tachimetro web è in genere preciso entro ±0,3 km/h. In auto, in barca
+						o in bicicletta all'aperto offre una precisione equivalente a quella dei navigatori
+						GPS portatili dedicati.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Funziona in galleria o al chiuso?</h4>
-					<p class="mt-2 text-body leading-6">I segnali GPS necessitano di una visuale libera verso il cielo e non attraversano gallerie o strutture pesanti in cemento armato.</p>
+					<h4 class="font-semibold text-ink text-base">Perché il tachimetro non funziona al chiuso o in galleria?</h4>
+					<p class="mt-2 text-body leading-6">
+						I satelliti GPS orbitano a circa 20.200 km di altezza e trasmettono segnali radio di
+						bassa potenza che non attraversano tetti spessi in cemento, gallerie profonde o
+						strutture metalliche. Per letture affidabili, il dispositivo deve avere la linea di
+						vista libera verso il cielo, ad esempio vicino al parabrezza o all'aperto.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">I miei dati di posizione sono privati?</h4>
-					<p class="mt-2 text-body leading-6">Assolutamente sì. Tutti i calcoli avvengono esclusivamente nel browser senza memorizzazione o trasmissione di coordinate a server esterni.</p>
+					<h4 class="font-semibold text-ink text-base">Questo tachimetro consuma molta batteria?</h4>
+					<p class="mt-2 text-body leading-6">
+						Usare il ricevitore GNSS in modalità alta precisione continua consuma più energia
+						della normale navigazione web. Per lunghi viaggi in auto, traversate in barca o
+						uscite in bicicletta è consigliabile tenere il telefono collegato a un caricatore o
+						a una power bank.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">I miei dati di posizione sono privati e sicuri?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sì, al 100 %. Tutta l'elaborazione delle coordinate, i calcoli di velocità e la
+						somma del contachilometri avvengono interamente lato client, nel tuo browser. Non
+						trasmettiamo, memorizziamo né registriamo mai le tue coordinate o la cronologia dei
+						viaggi su server remoti o di terze parti.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Posso usare questo strumento offline come PWA?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sì! Il nostro sito funziona offline come Progressive Web App (PWA) installabile.
+						Una volta installata sulla schermata iniziale, l'applicazione si carica dalla cache
+						locale e il posizionamento satellitare funziona senza dati mobili né Wi-Fi, il che
+						la rende ideale per la navigazione in mare aperto o per la mountain bike fuori rete.
+					</p>
 				</div>
 			</div>
 		</div>

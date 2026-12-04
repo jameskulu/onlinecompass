@@ -14,8 +14,8 @@ import OtherSites from '../components/OtherSites.astro';
 		<h1 class="mt-4 text-display-lg text-ink">The compass the internet deserves.</h1>
 		<p class="mt-4 text-body-lg text-body">
 			We build free, browser-based tools that respect your privacy. True Online Compass is a
-			fast, True Online Compass that runs entirely on your device — nothing to install,
-			nothing to track.
+			fast online compass that runs entirely on your device — nothing to install, nothing to
+			track, and no account to create.
 		</p>
 
 		<div class="mt-10 space-y-8 text-body">
@@ -58,6 +58,48 @@ import OtherSites from '../components/OtherSites.astro';
 			</section>
 
 			<section>
+				<h2 class="text-display-sm text-ink mb-3">How the compass works</h2>
+				<p class="leading-7">
+					The compass reads the magnetometer and orientation sensors your phone already has.
+					The browser exposes those readings through the Device Orientation API, so there is no
+					app or plugin to install. The dial updates as you turn, and a smoothing filter keeps
+					the needle steady when the phone is held still.
+				</p>
+				<p class="mt-3 leading-7">
+					Magnetic north is not the same as true north. The difference — magnetic declination —
+					depends on where you are and drifts slowly over time. We calculate it from the World
+					Magnetic Model so the bearing you read is referenced to true north, the same reference
+					used by maps and GPS.
+				</p>
+				<p class="mt-3 leading-7">
+					If the heading looks wrong, move away from metal, magnets, speakers, and laptop
+					chargers, then calibrate by rotating the phone through a figure-eight a few times.
+					Sensor quality varies between devices; the page shows the accuracy reported by the
+					browser so you know when to trust the reading.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Accuracy and limits</h2>
+				<ul class="list-disc space-y-2 pl-5 leading-7">
+					<li>Phone magnetometers usually resolve heading to within a few degrees, but nearby metal and magnetic fields can distort the result.</li>
+					<li>GPS coordinates are typically accurate to a few metres outdoors; indoors the fix may be delayed or unavailable.</li>
+					<li>Qibla and bearing values use great-circle geometry and are only as precise as the coordinates you enter.</li>
+					<li>For safety-critical navigation — hiking, sailing, aviation — carry a proper compass, chart, or map. These tools are for everyday orientation and planning.</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Who it is for</h2>
+				<p class="leading-7">
+					Travellers checking which way a hotel faces, hikers orienting a map, students learning
+					about bearings and declination, and anyone who needs a quick Qibla direction or sun
+					position without installing an app. Every tool works in the browser, on any modern
+					phone or laptop, in thirteen languages.
+				</p>
+			</section>
+
+			<section>
 				<h2 class="text-display-sm text-ink mb-3">Our toolkit</h2>
 				<ul class="list-disc space-y-2 pl-5 leading-7">
 					<li>
@@ -75,7 +117,54 @@ import OtherSites from '../components/OtherSites.astro';
 					<li>
 						<a href="/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Sun position</a> — azimuth, elevation, sunrise, and sunset
 					</li>
+					<li>
+						<a href="/sun-moon/" class="text-link underline decoration-link/30 hover:decoration-link">Sun &amp; moon times</a> — daylight, twilight, and lunar cycles
+					</li>
+					<li>
+						<a href="/moon/" class="text-link underline decoration-link/30 hover:decoration-link">Moon phase</a> — current phase, illumination, and next full moon
+					</li>
+					<li>
+						<a href="/level/" class="text-link underline decoration-link/30 hover:decoration-link">Bubble level</a> — check how level a surface is
+					</li>
+					<li>
+						<a href="/speedometer/" class="text-link underline decoration-link/30 hover:decoration-link">Speedometer</a> — GPS speed in km/h, mph, and knots
+					</li>
 				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Frequently asked questions</h2>
+				<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+					<div class="pt-6 first:pt-0">
+						<h3 class="font-semibold text-ink text-base">Is True Online Compass really free?</h3>
+						<p class="mt-2 leading-6">
+							Yes. Every tool is free, with no paywall, account, or premium tier. The project
+							is supported by the sites listed below, not by selling your data.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Does it work offline?</h3>
+						<p class="mt-2 leading-6">
+							Once the page has loaded, the compass, level, and most calculations keep working
+							without a connection. Features that need a network request may not be available.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Why does my compass point the wrong way?</h3>
+						<p class="mt-2 leading-6">
+							Usually magnetic interference. Move away from metal objects, calibrate with a
+							figure-eight motion, and check that the page has permission to use motion
+							sensors.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">Do you store my location?</h3>
+						<p class="mt-2 leading-6">
+							No. Coordinates and sensor readings are processed in your browser and are not
+							sent to a server.
+						</p>
+					</div>
+				</div>
 			</section>
 
 			<section>

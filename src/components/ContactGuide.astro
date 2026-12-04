@@ -1,0 +1,24 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+import { contactGuide } from '../i18n/contact-guide';
+
+const lang = getLangFromUrl(Astro.url);
+const g = contactGuide[lang];
+---
+
+<section class="mt-12 border-t border-hairline pt-10">
+	<p class="eyebrow">{g.eyebrow}</p>
+
+	<h2 class="mt-3 text-display-sm text-ink">{g.helpTitle}</h2>
+	<ul class="mt-4 space-y-2 pl-5 list-disc text-sm text-body leading-6">
+		{g.help.map((item) => <li>{item}</li>)}
+	</ul>
+
+	<h2 class="mt-10 text-display-sm text-ink">{g.cannotTitle}</h2>
+	<ul class="mt-4 space-y-2 pl-5 list-disc text-sm text-body leading-6">
+		{g.cannot.map((item) => <li>{item}</li>)}
+	</ul>
+
+	<h2 class="mt-10 text-display-sm text-ink">{g.languagesTitle}</h2>
+	<p class="mt-3 text-sm text-body leading-6">{g.languages}</p>
+</section>

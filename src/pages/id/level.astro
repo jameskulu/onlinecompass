@@ -20,27 +20,205 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">dua mode tampilan</p>
+				<p class="text-sm text-body leading-6">
+					Beralih dengan mudah antara waterpass gelembung bundar untuk meratakan permukaan
+					bidang 360° dan vial tabung dua sumbu untuk menyelaraskan tepi vertikal serta
+					pekerjaan pertukangan.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">kalibrasi titik nol</p>
+				<p class="text-sm text-body leading-6">
+					Ukur sudut dan kemiringan relatif. Ketuk "Setel Nol" untuk mengalibrasi terhadap
+					permukaan acuan, meja kerja, atau tanjakan mana pun dan lakukan pengukuran
+					diferensial.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">sinyal haptik &amp; visual</p>
+				<p class="text-sm text-body leading-6">
+					Gelembung menyala hijau zamrud dan berdenyut saat selaras dalam ±0,5° dari
+					kedataran sejati, disertai getaran taktil halus.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">waterpass · inclinometer</p>
-			<h2 class="mt-3 text-display-lg text-ink">Cara Kerja Waterpass Digital dan Inclinometer</h2>
+			<p class="eyebrow">rekayasa &amp; ilmu sensor</p>
+			<h2 class="mt-3 text-display-lg text-ink">Cara kerja waterpass digital dan inclinometer</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Waterpass digital memanfaatkan akselerometer MEMS ponsel cerdas untuk mengukur vektor gravitasi bumi dan menentukan kemiringan permukaan dengan ketelitian tinggi.
+				<strong class="text-ink font-medium">Waterpass digital</strong> (juga disebut spirit
+				level elektronik atau inclinometer) adalah alat ukur untuk menentukan apakah suatu
+				permukaan benar-benar horizontal (datar) atau vertikal (tegak lurus). Jika waterpass
+				tradisional bergantung pada vial kaca berisi alkohol dengan gelembung udara yang
+				mengambang, inclinometer modern berbasis web memanfaatkan sensor MEMS yang tertanam
+				di perangkat seluler Anda untuk menghitung orientasi ruang dengan akurasi sepersepuluh
+				derajat.
+			</p>
+			<p class="mt-4 leading-7">
+				Saat Anda membuka waterpass online ini di ponsel atau tablet, browser akan meminta
+				akses ke akselerometer tiga sumbu dan giroskop internal melalui API W3C
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">DeviceOrientationEvent</code>.
+				Dengan mengukur vektor percepatan gravitasi bumi
+				(<span class="font-mono text-sm">1g ≈ 9,80665 m/s²</span>) relatif terhadap bodi
+				perangkat, algoritme kami menghitung perpindahan sudut secara real-time di seluruh
+				sumbu ruang.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Pitch, roll, dan sudut kemiringan gabungan</h3>
+			<p class="mt-3 leading-7">
+				Orientasi dalam ruang tiga dimensi dijelaskan secara matematis oleh sudut Euler. Pada
+				inclinometer digital, dua sumbu rotasi utama menentukan kedataran suatu permukaan:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Pitch (Beta β):</strong> kemiringan depan-belakang
+					di sekitar sumbu lateral X perangkat. Mengangkat tepi atas ponsel menghasilkan
+					pitch positif; menurunkannya menghasilkan pitch negatif.
+				</li>
+				<li>
+					<strong class="text-ink">Roll (Gamma γ):</strong> kemiringan kiri-kanan di
+					sekitar sumbu longitudinal Y. Memiringkan perangkat ke kanan menghasilkan roll
+					positif.
+				</li>
+				<li>
+					<strong class="text-ink">Sudut kemiringan gabungan (θ):</strong> kemiringan
+					tiga dimensi sebenarnya relatif terhadap bidang horizontal. Aplikasi sederhana
+					mendekati kemiringan dengan menjumlahkan pitch dan roll, tetapi alat ini
+					menghitung vektor kemiringan 3D yang tepat dengan rumus trigonometri bola:
+					<div class="my-3 p-3 rounded-lg bg-canvas-soft border border-hairline font-mono text-xs text-ink overflow-x-auto text-center">
+						θ = arccos( clamp( cos(β) × cos(γ), -1, 1 ) ) × (180 / π)
+					</div>
+					Dengan begitu pembacaan tetap akurat secara matematis apa pun orientasi ponsel
+					di atas meja.
+				</li>
+				<li>
+					<strong class="text-ink">Kemiringan dalam persen:</strong> dihitung sebagai
+					<span class="font-mono text-xs">tan(θ) × 100 %</span>. Persentase menyatakan
+					rasio tinggi terhadap jarak horizontal, penting dalam teknik sipil, ramp
+					aksesibilitas, saluran pembuangan, dan kemiringan atap.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Waterpass bundar vs. waterpass tabung dua sumbu</h3>
+			<p class="mt-3 leading-7">
+				Tergantung tugas DIY atau keahlian, representasi visual yang berbeda lebih sesuai:
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">1. Waterpass bundar (mode permukaan):</strong>
+				terinspirasi dari waterpass bundar presisi pada tripod survei, pemutar piringan, dan
+				dudukan teleskop. Saat ponsel diletakkan telungkup di punggungnya, gelembung 2D
+				bergerak ke semua arah 360 derajat sekaligus. Cincin konsentris menandai simpangan
+				5°, 10°, dan 15°. Saat kemiringan masuk ke lingkaran tengah (dalam ±0,5°), seluruh
+				pengukur terkunci dan menyala hijau zamrud, menegaskan kedataran sejati.
+			</p>
+			<p class="mt-4 leading-7">
+				<strong class="text-ink font-medium">2. Waterpass tabung dua sumbu (mode tepi &amp; tegak lurus):</strong>
+				terinspirasi dari waterpass tukang kayu klasik. Tampilan ini menunjukkan vial
+				horizontal dan vertikal terpisah. Ideal untuk menempelkan tepi panjang ponsel pada
+				rangka foto, rak, tiang, ubin, atau pintu guna memastikan penyelarasan horizontal
+				atau vertikal yang tepat.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Cara mengalibrasi dan menyetel garis nol relatif</h3>
+			<p class="mt-3 leading-7">
+				Ponsel modern sering memiliki tonjolan kamera yang mencegah perangkat duduk rata
+				sempurna di permukaan licin. Untuk mengatasinya, alat kami menyertakan fungsi
+				<strong class="text-ink font-medium">"Setel Nol" (kalibrasi)</strong>:
+			</p>
+			<ol class="mt-4 space-y-3 pl-5 list-decimal text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Pengukuran kemiringan relatif:</strong> jika Anda akan
+					memasang pipa pembuangan dengan kemiringan 2% relatif terhadap lantai beton yang
+					ada, letakkan ponsel di lantai, ketuk "Setel Nol", lalu letakkan di atas pipa.
+					Waterpass akan menampilkan sudut tepat relatif terhadap lantai acuan Anda.
+				</li>
+				<li>
+					<strong class="text-ink">Kalibrasi kedataran sejati:</strong> untuk menghilangkan
+					bias tonjolan kamera di atas meja datar, letakkan ponsel dan amati
+					pembacaannya. Putar 180 derajat di tempat. Titik tengah sebenarnya berada tepat
+					di antara kedua pembacaan. Menyetel nol pada permukaan datar yang diketahui
+					menjamin akurasi maksimum pada semua pengukuran berikutnya.
+				</li>
+			</ol>
+
+			<h3 class="mt-10 text-display-sm text-ink">Kegunaan praktis sehari-hari</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">DIY dan renovasi</h4>
+					<p class="leading-5">Gantung lukisan, cermin, TV dinding, dan rak dengan lurus tanpa perlu mengambil waterpass besar dari garasi.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Meratakan motorhome dan van</h4>
+					<p class="leading-5">Letakkan ponsel di lantai atau meja motorhome saat menyesuaikan blok perataan, agar tidur nyaman dan kulkas bekerja dengan benar.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Kalibrasi pemutar piringan dan audio</h4>
+					<p class="leading-5">Ratakan piringan pemutar rekaman untuk meminimalkan keausan jarum, menghindari distorsi, dan menjaga keseimbangan gaya tracking.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Pemasangan peralatan rumah tangga</h4>
+					<p class="leading-5">Ratakan mesin cuci, pengering, dan mesin pencuci piring untuk menghindari getaran drum yang kuat, kebisingan, dan keausan dini.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-14 text-display-sm text-ink">Pertanyaan yang sering diajukan</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Seberapa akurat waterpass ponsel?</h4>
-					<p class="mt-2 text-body leading-6">Akselerometer ponsel pintar modern mampu mendeteksi perubahan sudut hingga 0,1 derajat, sangat akurat untuk kebutuhan pertukangan dan perbaikan rumah.</p>
+					<h4 class="font-semibold text-ink text-base">Seberapa akurat waterpass ponsel dibandingkan waterpass fisik?</h4>
+					<p class="mt-2 text-body leading-6">
+						Akselerometer MEMS pada ponsel modern dapat mendeteksi perubahan sudut hingga
+						0,1 derajat. Dalam pengujian terkontrol, waterpass ponsel yang dikalibrasi
+						dengan benar menyamai atau melampaui akurasi pembacaan waterpass torpedo
+						standar 25 cm. Untuk bentang panjang (seperti menyelaraskan dinding 3 meter),
+						waterpass panjang tetap disarankan untuk melewati ketidakrataan permukaan,
+						tetapi untuk tugas sehari-hari ponsel Anda memberikan akurasi laboratorium.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Mengapa iOS meminta izin sensor?</h4>
-					<p class="mt-2 text-body leading-6">Safari iOS mewajibkan izin pengguna untuk mengakses data orientasi dan gerakan demi privasi. Tidak ada data pribadi yang disimpan.</p>
+					<h4 class="font-semibold text-ink text-base">Mengapa iOS meminta izin sensor gerak?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sejak iOS 13 dan Safari 13, Apple mewajibkan persetujuan eksplisit pengguna
+						sebelum situs web mengakses aliran akselerometer dan giroskop melalui
+						<code class="font-mono text-xs bg-canvas-soft px-1 rounded">DeviceOrientationEvent.requestPermission()</code>.
+						Dengan mengetuk "Aktifkan sensor gerak", Anda memberikan izin sementara untuk
+						sesi ini tanpa menyimpan atau mengirimkan data pribadi.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Apakah bisa digunakan offline?</h4>
-					<p class="mt-2 text-body leading-6">Ya! Dengan teknologi PWA, halaman ini tersimpan di memori peramban dan dapat digunakan di luar ruangan tanpa jaringan internet.</p>
+					<h4 class="font-semibold text-ink text-base">Apa yang harus saya lakukan jika ponsel memiliki tonjolan kamera?</h4>
+					<p class="mt-2 text-body leading-6">
+						Tonjolan kamera dapat menyebabkan kemiringan diam 1° hingga 3° saat ponsel
+						diletakkan menghadap ke atas. Anda dapat (1) meletakkan ponsel menghadap ke
+						bawah di atas kain bersih atau casing, (2) menggunakan tepi samping panjang
+						yang datar dalam mode tabung, atau (3) menggunakan kalibrasi "Setel Nol" pada
+						permukaan datar yang diketahui untuk mengurangi offset kamera.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Apakah waterpass online ini berfungsi offline?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ya! Situs kami dikonfigurasi sebagai Progressive Web App (PWA). Begitu Anda
+						mengunjungi halaman ini atau memasangnya di layar utama, service worker
+						menyimpan HTML, CSS, dan logika matematika sensor secara lokal, sehingga Anda
+						dapat menggunakan waterpass di daerah terpencil, ruang bawah tanah, atau
+						tempat berkemah tanpa sinyal seluler atau Wi-Fi.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Bisakah saya menggunakan alat ini di komputer desktop?</h4>
+					<p class="mt-2 text-body leading-6">
+						PC desktop dan laptop tidak memiliki akselerometer gerak 3D internal. Saat
+						dibuka di komputer, alat ini otomatis mendeteksi tidak adanya sensor dan
+						menampilkan panel simulasi interaktif dengan penggeser pitch dan roll, untuk
+						menguji perhitungan sudut, rumus kemiringan, dan indikator perataan visual.
+					</p>
 				</div>
 			</div>
 		</div>

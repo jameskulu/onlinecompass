@@ -10,6 +10,7 @@ interface Props {
 	description: string;
 	path: string;
 	keywords?: string;
+	noindex?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
 	description = "A free, privacy-first online compass. Real-time device heading, true vs magnetic north, GPS coordinates, Qibla direction, bearing calculator, and sun position.",
 	path = "/",
 	keywords = "",
+	noindex = false,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -86,6 +88,12 @@ const ogLocaleMap: Record<string, string> = {
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta
+			name="robots"
+			content={noindex
+				? "noindex, follow"
+				: "index, follow, max-image-preview:large, max-snippet:-1"}
+		/>
 		{keywords && <meta name="keywords" content={keywords} />}
 		<meta
 			name="theme-color"

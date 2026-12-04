@@ -13,26 +13,27 @@ import OtherSites from '../../components/OtherSites.astro';
 		<p class="eyebrow">sobre nosotros</p>
 		<h1 class="mt-4 text-display-lg text-ink">La brújula que internet merece.</h1>
 		<p class="mt-4 text-body-lg text-body">
-			Creamos herramientas gratuitas basadas en navegador que respetan tu privacidad. True Online
-			Compass es una brújula rápida que se ejecuta totalmente en tu dispositivo — nada que instalar,
-			nada que rastrear.
+			Creamos herramientas gratuitas basadas en el navegador que respetan tu privacidad. True
+			Online Compass es una brújula online rápida que se ejecuta por completo en tu dispositivo:
+			nada que instalar, nada que rastrear y ninguna cuenta que crear.
 		</p>
 
 		<div class="mt-10 space-y-8 text-body">
 			<section>
 				<h2 class="text-display-sm text-ink mb-3">Por qué la creamos</h2>
 				<p class="leading-7">
-					La mayoría de los sitios de "brújula en línea" están llenos de anuncios, exigen descargar
-					aplicaciones o envían tu ubicación a un servidor antes de mostrarte algo. Queríamos una
-					herramienta de brújula en línea gratuita que sea genuinamente útil: un dial de 360° en
-					vivo alimentado por los sensores reales de tu teléfono, corregido contra el Modelo
-					Magnético Mundial, con todo calculado localmente en el navegador.
+					La mayoría de los sitios de «brújula online» están llenos de anuncios, exigen
+					descargar una aplicación o envían tu ubicación a un servidor antes de mostrarte nada.
+					Queríamos una herramienta de brújula online gratuita que fuera realmente útil: un
+					dial de 360° en vivo impulsado por los sensores reales de tu teléfono, corregido con
+					el Modelo Magnético Mundial y con todos los cálculos hechos localmente en el
+					navegador.
 				</p>
 				<p class="mt-3 leading-7">
-					Así que creamos una — una sola página que convierte tu teléfono en una brújula de
-					precisión en segundos, más las herramientas que los viajeros, estudiantes y constructores
-					realmente necesitan: coordenadas GPS, un buscador de Qibla, una calculadora de rumbo y
-					la posición del sol.
+					Así que creamos una: una sola página que convierte tu teléfono en una brújula de
+					precisión en segundos, además de las herramientas que de verdad necesitan viajeros,
+					estudiantes y profesionales: coordenadas GPS, localizador de qibla, calculadora de
+					rumbo y posición del sol.
 				</p>
 			</section>
 
@@ -41,50 +42,142 @@ import OtherSites from '../../components/OtherSites.astro';
 				<div class="grid gap-4 sm:grid-cols-2">
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">Privacidad por defecto</p>
-						<p class="text-sm leading-6">Sin cuentas, sin rastreadores, sin análisis, sin servidor. Tu ubicación nunca abandona tu dispositivo.</p>
+						<p class="text-sm leading-6">Sin cuentas, sin rastreadores, sin analítica y sin servidor. Tu ubicación nunca sale de tu dispositivo.</p>
 					</div>
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">La precisión importa</p>
-						<p class="text-sm leading-6">Norte verdadero corregido por declinación magnética, rumbo compensado por inclinación y retroalimentación de precisión en vivo.</p>
+						<p class="text-sm leading-6">Norte verdadero corregido por declinación magnética, rumbo compensado por inclinación y precisión en vivo.</p>
 					</div>
 					<div class="card-soft p-5">
-						<p class="text-sm font-medium text-ink mb-1">Gratuita para siempre</p>
-						<p class="text-sm leading-6">Sin muros de pago, sin niveles premium. Cada herramienta es gratuita y siempre lo será.</p>
+						<p class="text-sm font-medium text-ink mb-1">Gratis para siempre</p>
+						<p class="text-sm leading-6">Sin muros de pago ni niveles premium. Todas las herramientas son gratuitas y siempre lo serán.</p>
 					</div>
 					<div class="card-soft p-5">
 						<p class="text-sm font-medium text-ink mb-1">Funciona en todas partes</p>
-						<p class="text-sm leading-6">Chrome, Safari y Firefox en iOS y Android — en tu navegador, en cualquier teléfono moderno.</p>
+						<p class="text-sm leading-6">Chrome, Safari y Firefox en iOS y Android: en tu navegador, en cualquier teléfono moderno.</p>
 					</div>
 				</div>
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Nuestro conjunto de herramientas</h2>
+				<h2 class="text-display-sm text-ink mb-3">Cómo funciona la brújula</h2>
+				<p class="leading-7">
+					La brújula lee el magnetómetro y los sensores de orientación que ya tiene tu teléfono.
+					El navegador expone esas lecturas mediante la API Device Orientation, así que no hay
+					que instalar ninguna aplicación ni complemento. El dial se actualiza al girar y un
+					filtro de suavizado mantiene la aguja estable cuando el teléfono está quieto.
+				</p>
+				<p class="mt-3 leading-7">
+					El norte magnético no es el norte verdadero. La diferencia —la declinación magnética—
+					depende de dónde estés y cambia lentamente con el tiempo. La calculamos a partir del
+					Modelo Magnético Mundial para que el rumbo que leas esté referido al norte verdadero,
+					la misma referencia que usan los mapas y el GPS.
+				</p>
+				<p class="mt-3 leading-7">
+					Si la dirección parece incorrecta, aléjate de metales, imanes, altavoces y cargadores
+					de portátil, y después calibra girando el teléfono en forma de ocho varias veces. La
+					calidad del sensor varía entre dispositivos; la página muestra la precisión que
+					informa el navegador para que sepas cuándo confiar en la lectura.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Precisión y límites</h2>
+				<ul class="list-disc space-y-2 pl-5 leading-7">
+					<li>Los magnetómetros de los teléfonos suelen resolver la dirección con un margen de pocos grados, pero el metal y los campos magnéticos cercanos pueden distorsionar el resultado.</li>
+					<li>Las coordenadas GPS suelen ser precisas a pocos metros al aire libre; en interiores la señal puede tardar o no estar disponible.</li>
+					<li>Los valores de qibla y rumbo usan geometría de círculo máximo y son tan precisos como las coordenadas que introduzcas.</li>
+					<li>Para navegación crítica para la seguridad —senderismo, navegación marítima, aviación— lleva una brújula, carta o mapa adecuados. Estas herramientas son para orientación y planificación cotidianas.</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Para quién es</h2>
+				<p class="leading-7">
+					Para viajeros que comprueban hacia dónde da el hotel, excursionistas que orientan un
+					mapa, estudiantes que aprenden sobre rumbos y declinación, y cualquiera que necesite
+					una dirección de qibla o la posición del sol sin instalar una aplicación. Todas las
+					herramientas funcionan en el navegador, en cualquier teléfono o portátil moderno, en
+					trece idiomas.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Nuestras herramientas</h2>
 				<ul class="list-disc space-y-2 pl-5 leading-7">
 					<li>
-						<a href="/es/" class="text-link underline decoration-link/30 hover:decoration-link">Brújula en línea</a> — rumbo en vivo con norte verdadero y magnético
+						<a href="/es/" class="text-link underline decoration-link/30 hover:decoration-link">Brújula online</a> — rumbo en vivo con norte verdadero y magnético
 					</li>
 					<li>
 						<a href="/es/location/" class="text-link underline decoration-link/30 hover:decoration-link">Ubicación GPS</a> — coordenadas en decimal y DMS
 					</li>
 					<li>
-						<a href="/es/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Buscador de Qibla</a> — dirección a la Kaaba desde tu ubicación
+						<a href="/es/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Localizador de qibla</a> — dirección a la Kaaba desde tu ubicación
 					</li>
 					<li>
 						<a href="/es/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Calculadora de rumbo</a> — dirección y distancia entre dos puntos
 					</li>
 					<li>
-						<a href="/es/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Posición del sol</a> — azimut, elevación, amanecer y atardecer
+						<a href="/es/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Posición del sol</a> — azimut, elevación, salida y puesta
+					</li>
+					<li>
+						<a href="/es/sun-moon/" class="text-link underline decoration-link/30 hover:decoration-link">Horas de sol y luna</a> — luz diurna, crepúsculo y ciclos lunares
+					</li>
+					<li>
+						<a href="/es/moon/" class="text-link underline decoration-link/30 hover:decoration-link">Fase lunar</a> — fase actual, iluminación y próxima luna llena
+					</li>
+					<li>
+						<a href="/es/level/" class="text-link underline decoration-link/30 hover:decoration-link">Nivel de burbuja</a> — comprueba lo nivelada que está una superficie
+					</li>
+					<li>
+						<a href="/es/speedometer/" class="text-link underline decoration-link/30 hover:decoration-link">Velocímetro</a> — velocidad GPS en km/h, mph y nudos
 					</li>
 				</ul>
 			</section>
 
 			<section>
-				<h2 class="text-display-sm text-ink mb-3">Ponte en contacto</h2>
+				<h2 class="text-display-sm text-ink mb-3">Preguntas frecuentes</h2>
+				<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+					<div class="pt-6 first:pt-0">
+						<h3 class="font-semibold text-ink text-base">¿True Online Compass es realmente gratis?</h3>
+						<p class="mt-2 leading-6">
+							Sí. Todas las herramientas son gratuitas, sin muro de pago, cuenta ni nivel
+							premium. El proyecto se sostiene con los sitios que se enumeran abajo, no
+							vendiendo tus datos.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">¿Funciona sin conexión?</h3>
+						<p class="mt-2 leading-6">
+							Una vez cargada la página, la brújula, el nivel y la mayoría de los cálculos
+							siguen funcionando sin conexión. Las funciones que necesitan una solicitud de
+							red pueden no estar disponibles.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">¿Por qué mi brújula apunta mal?</h3>
+						<p class="mt-2 leading-6">
+							Normalmente por interferencia magnética. Aléjate de objetos metálicos, calibra
+							con un movimiento en forma de ocho y comprueba que la página tiene permiso para
+							usar los sensores de movimiento.
+						</p>
+					</div>
+					<div class="pt-6">
+						<h3 class="font-semibold text-ink text-base">¿Guardáis mi ubicación?</h3>
+						<p class="mt-2 leading-6">
+							No. Las coordenadas y las lecturas de los sensores se procesan en tu navegador
+							y no se envían a ningún servidor.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="text-display-sm text-ink mb-3">Contacto</h2>
 				<p class="leading-7">
-					Preguntas, comentarios o ideas? Leemos todo — escríbenos a través de la
+					¿Preguntas, comentarios o ideas? Lo leemos todo: escríbenos desde la
 					<a href="/es/contact/" class="text-link underline decoration-link/30 hover:decoration-link">página de contacto</a>,
-					o lee la
+					o consulta la
 					<a href="/es/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">política de privacidad</a>
 					y los
 					<a href="/es/terms/" class="text-link underline decoration-link/30 hover:decoration-link">términos y condiciones</a>.

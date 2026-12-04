@@ -1,56 +1,298 @@
 ---
-const props = Astro.props;
+import { getLangFromUrl, localizePath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+
+const STRINGS = {
+	en: {
+		eyebrow: 'qibla finder',
+		title: 'Direction to Makkah',
+		intro: 'Uses your location to compute the great-circle bearing to the Kaaba. Add the marker to the compass dial and align the phone.',
+		lat: 'latitude',
+		lng: 'longitude',
+		latPh: 'e.g. 40.7128',
+		lngPh: 'e.g. -74.0060',
+		latAria: 'latitude slider',
+		lngAria: 'longitude slider',
+		calc: 'Calculate',
+		gps: 'Use my location',
+		steer: 'Steer on the compass',
+		bearing: 'qibla bearing',
+		direction: 'direction',
+		distance: 'distance',
+		dirs: ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'],
+	},
+	es: {
+		eyebrow: 'localizador de qibla',
+		title: 'Dirección a La Meca',
+		intro: 'Usa tu ubicación para calcular el rumbo de círculo máximo hacia la Kaaba. Añade la marca al dial de la brújula y alinea el teléfono.',
+		lat: 'latitud',
+		lng: 'longitud',
+		latPh: 'p. ej. 40.7128',
+		lngPh: 'p. ej. -74.0060',
+		latAria: 'control de latitud',
+		lngAria: 'control de longitud',
+		calc: 'Calcular',
+		gps: 'Usar mi ubicación',
+		steer: 'Orientar con la brújula',
+		bearing: 'rumbo de la qibla',
+		direction: 'dirección',
+		distance: 'distancia',
+		dirs: ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'],
+	},
+	ja: {
+		eyebrow: 'キブラファインダー',
+		title: 'メッカの方向',
+		intro: '現在地からカアバへの大圏方位を計算します。マーカーをコンパスの目盛りに合わせ、スマートフォンを向けてください。',
+		lat: '緯度',
+		lng: '経度',
+		latPh: '例: 35.6762',
+		lngPh: '例: 139.6503',
+		latAria: '緯度スライダー',
+		lngAria: '経度スライダー',
+		calc: '計算する',
+		gps: '現在地を使う',
+		steer: 'コンパスで向く',
+		bearing: 'キブラ方位',
+		direction: '方角',
+		distance: '距離',
+		dirs: ['北', '北北東', '北東', '東北東', '東', '東南東', '南東', '南南東', '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'],
+	},
+	fr: {
+		eyebrow: 'localisateur de qibla',
+		title: 'Direction vers La Mecque',
+		intro: 'Utilise votre position pour calculer le cap orthodromique vers la Kaaba. Ajoutez le repère au cadran de la boussole et alignez le téléphone.',
+		lat: 'latitude',
+		lng: 'longitude',
+		latPh: 'ex. 48.8566',
+		lngPh: 'ex. 2.3522',
+		latAria: 'curseur de latitude',
+		lngAria: 'curseur de longitude',
+		calc: 'Calculer',
+		gps: 'Utiliser ma position',
+		steer: 'S’orienter avec la boussole',
+		bearing: 'cap de la qibla',
+		direction: 'direction',
+		distance: 'distance',
+		dirs: ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'],
+	},
+	de: {
+		eyebrow: 'qibla-finder',
+		title: 'Richtung nach Mekka',
+		intro: 'Berechnet aus Ihrem Standort den Großkreis-Kurs zur Kaaba. Setzen Sie die Markierung auf die Kompassrose und richten Sie das Telefon aus.',
+		lat: 'Breitengrad',
+		lng: 'Längengrad',
+		latPh: 'z. B. 52.5200',
+		lngPh: 'z. B. 13.4050',
+		latAria: 'Breitengrad-Regler',
+		lngAria: 'Längengrad-Regler',
+		calc: 'Berechnen',
+		gps: 'Meinen Standort verwenden',
+		steer: 'Mit dem Kompass ausrichten',
+		bearing: 'Qibla-Kurs',
+		direction: 'Richtung',
+		distance: 'Entfernung',
+		dirs: ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'],
+	},
+	pt: {
+		eyebrow: 'localizador de qibla',
+		title: 'Direção para Meca',
+		intro: 'Usa a sua localização para calcular o rumo de grande círculo até à Caaba. Adicione o marcador ao mostrador da bússola e alinhe o telemóvel.',
+		lat: 'latitude',
+		lng: 'longitude',
+		latPh: 'ex. -23.5505',
+		lngPh: 'ex. -46.6333',
+		latAria: 'controlo de latitude',
+		lngAria: 'controlo de longitude',
+		calc: 'Calcular',
+		gps: 'Usar a minha localização',
+		steer: 'Orientar com a bússola',
+		bearing: 'rumo da qibla',
+		direction: 'direção',
+		distance: 'distância',
+		dirs: ['N', 'NNE', 'NE', 'ENE', 'L', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'],
+	},
+	ko: {
+		eyebrow: '키블라 파인더',
+		title: '메카 방향',
+		intro: '현재 위치를 기준으로 카바까지의 대권 방위를 계산합니다. 나침반 눈금에 마커를 추가하고 휴대폰을 정렬하세요.',
+		lat: '위도',
+		lng: '경도',
+		latPh: '예: 37.5665',
+		lngPh: '예: 126.9780',
+		latAria: '위도 슬라이더',
+		lngAria: '경도 슬라이더',
+		calc: '계산',
+		gps: '내 위치 사용',
+		steer: '나침반으로 방향 잡기',
+		bearing: '키블라 방위',
+		direction: '방향',
+		distance: '거리',
+		dirs: ['북', '북북동', '북동', '동북동', '동', '동남동', '남동', '남남동', '남', '남남서', '남서', '서남서', '서', '서북서', '북서', '북북서'],
+	},
+	it: {
+		eyebrow: 'localizzatore qibla',
+		title: 'Direzione verso La Mecca',
+		intro: 'Usa la tua posizione per calcolare la rotta ortodromica verso la Kaaba. Aggiungi il marcatore sul quadrante della bussola e allinea il telefono.',
+		lat: 'latitudine',
+		lng: 'longitudine',
+		latPh: 'es. 41.9028',
+		lngPh: 'es. 12.4964',
+		latAria: 'cursore della latitudine',
+		lngAria: 'cursore della longitudine',
+		calc: 'Calcola',
+		gps: 'Usa la mia posizione',
+		steer: 'Orientati con la bussola',
+		bearing: 'rotta della qibla',
+		direction: 'direzione',
+		distance: 'distanza',
+		dirs: ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'],
+	},
+	id: {
+		eyebrow: 'pencari kiblat',
+		title: 'Arah ke Makkah',
+		intro: 'Menggunakan lokasi Anda untuk menghitung arah lingkaran besar ke Ka’bah. Tambahkan penanda ke dial kompas dan sejajarkan ponsel.',
+		lat: 'lintang',
+		lng: 'bujur',
+		latPh: 'mis. -6.2088',
+		lngPh: 'mis. 106.8456',
+		latAria: 'penggeser lintang',
+		lngAria: 'penggeser bujur',
+		calc: 'Hitung',
+		gps: 'Gunakan lokasi saya',
+		steer: 'Arahkan dengan kompas',
+		bearing: 'arah kiblat',
+		direction: 'arah',
+		distance: 'jarak',
+		dirs: ['U', 'UTL', 'TL', 'TTL', 'T', 'TTG', 'TG', 'STG', 'S', 'SBD', 'BD', 'BBD', 'B', 'BBL', 'BL', 'UBL'],
+	},
+	bn: {
+		eyebrow: 'কিবলা ফাইন্ডার',
+		title: 'মক্কার দিক',
+		intro: 'আপনার অবস্থান ব্যবহার করে কাবা পর্যন্ত মহাবৃত্তীয় দিক নির্ণয় করে। কম্পাস ডায়ালে চিহ্নটি যোগ করুন এবং ফোনটি সারিবদ্ধ করুন।',
+		lat: 'অক্ষাংশ',
+		lng: 'দ্রাঘিমাংশ',
+		latPh: 'যেমন ২৩.৮১০৪',
+		lngPh: 'যেমন ৯০.৪১২৬',
+		latAria: 'অক্ষাংশ স্লাইডার',
+		lngAria: 'দ্রাঘিমাংশ স্লাইডার',
+		calc: 'গণনা করুন',
+		gps: 'আমার অবস্থান ব্যবহার করুন',
+		steer: 'কম্পাসে দিক ঠিক করুন',
+		bearing: 'কিবলা দিক',
+		direction: 'দিক',
+		distance: 'দূরত্ব',
+		dirs: ['উত্তর', 'উত্তর-উত্তরপূর্ব', 'উত্তর-পূর্ব', 'পূর্ব-উত্তরপূর্ব', 'পূর্ব', 'পূর্ব-দক্ষিণপূর্ব', 'দক্ষিণ-পূর্ব', 'দক্ষিণ-দক্ষিণপূর্ব', 'দক্ষিণ', 'দক্ষিণ-দক্ষিণপশ্চিম', 'দক্ষিণ-পশ্চিম', 'পশ্চিম-দক্ষিণপশ্চিম', 'পশ্চিম', 'পশ্চিম-উত্তরপশ্চিম', 'উত্তর-পশ্চিম', 'উত্তর-উত্তরপশ্চিম'],
+	},
+	tr: {
+		eyebrow: 'kıble bulucu',
+		title: 'Mekke’ye yön',
+		intro: 'Konumunuzu kullanarak Kabe’ye büyük daire yönünü hesaplar. İşareti pusula kadranına ekleyin ve telefonu hizalayın.',
+		lat: 'enlem',
+		lng: 'boylam',
+		latPh: 'örn. 41.0082',
+		lngPh: 'örn. 28.9784',
+		latAria: 'enlem kaydırıcısı',
+		lngAria: 'boylam kaydırıcısı',
+		calc: 'Hesapla',
+		gps: 'Konumumu kullan',
+		steer: 'Pusulayla yönel',
+		bearing: 'kıble yönü',
+		direction: 'yön',
+		distance: 'mesafe',
+		dirs: ['K', 'KKD', 'KD', 'DKD', 'D', 'DGD', 'GD', 'GGD', 'G', 'GGB', 'GB', 'BGB', 'B', 'BKB', 'KB', 'KKB'],
+	},
+	ur: {
+		eyebrow: 'قبلہ فائنڈر',
+		title: 'مکہ کی سمت',
+		intro: 'آپ کے مقام سے کعبہ تک عظیم دائرے کی سمت کا حساب لگاتا ہے۔ نشان کو کمپاس ڈائل پر شامل کریں اور فون کو سیدھا کریں۔',
+		lat: 'عرض بلد',
+		lng: 'طول بلد',
+		latPh: 'مثلاً 24.8607',
+		lngPh: 'مثلاً 67.0011',
+		latAria: 'عرض بلد سلائیڈر',
+		lngAria: 'طول بلد سلائیڈر',
+		calc: 'حساب کریں',
+		gps: 'میرا مقام استعمال کریں',
+		steer: 'کمپاس پر سمت رکھیں',
+		bearing: 'قبلہ کی سمت',
+		direction: 'سمت',
+		distance: 'فاصلہ',
+		dirs: ['شمال', 'شمال-شمال مشرق', 'شمال مشرق', 'مشرق-شمال مشرق', 'مشرق', 'مشرق-جنوب مشرق', 'جنوب مشرق', 'جنوب-جنوب مشرق', 'جنوب', 'جنوب-جنوب مغرب', 'جنوب مغرب', 'مغرب-جنوب مغرب', 'مغرب', 'مغرب-شمال مغرب', 'شمال مغرب', 'شمال-شمال مغرب'],
+	},
+	ar: {
+		eyebrow: 'محدد القبلة',
+		title: 'اتجاه مكة',
+		intro: 'يستخدم موقعك لحساب اتجاه الدائرة العظمى نحو الكعبة. أضف العلامة إلى قرص البوصلة ووجّه الهاتف.',
+		lat: 'خط العرض',
+		lng: 'خط الطول',
+		latPh: 'مثلاً 21.4225',
+		lngPh: 'مثلاً 39.8262',
+		latAria: 'شريط خط العرض',
+		lngAria: 'شريط خط الطول',
+		calc: 'احسب',
+		gps: 'استخدم موقعي',
+		steer: 'وجّه بالبوصلة',
+		bearing: 'اتجاه القبلة',
+		direction: 'الاتجاه',
+		distance: 'المسافة',
+		dirs: ['شمال', 'شمال-شمال شرق', 'شمال شرق', 'شرق-شمال شرق', 'شرق', 'شرق-جنوب شرق', 'جنوب شرق', 'جنوب-جنوب شرق', 'جنوب', 'جنوب-جنوب غرب', 'جنوب غرب', 'غرب-جنوب غرب', 'غرب', 'غرب-شمال غرب', 'شمال غرب', 'شمال-شمال غرب'],
+	},
+};
+
+const s = STRINGS[lang] ?? STRINGS.en;
+const compassHref = localizePath(lang, '/');
+const stringsJson = JSON.stringify(s);
 ---
-<section class="qibla-finder card-lg p-6 md:p-8">
+
+<section class="qibla-finder card-lg p-6 md:p-8" data-strings={stringsJson}>
   <div class="mb-6">
-    <p class="eyebrow mb-1">qibla finder</p>
-    <h3 class="text-display-sm text-ink">Direction to Makkah</h3>
-    <p class="text-sm text-body mt-2 max-w-md">
-      Uses your location to compute the great-circle bearing to the Kaaba. Add the marker to the
-      compass dial and align the phone.
-    </p>
+    <p class="eyebrow mb-1">{s.eyebrow}</p>
+    <h3 class="text-display-sm text-ink">{s.title}</h3>
+    <p class="text-sm text-body mt-2 max-w-md">{s.intro}</p>
   </div>
 
   <div class="grid gap-3 md:grid-cols-2">
     <label class="block">
-      <span class="eyebrow block mb-1">latitude</span>
-      <input data-q-lat class="field-input" type="number" step="any" placeholder="e.g. 40.7128" />
-      <input data-q-lat-r class="slider mt-2" type="range" min="-90" max="90" step="1" value="0" aria-label="latitude slider" />
+      <span class="eyebrow block mb-1">{s.lat}</span>
+      <input data-q-lat class="field-input" type="number" step="any" placeholder={s.latPh} />
+      <input data-q-lat-r class="slider mt-2" type="range" min="-90" max="90" step="1" value="0" aria-label={s.latAria} />
     </label>
     <label class="block">
-      <span class="eyebrow block mb-1">longitude</span>
-      <input data-q-lng class="field-input" type="number" step="any" placeholder="e.g. -74.0060" />
-      <input data-q-lng-r class="slider mt-2" type="range" min="-180" max="180" step="1" value="0" aria-label="longitude slider" />
+      <span class="eyebrow block mb-1">{s.lng}</span>
+      <input data-q-lng class="field-input" type="number" step="any" placeholder={s.lngPh} />
+      <input data-q-lng-r class="slider mt-2" type="range" min="-180" max="180" step="1" value="0" aria-label={s.lngAria} />
     </label>
   </div>
 
   <div class="mt-4 flex flex-wrap gap-2">
-    <button data-q-calc class="btn-primary text-sm h-12 px-6">Calculate</button>
-    <button data-q-use-gps class="btn-secondary text-sm h-12 px-6">Use my location</button>
-    <a href="/" class="btn-nav btn-nav-white border border-hairline no-underline">Steer on the compass</a>
+    <button data-q-calc class="btn-primary text-sm h-12 px-6">{s.calc}</button>
+    <button data-q-use-gps class="btn-secondary text-sm h-12 px-6">{s.gps}</button>
+    <a href={compassHref} class="btn-nav btn-nav-white border border-hairline no-underline">{s.steer}</a>
   </div>
 
   <div data-q-result class="hidden mt-6 grid gap-4 sm:grid-cols-3">
     <div class="card-soft p-4">
-      <p class="eyebrow mb-1">qibla bearing</p>
+      <p class="eyebrow mb-1">{s.bearing}</p>
       <p data-q-bearing class="text-display-md text-ink tabular-nums">—</p>
     </div>
     <div class="card-soft p-4">
-      <p class="eyebrow mb-1">direction</p>
+      <p class="eyebrow mb-1">{s.direction}</p>
       <p data-q-dir class="text-display-md text-ink">—</p>
     </div>
     <div class="card-soft p-4">
-      <p class="eyebrow mb-1">distance</p>
+      <p class="eyebrow mb-1">{s.distance}</p>
       <p data-q-distance class="text-display-md text-ink">—</p>
     </div>
   </div>
 </section>
 
 <script>
-  import { qiblaBearing, haversine, directionName, KAABA } from '../lib/geo.js';
+  import { qiblaBearing, haversine, KAABA } from '../lib/geo.js';
   import { wireSlider } from '../lib/slider.js';
 
   const root = document.querySelector('.qibla-finder');
+  const S = JSON.parse(root.dataset.strings);
   const $ = (sel) => root.querySelector(sel);
   const latIn = $('[data-q-lat]');
   const lngIn = $('[data-q-lng]');
@@ -63,11 +305,18 @@ const props = Astro.props;
   const dirEl = $('[data-q-dir]');
   const distanceEl = $('[data-q-distance]');
 
+  function directionLabel(bearing) {
+    const list = S.dirs;
+    const norm = ((bearing % 360) + 360) % 360;
+    const idx = Math.round(norm / (360 / list.length)) % list.length;
+    return list[idx];
+  }
+
   function showResult(lat, lng) {
     const bearing = qiblaBearing(lat, lng);
     const distance = haversine(lat, lng, KAABA.lat, KAABA.lng);
     bearingEl.textContent = `${bearing.toFixed(1)}°`;
-    dirEl.textContent = `${directionName(bearing, true)} (${Math.round(bearing)}°)`;
+    dirEl.textContent = `${directionLabel(bearing)} (${Math.round(bearing)}°)`;
     const km = Math.round(distance).toLocaleString();
     const mi = Math.round(distance * 0.621371).toLocaleString();
     distanceEl.textContent = `${km} km / ${mi} mi`;

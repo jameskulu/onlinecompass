@@ -31,7 +31,13 @@ export default defineConfig({
 		'/ur/compass': '/ur/',
 	},
 	integrations: [
-		sitemap(),
+		sitemap({
+			filter: (page) => {
+				const pathname = new URL(page).pathname;
+				if (/\/(?:privacy|terms|404|500)\/$/.test(pathname)) return false;
+				return true;
+			},
+		}),
 		{
 			name: 'single-sitemap',
 			hooks: {

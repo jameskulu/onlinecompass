@@ -1,88 +1,140 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ContactGuide from '../../components/ContactGuide.astro';
 ---
 
 <Layout
 	title="Kontakt"
-	description="Kontaktieren Sie das True Online Compass-Team ?" Feedback, Fehlermeldungen und Vorschl?ge."
+	description="Kontaktieren Sie das True Online Compass-Team per E-Mail — Fehlerberichte, Feedback, Funktionswünsche und Datenschutzfragen."
 	path="/de/contact/"
 >
 	<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
 		<p class="eyebrow">kontakt</p>
-		<h1 class="mt-4 text-display-lg text-ink">Kontaktieren Sie uns.</h1>
+		<h1 class="mt-4 text-display-lg text-ink">Schreiben Sie uns.</h1>
 		<p class="mt-4 text-body-lg text-body">
-			Fehler gefunden, ein Feature gew?nscht oder einfach Feedback? Wir lesen alles.
+			Fehler gefunden, eine Funktion gewünscht oder Feedback zu einem der Werkzeuge? Schreiben
+			Sie uns direkt — wir lesen jede Nachricht.
 		</p>
 
-		<form data-contact-form class="card-lg mt-10 p-6 md:p-8 space-y-5">
-			<div class="grid gap-5 sm:grid-cols-2">
-				<label class="block">
-					<span class="eyebrow block mb-1">name</span>
-					<input data-c-name class="field-input" type="text" autocomplete="name" placeholder="Ihr Name" />
-				</label>
-				<label class="block">
-					<span class="eyebrow block mb-1">e-mail</span>
-					<input data-c-email class="field-input" type="email" autocomplete="email" placeholder="sie@beispiel.de" />
-				</label>
-			</div>
-			<label class="block">
-				<span class="eyebrow block mb-1">nachricht</span>
-				<textarea
-					data-c-message
-					class="field-input h-36 resize-y py-2"
-					placeholder="Teilen Sie uns mit, was Sie bewegt??"
-					required
-				></textarea>
-			</label>
-			<div class="flex items-center gap-3">
-				<button data-c-submit type="submit" class="btn-primary">Nachricht senden</button>
-				<p data-c-note class="text-xs text-mute"></p>
-			</div>
-		</form>
+		<div class="card-lg mt-10 p-6 md:p-8">
+			<p class="eyebrow mb-2">e-mail</p>
+			<a
+				href="mailto:hello@trueonlinecompass.com"
+				class="text-display-sm text-ink underline decoration-link/40 underline-offset-4 hover:decoration-link"
+			>
+				hello@trueonlinecompass.com
+			</a>
+			<p class="mt-3 text-sm text-body leading-6">
+				Dies ist der einzige Kontaktweg. Es gibt kein Formular, kein Support-Portal und kein
+				Konto, das Sie anlegen müssen.
+			</p>
+			<p class="mt-5">
+				<a href="mailto:hello@trueonlinecompass.com" class="btn-primary">Nachricht schreiben</a>
+			</p>
+		</div>
 
-		<p class="mt-6 text-xs text-mute leading-5">
-			Bevorzugen Sie E-Mail? Schreiben Sie an hello@trueonlinecompass.com. Da die Werkzeuge
-			vollst?ndig in Ihrem Browser laufen, geben Sie bitte Ihr Ger?t und Ihren Browser an,
-			wenn Sie Sensorprobleme melden.
-		</p>
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">Ein Problem melden</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				Wenn ein Werkzeug nicht korrekt funktioniert, hilft uns eine kurze Meldung mit den
+				folgenden Angaben, das Problem schnell nachzuvollziehen. Eine lange Nachricht ist nicht
+				nötig — ein paar präzise Zeilen genügen.
+			</p>
+			<ul class="mt-4 space-y-2 pl-5 list-disc text-sm text-body leading-6">
+				<li>Welches Werkzeug Sie verwendet haben und die URL der Seite.</li>
+				<li>Ihr Gerät, Betriebssystem und Ihre Browserversion.</li>
+				<li>Was Sie erwartet haben und was tatsächlich passiert ist.</li>
+				<li>Schritte, mit denen sich das Problem reproduzieren lässt, falls bekannt.</li>
+				<li>Ein Screenshot oder eine Bildschirmaufnahme bei visuellen oder Layout-Problemen.</li>
+			</ul>
+		</section>
 
-		<div class="card-soft mt-10 p-6">
-			<p class="text-sm font-medium text-ink mb-1">?ber diesen Online-Kompass</p>
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">Feedback und Funktionswünsche</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				Nennen Sie uns das verwendete Werkzeug, Ihr Ziel und was es verbessern würde. Konkrete
+				Beispiele helfen mehr als allgemeine Bewertungen. Wir priorisieren Korrekturen, die die
+				Messgenauigkeit, den Datenschutz oder ein völlig unbrauchbares Werkzeug betreffen.
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">Datenschutz und Ihre Daten</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				Alle Berechnungen für Kompass, GPS, Wasserwaage, Geschwindigkeitsmesser, Qibla und
+				Sonne laufen lokal in Ihrem Browser. Sie brauchen kein Konto, und wir fragen nicht per
+				E-Mail nach Ihrem Standort. Wenn Sie einen Screenshot anhängen, entfernen Sie alle
+				persönlichen Informationen, die Sie nicht teilen möchten. E-Mails werden über unseren
+				Mailanbieter zugestellt und gemäß unserer
+				<a href="/de/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">Datenschutzerklärung</a>
+				behandelt.
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">Was Sie erwarten können</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				Wir antworten in der Regel innerhalb von zwei Werktagen. True Online Compass ist ein
+				kostenloses Projekt; individuellen Support oder einen Zeitplan für Funktionswünsche
+				können wir daher nicht garantieren. Klare, reproduzierbare Meldungen werden zuerst
+				bearbeitet.
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">Häufig gestellte Fragen</h2>
+			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+				<div class="pt-6 first:pt-0">
+					<h3 class="font-semibold text-ink text-base">Brauche ich ein Konto, um Sie zu kontaktieren?</h3>
+					<p class="mt-2 text-body leading-6">
+						Nein. Schreiben Sie von einer beliebigen Adresse an hello@trueonlinecompass.com.
+						Eine Registrierung oder ein Support-Ticket ist nicht erforderlich.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">Können Sie meinen Standortverlauf wiederherstellen?</h3>
+					<p class="mt-2 text-body leading-6">
+						Nein. Koordinaten und Fahrtdaten werden in Ihrem Browser verarbeitet und nicht auf
+						unseren Servern gespeichert; es gibt daher nichts, was wir wiederherstellen
+						könnten.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">Ist der Kompass genau genug für die Navigation?</h3>
+					<p class="mt-2 text-body leading-6">
+						Die Werkzeuge sind für die alltägliche Orientierung und die Outdoor-Planung
+						gedacht. Ein Handykompass kann durch Metall in der Nähe und magnetische Störungen
+						beeinflusst werden; kalibrieren Sie ihn stets und verwenden Sie für
+						sicherheitskritische Navigation eine offizielle Karte.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">Wie melde ich ein Sicherheits- oder Datenschutzproblem?</h3>
+					<p class="mt-2 text-body leading-6">
+						Schreiben Sie uns mit „Sicherheit“ im Betreff und geben Sie genug Details an, um
+						das Problem nachzuvollziehen. Bitte fügen Sie keine echten Standortdaten oder
+						andere sensible persönliche Informationen bei.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<ContactGuide />
+
+		<div class="card-soft mt-12 p-6">
+			<p class="text-sm font-medium text-ink mb-1">Über diesen Online-Kompass</p>
 			<p class="text-sm leading-6">
 				True Online Compass ist ein kostenloses, browserbasiertes Werkzeug-Set: ein live
 				<a href="/de/" class="text-link underline decoration-link/30 hover:decoration-link">Online-Kompass</a>
-				mit wahrem und magnetischem Norden, GPS-
-				<a href="/de/location/" class="text-link underline decoration-link/30 hover:decoration-link">Koordinaten</a>,
-				ein
-				<a href="/de/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Qibla-Finder</a>,
-				ein
-				<a href="/de/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Kursrechner</a>,
-				und ein
-				<a href="/de/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Sonnenpositionsrechner</a>.
-				Alles l?uft lokal ?" kostenlos, privat, keine Installation. Siehe die
-				<a href="/de/about/" class="text-link underline decoration-link/30 hover:decoration-link">?ber-uns-Seite</a>
-				oder unsere
-				<a href="/de/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">Datenschutzerkl?rung</a>
-				und
-				<a href="/de/terms/" class="text-link underline decoration-link/30 hover:decoration-link">AGB</a>.
+				mit wahrem und magnetischem Norden, GPS-<a href="/de/location/" class="text-link underline decoration-link/30 hover:decoration-link">Koordinaten</a>,
+				ein <a href="/de/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">Qibla-Finder</a>,
+				ein <a href="/de/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">Kursrechner</a>
+				und ein <a href="/de/sun/" class="text-link underline decoration-link/30 hover:decoration-link">Sonnenpositionsrechner</a>.
+				Alles läuft lokal — kostenlos, privat, ohne Installation. Siehe die
+				<a href="/de/about/" class="text-link underline decoration-link/30 hover:decoration-link">Über-uns-Seite</a>
+				oder unsere <a href="/de/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">Datenschutzerklärung</a>
+				und <a href="/de/terms/" class="text-link underline decoration-link/30 hover:decoration-link">AGB</a>.
 			</p>
 		</div>
 	</div>
 </Layout>
-
-<script>
-	const form = document.querySelector('[data-contact-form]');
-	const note = document.querySelector('[data-c-note]');
-	const submit = document.querySelector('[data-c-submit]');
-
-	form?.addEventListener('submit', (e) => {
-		e.preventDefault();
-		submit.disabled = true;
-		note.textContent = 'Wird gesendet?';
-		// No backend ?" this form is a placeholder until an endpoint is configured.
-		setTimeout(() => {
-			submit.disabled = false;
-			note.textContent = 'Dieses Formular ist noch nicht aktiviert. Senden Sie uns stattdessen eine E-Mail an hello@trueonlinecompass.com';
-		}, 800);
-	});
-</script>

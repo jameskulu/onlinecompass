@@ -19,28 +19,186 @@ import RelatedTools from '../../components/RelatedTools.astro';
 		<Speedometer />
 	</PageHero>
 
+	<!-- Highlights Grid -->
+	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">echte geschwindigkeit über grund</p>
+				<p class="text-sm text-body leading-6">
+					Umgeht Reifenverschleiß und die Vorlauf-Toleranz des Fahrzeugtachos und berechnet
+					die tatsächliche kinematische Geschwindigkeit über GNSS-Satellitensignale und den
+					Doppler-Effekt.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">hochpräziser höhenmesser</p>
+				<p class="text-sm text-body leading-6">
+					Misst die aktuelle Höhe über dem mittleren Meeresspiegel nach dem geodätischen
+					Referenzmodell WGS84 inklusive vertikaler Genauigkeitsmarge in Echtzeit.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">integrierter tageskilometerzähler</p>
+				<p class="text-sm text-body leading-6">
+					Erfasst die kumulierte Strecke und die durchschnittliche Fahrgeschwindigkeit mit
+					eingebautem Stillstands-Filter, der falsche Drift im Stand eliminiert.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Comprehensive SEO & Educational Guide -->
 	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">gps-tachometer · höhenmesser</p>
+			<p class="eyebrow">satellitenkinematik &amp; geodäsie</p>
 			<h2 class="mt-3 text-display-lg text-ink">So funktionieren Online-GPS-Tachometer und Höhenmesser</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Ein GPS-Tachometer ermittelt Ihre reale Geschwindigkeit über Grund (Ground Speed) durch Doppler-Frequenzverschiebung der Satellitensignale, unabhängig von Reifengröße oder Tacho-Vorlauf des Fahrzeugs.
+				Ein <strong class="text-ink font-medium">Online-GPS-Tachometer</strong> ist ein
+				browserbasiertes Werkzeug, das Geschwindigkeit und geografische Höhe in Echtzeit
+				berechnet, indem es direkt mit der GNSS-Hardware (Global Navigation Satellite System)
+				Ihres Smartphones, Tablets oder GPS-fähigen Laptops kommuniziert. Anders als mechanische
+				Fahrzeuginstrumente, die die Umdrehungen der Antriebswelle messen, ermittelt die
+				GPS-Geschwindigkeit die tatsächliche <strong class="text-ink font-medium">Geschwindigkeit
+				über Grund</strong> auf der Erdoberfläche.
+			</p>
+			<p class="mt-4 leading-7">
+				Wenn Sie die Standortverfolgung auf dieser Seite aktivieren, ruft Ihr Gerät die
+				HTML5-Geolocation-API mit <code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>
+				auf. Das zugrunde liegende Betriebssystem empfängt Funksignale von Konstellationen wie
+				GPS (USA), GLONASS (Russland), Galileo (EU) und BeiDou (China). Aus der Laufzeit der
+				Signale, die sich mit Lichtgeschwindigkeit von mindestens vier Satelliten ausbreiten,
+				bestimmt der Empfänger Ihre dreidimensionale Position aus Breite, Länge und Höhe.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Warum GPS-Geschwindigkeit vom Autotacho abweicht</h3>
+			<p class="mt-3 leading-7">
+				Fahrer stellen häufig fest, dass ein GPS-Tachometer 3 bis 8 km/h weniger anzeigt als
+				der Tacho im Armaturenbrett. Dafür gibt es zwei wesentliche technische Gründe:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Gesetzliche Kalibriervorschriften:</strong> Internationale
+					Automobilvorschriften (etwa UNECE-Regelung 39 in Europa und vergleichbare FMVSS-Regeln
+					in Nordamerika) schreiben gesetzlich vor, dass Fahrzeugtachometer <em>niemals eine
+					geringere Geschwindigkeit als die tatsächliche</em> anzeigen dürfen und bis zu
+					10 % + 4 km/h zu viel anzeigen dürfen. Hersteller kalibrieren die Tachos daher
+					absichtlich etwas zu schnell, um Haftungsrisiken zu vermeiden.
+				</li>
+				<li>
+					<strong class="text-ink">Reifenverschleiß und Reifendruck:</strong> Mechanische
+					Tachometer zählen Radumdrehungen. Zu wenig Reifendruck, abgefahrenes Profil oder
+					Zubehörfelgen verändern den Rollumfang des Reifens und führen zu Abweichungen bei
+					Tacho und Kilometerzähler. GPS-Messungen sind davon unabhängig, weil sie die
+					Geschwindigkeit direkt aus der räumlichen Verschiebung berechnen.
+				</li>
+				<li>
+					<strong class="text-ink">Doppler-Geschwindigkeit:</strong> Moderne GNSS-Chips
+					bestimmen die Geschwindigkeit über die Doppler-Frequenzverschiebung der
+					Satellitenträgerwellen (<span class="font-mono text-xs">L1- / L5-Signale</span>).
+					Das liefert nahezu sofortige Geschwindigkeitswerte mit einer typischen Genauigkeit
+					von ±0,1 m/s (0,36 km/h) bei freier Sicht zum Himmel.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">GPS-Höhenmessung vs. barometrische Höhenmesser</h3>
+			<p class="mt-3 leading-7">
+				Die Höhe über dem Boden zu messen, ist eine der anspruchsvollsten Aufgaben der
+				Satellitennavigation. Dieses Werkzeug gibt die Höhe anhand des
+				<strong class="text-ink font-medium">WGS84-Ellipsoidmodells</strong> aus:
+			</p>
+			<p class="mt-4 leading-7">
+				Da die Erde ein abgeplattetes Rotationsellipsoid ist (an den Polen abgeflacht, am Äquator
+				gewölbt) und keine perfekte Kugel, berechnen GPS-Empfänger die Höhe relativ zu einem
+				mathematischen Referenzellipsoid. Während barometrische Höhenmesser in Flugzeugen und
+				Wanderuhren Höhenänderungen aus dem Luftdruck ableiten — der sich mit Wetterlagen und
+				Kaltfronten ständig ändert — liefert die GPS-Höhe eine absolute geometrische Höhe, die
+				nicht driftet, wenn der Luftdruck fällt.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Geschwindigkeitseinheiten erklärt: wann welche sinnvoll ist</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/h (Kilometer pro Stunde)</h4>
+					<p class="leading-5">Der internationale Standard für den Straßenverkehr in Europa, Asien, Lateinamerika, Australien und Afrika. Ideal für Auto, Fahrrad und Bahn.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (Meilen pro Stunde)</h4>
+					<p class="leading-5">Die übliche Einheit im Straßenverkehr der USA, Großbritanniens und einiger Gebiete. 1 mph entspricht etwa 1,60934 km/h.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">Knoten (Seemeilen pro Stunde)</h4>
+					<p class="leading-5">Der universelle Standard in Schifffahrt und Luftfahrt. Ein Knoten entspricht genau einer Seemeile (1.852 Meter) pro Stunde — also einer Bogenminute Breite auf einer Seekarte.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s (Meter pro Sekunde)</h4>
+					<p class="leading-5">Die grundlegende SI-Einheit für Physik, Ballistik, Meteorologie (Windgeschwindigkeit) und Leichtathletik (Sprintmessung).</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Tageskilometerzähler &amp; Stillstands-Filter</h3>
+			<p class="mt-3 leading-7">
+				Wenn ein Telefon reglos auf dem Tisch liegt, können kleinere atmosphärische Schwankungen
+				und Mehrwege-Reflexionen der Satellitensignale dazu führen, dass die gemeldeten
+				GPS-Koordinaten um 2 bis 5 Meter schwanken. Ohne Filterung würde dieses Rauschen im Stand
+				— etwa an einer roten Ampel — fälschlich Strecke auf dem Kilometerzähler ansammeln.
+			</p>
+			<p class="mt-4 leading-7">
+				Unser Kilometerzähler-Algorithmus enthält einen
+				<strong class="text-ink font-medium">kinematischen Jitter-Filter</strong>: Aufeinanderfolgende
+				Standortbestimmungen werden nur dann zur Gesamtstrecke addiert, wenn Ihre Geschwindigkeit
+				0,3 m/s (etwa 1 km/h) übersteigt und die zurückgelegte Strecke den horizontalen
+				Genauigkeitsschwellenwert überschreitet. So spiegeln Strecke, Höchstgeschwindigkeit und
+				Durchschnittsgeschwindigkeit zuverlässig die tatsächliche Bewegung wider.
+			</p>
+
+			<!-- Comprehensive FAQ Section -->
+			<h3 class="mt-14 text-display-sm text-ink">Häufig gestellte Fragen</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Warum zeigt der Autotacho mehr an als das GPS?</h4>
-					<p class="mt-2 text-body leading-6">Gesetzliche Vorgaben wie die ECE-Regelung 39 schreiben vor, dass Kfz-Tachometer niemals zu wenig anzeigen dürfen, weshalb Automobilhersteller sie bewusst 2 bis 5 km/h vorgehen lassen.</p>
+					<h4 class="font-semibold text-ink text-base">Wie genau ist dieser GPS-Tachometer im Browser?</h4>
+					<p class="mt-2 text-body leading-6">
+						Bei freier Sicht zum Himmel und stabilem Satellitenempfang (Genauigkeit
+						&lt; 5 Meter) ist dieser webbasierte Tachometer in der Regel auf ±0,3 km/h genau.
+						Im Auto, auf dem Boot oder beim Radfahren draußen erreicht er die Präzision
+						spezialisierter Hand-GPS-Geräte.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Funktioniert der Tacho in Tunneln oder Gebäuden?</h4>
-					<p class="mt-2 text-body leading-6">GPS-Signale aus dem Weltall erfordern freie Sicht zum Himmel und können dicke Betondecken oder Bergtunnel nicht durchdringen.</p>
+					<h4 class="font-semibold text-ink text-base">Warum funktioniert der Tacho in Gebäuden oder Tunneln nicht?</h4>
+					<p class="mt-2 text-body leading-6">
+						GPS-Satelliten kreisen in etwa 20.200 km Höhe und senden relativ schwache
+						Funksignale, die dicke Betondecken, tiefe Tunnel oder Metallkonstruktionen nicht
+						durchdringen. Für zuverlässige Werte braucht Ihr Gerät eine direkte Sichtlinie zum
+						Himmel — etwa an der Windschutzscheibe oder im Freien.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Sind meine Standortdaten geschützt?</h4>
-					<p class="mt-2 text-body leading-6">Ja, zu 100 %. Alle Berechnungen laufen lokal in Ihrem Browser ab. Es werden keinerlei Geodaten an Server übertragen.</p>
+					<h4 class="font-semibold text-ink text-base">Belastet dieser Tacho den Akku?</h4>
+					<p class="mt-2 text-body leading-6">
+						Der dauerhafte Hochpräzisionsbetrieb des GNSS-Empfängers verbraucht mehr Strom als
+						passives Surfen im Web. Bei langen Autofahrten, Bootstouren oder Radtouren
+						empfiehlt es sich, das Telefon an ein Ladegerät oder eine Powerbank anzuschließen.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Sind meine Standortdaten privat und sicher?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ja, zu 100 %. Die gesamte Verarbeitung der Koordinaten, die
+						Geschwindigkeitsberechnung und die Streckenaufsummierung erfolgen ausschließlich
+						lokal in Ihrem Browser. Wir übertragen, speichern oder protokollieren weder Ihre
+						Koordinaten noch Ihren Fahrverlauf auf einem Server oder bei Dritten.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Kann ich das Werkzeug als PWA offline nutzen?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ja! Unsere Website funktioniert offline als installierbare Progressive Web App
+						(PWA). Sobald sie auf dem Startbildschirm installiert ist, lädt die Anwendung aus
+						dem lokalen Cache, und die Satellitenortung funktioniert ohne aktive Mobilfunk-
+						oder WLAN-Verbindung — ideal für Bootstouren auf See oder Mountainbike-Touren
+						abseits des Netzes.
+					</p>
 				</div>
 			</div>
 		</div>

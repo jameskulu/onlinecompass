@@ -20,27 +20,190 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">velocidad real sobre el suelo</p>
+				<p class="text-sm text-body leading-6">
+					Evita el desgaste de neumáticos y la tolerancia del velocímetro del vehículo, y
+					calcula la velocidad cinemática real mediante señales de satélite GNSS y el efecto
+					Doppler.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altímetro de alta precisión</p>
+				<p class="text-sm text-body leading-6">
+					Mide la elevación actual sobre el nivel medio del mar según el modelo geodésico de
+					referencia WGS84, con márgenes de precisión vertical en tiempo real.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">odómetro de viaje integrado</p>
+				<p class="text-sm text-body leading-6">
+					Registra la distancia acumulada y la velocidad media en movimiento con filtros
+					integrados que eliminan la deriva falsa mientras estás detenido.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">velocímetro gps · altímetro</p>
+			<p class="eyebrow">cinemática satelital y geodesia</p>
 			<h2 class="mt-3 text-display-lg text-ink">Cómo funcionan los velocímetros GPS y altímetros en línea</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Un velocímetro GPS en línea calcula tu velocidad real sobre el terreno y tu altitud geográfica comunicándose directamente con las constelaciones de satélites GNSS (GPS, GLONASS, Galileo y BeiDou). A diferencia del velocímetro del coche, no depende del tamaño ni del desgaste de los neumáticos.
+				Un <strong class="text-ink font-medium">velocímetro GPS en línea</strong> es una
+				herramienta basada en el navegador que calcula la velocidad y la elevación geográfica en
+				tiempo real comunicándose directamente con el hardware GNSS (Sistema Global de
+				Navegación por Satélite) integrado en tu teléfono, tableta o portátil con GPS. A
+				diferencia de los instrumentos mecánicos del vehículo, que miden las revoluciones del
+				eje de transmisión, la velocidad GPS calcula la
+				<strong class="text-ink font-medium">velocidad real sobre el terreno</strong> en la
+				superficie terrestre.
+			</p>
+			<p class="mt-4 leading-7">
+				Cuando activas el seguimiento de ubicación en esta página, tu dispositivo invoca la API
+				de geolocalización HTML5 con
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>.
+				El sistema operativo subyacente recibe señales de radio de constelaciones como GPS
+				(EE. UU.), GLONASS (Rusia), Galileo (Unión Europea) y BeiDou (China). Calculando el
+				tiempo de vuelo de las señales que viajan a la velocidad de la luz desde al menos cuatro
+				satélites, el receptor determina tu posición tridimensional de latitud, longitud y
+				elevación.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Por qué la velocidad GPS difiere del velocímetro del coche</h3>
+			<p class="mt-3 leading-7">
+				Los conductores notan a menudo que un velocímetro GPS marca entre 3 y 8 km/h menos que el
+				velocímetro del salpicadero. Hay dos razones técnicas principales:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Normas de calibración legales:</strong> la normativa
+					automovilística internacional (como el Reglamento UNECE 39 en Europa y las reglas
+					FMVSS equivalentes en Norteamérica) obliga legalmente a que los velocímetros
+					<em>nunca indiquen una velocidad inferior a la real</em> y permite hasta un 10 % + 4
+					km/h por encima. Los fabricantes los calibran intencionadamente algo rápidos para
+					evitar responsabilidades por exceso de velocidad.
+				</li>
+				<li>
+					<strong class="text-ink">Desgaste e inflado de los neumáticos:</strong> los
+					velocímetros mecánicos cuentan las vueltas de la rueda. Una presión baja, la banda de
+					rodadura desgastada o unas llantas de recambio alteran la circunferencia de
+					rodadura e introducen errores en el velocímetro y el odómetro. Las mediciones GPS son
+					inmunes al tamaño de la rueda y al desgaste mecánico porque calculan la velocidad
+					directamente a partir del desplazamiento espacial.
+				</li>
+				<li>
+					<strong class="text-ink">Velocidad por efecto Doppler:</strong> los chips GNSS
+					modernos determinan la velocidad mediante el desplazamiento de frecuencia Doppler de
+					las ondas portadoras de los satélites
+					(<span class="font-mono text-xs">señales L1 / L5</span>). Esto proporciona
+					actualizaciones de velocidad casi instantáneas, con una precisión típica de
+					±0,1 m/s (0,36 km/h) bajo cielo despejado.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Altimetría GPS frente a altímetros barométricos</h3>
+			<p class="mt-3 leading-7">
+				Medir la altura sobre el suelo es uno de los aspectos más difíciles de la navegación por
+				satélite. Esta herramienta muestra la altitud con el
+				<strong class="text-ink font-medium">modelo elipsoidal WGS84</strong>:
+			</p>
+			<p class="mt-4 leading-7">
+				Como la Tierra es un esferoide achatado (aplastado en los polos y abultado en el
+				ecuador) y no una esfera perfecta, los receptores GPS calculan la elevación respecto a un
+				elipsoide de referencia matemático. Mientras que los altímetros barométricos de aviones y
+				relojes de senderismo deducen los cambios de altitud a partir de la presión atmosférica
+				—que fluctúa constantemente con los sistemas meteorológicos y los frentes fríos—, la
+				elevación GPS ofrece una altitud geométrica absoluta que no se desvía cuando baja la
+				presión barométrica.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Unidades de velocidad: cuándo usar cada una</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/h (kilómetros por hora)</h4>
+					<p class="leading-5">El estándar internacional para el tráfico rodado en Europa, Asia, Latinoamérica, Australia y África. Ideal para conducir, ir en bicicleta y viajar en tren.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (millas por hora)</h4>
+					<p class="leading-5">La unidad de velocidad habitual en Estados Unidos, Reino Unido y algunos territorios. 1 mph equivale aproximadamente a 1,60934 km/h.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">nudos (millas náuticas por hora)</h4>
+					<p class="leading-5">El estándar universal en marina y aviación. Un nudo equivale exactamente a una milla náutica (1.852 metros) por hora, es decir, un minuto de latitud en una carta náutica.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/s (metros por segundo)</h4>
+					<p class="leading-5">La unidad fundamental del SI para física, balística, meteorología (velocidad del viento) y atletismo (seguimiento de velocidad en sprint).</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Odómetro de viaje y filtro de vibración en reposo</h3>
+			<p class="mt-3 leading-7">
+				Cuando un teléfono está quieto sobre una mesa, pequeñas variaciones atmosféricas y
+				reflexiones múltiples de las señales de satélite pueden hacer que las coordenadas GPS
+				registradas oscilen entre 2 y 5 metros. Sin filtrado, ese ruido acumularía distancia
+				falsamente en el odómetro mientras estás parado en un semáforo.
+			</p>
+			<p class="mt-4 leading-7">
+				Nuestro algoritmo de odómetro integra un
+				<strong class="text-ink font-medium">filtro cinemático de vibración</strong>: las
+				posiciones consecutivas solo se suman a la distancia acumulada si la velocidad supera
+				0,3 m/s (aprox. 1 km/h) y el desplazamiento supera el umbral de precisión horizontal. Así
+				la distancia, la velocidad máxima y la velocidad media reflejan con exactitud el
+				movimiento real.
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">Preguntas frecuentes</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">¿Por qué el velocímetro del coche marca más velocidad que el GPS?</h4>
-					<p class="mt-2 text-body leading-6">Las normativas internacionales de automoción (como el reglamento UNECE 39) prohíben por ley que los velocímetros de fábrica marquen menos velocidad de la real, por lo que los fabricantes los calibran intencionadamente entre un 2% y un 5% por encima. El GPS mide la velocidad real respecto al suelo.</p>
+					<h4 class="font-semibold text-ink text-base">¿Qué precisión tiene este velocímetro GPS del navegador?</h4>
+					<p class="mt-2 text-body leading-6">
+						Bajo cielo abierto y con un buen enganche de satélites (margen de precisión
+						&lt; 5 metros), este velocímetro web suele ser preciso dentro de ±0,3 km/h. En el
+						coche, en barco o en bicicleta al aire libre ofrece una precisión equivalente a la
+						de los navegadores GPS portátiles dedicados.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">¿Por qué no funciona en interiores o túneles?</h4>
-					<p class="mt-2 text-body leading-6">Las señales de satélite viajan desde 20.200 km de altura y requieren una línea de visión directa con el cielo que no atraviesa techos de hormigón ni túneles.</p>
+					<h4 class="font-semibold text-ink text-base">¿Por qué no funciona en interiores o en túneles?</h4>
+					<p class="mt-2 text-body leading-6">
+						Los satélites GPS orbitan a unos 20.200 km de altura y transmiten señales de radio
+						de baja potencia que no atraviesan techos gruesos de hormigón, túneles profundos
+						ni estructuras metálicas. Para obtener lecturas fiables, el dispositivo necesita
+						línea de visión directa con el cielo, por ejemplo junto al parabrisas o al aire
+						libre.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">¿Mis datos de ubicación son privados?</h4>
-					<p class="mt-2 text-body leading-6">Totalmente privados. Todos los cálculos cinemáticos y de odómetro se ejecutan de forma local en tu navegador y nunca se transmiten a servidores externos.</p>
+					<h4 class="font-semibold text-ink text-base">¿Este velocímetro consume mucha batería?</h4>
+					<p class="mt-2 text-body leading-6">
+						Usar el receptor GNSS en modo de alta precisión continua consume más energía que la
+						navegación web pasiva. Si utilizas el velocímetro en viajes largos por carretera,
+						travesías en barco o rutas en bicicleta, conviene mantener el teléfono conectado a
+						un cargador o a una batería externa.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">¿Mis datos de ubicación son privados y seguros?</h4>
+					<p class="mt-2 text-body leading-6">
+						Sí, al 100 %. Todo el procesamiento de coordenadas, los cálculos de velocidad y la
+						suma del odómetro se realizan íntegramente en el lado del cliente, dentro de tu
+						navegador. Nunca transmitimos, almacenamos ni registramos tus coordenadas ni tu
+						historial de viaje en servidores remotos ni en terceros.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">¿Puedo usar esta herramienta sin conexión como PWA?</h4>
+					<p class="mt-2 text-body leading-6">
+						¡Sí! Nuestro sitio funciona sin conexión como Progressive Web App (PWA)
+						instalable. Una vez instalada en la pantalla de inicio, la aplicación se carga
+						desde la caché local y el posicionamiento por satélite funciona sin datos móviles
+						ni Wi-Fi, lo que la hace ideal para navegar en alta mar o hacer mountain bike
+						fuera de la red.
+					</p>
 				</div>
 			</div>
 		</div>

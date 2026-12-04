@@ -20,27 +20,184 @@ import RelatedTools from '../../components/RelatedTools.astro';
 	</PageHero>
 
 	<section class="border-t border-hairline bg-canvas">
+		<div class="mx-auto max-w-[1200px] grid gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+			<div>
+				<p class="eyebrow mb-2">kecepatan sejati di atas tanah</p>
+				<p class="text-sm text-body leading-6">
+					Mengabaikan keausan ban dan toleransi speedometer kendaraan, serta menghitung
+					kecepatan kinematika sebenarnya melalui sinyal satelit GNSS dan efek Doppler.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">altimeter berpresisi tinggi</p>
+				<p class="text-sm text-body leading-6">
+					Mengukur elevasi saat ini di atas permukaan laut rata-rata menurut model geodetik
+					acuan WGS84, dengan margin akurasi vertikal secara real-time.
+				</p>
+			</div>
+			<div>
+				<p class="eyebrow mb-2">odometer trip terintegrasi</p>
+				<p class="text-sm text-body leading-6">
+					Mencatat jarak kumulatif dan kecepatan rata-rata saat bergerak dengan filter
+					terintegrasi yang menghilangkan drift palsu saat berhenti.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-hairline bg-canvas">
 		<div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-24">
-			<p class="eyebrow">speedometer gps · altimeter</p>
-			<h2 class="mt-3 text-display-lg text-ink">Cara Kerja Speedometer GPS dan Altimeter Online</h2>
+			<p class="eyebrow">kinematika satelit &amp; geodesi</p>
+			<h2 class="mt-3 text-display-lg text-ink">Cara kerja speedometer GPS dan altimeter online</h2>
 
 			<p class="mt-6 text-body-lg text-body">
-				Speedometer GPS menghitung kecepatan nyata terhadap tanah melalui pergeseran frekuensi Doppler satelit navigasi, bebas dari kesalahan ukuran ban kendaraan.
+				<strong class="text-ink font-medium">Speedometer GPS online</strong> adalah alat
+				berbasis browser yang menghitung kecepatan dan elevasi geografis secara real-time
+				dengan berkomunikasi langsung dengan perangkat keras GNSS (Global Navigation Satellite
+				System) yang tertanam di ponsel, tablet, atau laptop ber-GPS Anda. Berbeda dari
+				instrumen mekanis kendaraan yang mengukur putaran poros penggerak, kecepatan GPS
+				menghitung <strong class="text-ink font-medium">kecepatan sejati di atas tanah</strong>
+				di permukaan bumi.
+			</p>
+			<p class="mt-4 leading-7">
+				Saat Anda mengaktifkan pelacakan lokasi di halaman ini, perangkat Anda memanggil API
+				geolokasi HTML5 dengan
+				<code class="font-mono text-xs bg-canvas-soft px-1.5 py-0.5 rounded border border-hairline">enableHighAccuracy: true</code>.
+				Sistem operasi yang mendasari menerima sinyal radio dari konstelasi seperti GPS (AS),
+				GLONASS (Rusia), Galileo (Uni Eropa), dan BeiDou (Tiongkok). Dengan menghitung waktu
+				tempuh sinyal yang merambat dengan kecepatan cahaya dari setidaknya empat satelit,
+				penerima menentukan posisi tiga dimensi Anda berupa lintang, bujur, dan elevasi.
 			</p>
 
-			<h3 class="mt-14 text-display-sm text-ink">FAQ</h3>
+			<h3 class="mt-10 text-display-sm text-ink">Mengapa kecepatan GPS berbeda dari speedometer mobil</h3>
+			<p class="mt-3 leading-7">
+				Pengemudi sering mendapati bahwa speedometer GPS menunjukkan 3 hingga 8 km/jam lebih
+				rendah daripada speedometer dasbor. Ada dua alasan teknis utama:
+			</p>
+			<ul class="mt-4 space-y-3 pl-5 list-disc text-body text-sm leading-6">
+				<li>
+					<strong class="text-ink">Regulasi kalibrasi hukum:</strong> regulasi otomotif
+					internasional (seperti Peraturan UNECE 39 di Eropa dan aturan FMVSS setara di
+					Amerika Utara) secara hukum mewajibkan speedometer
+					<em>tidak pernah menunjukkan kecepatan lebih rendah dari yang sebenarnya</em> dan
+					mengizinkan tampilan lebih tinggi hingga 10% + 4 km/jam. Karena itu pabrikan
+					sengaja mengalibrasinya sedikit lebih tinggi untuk menghindari tanggung jawab
+					atas pelanggaran kecepatan.
+				</li>
+				<li>
+					<strong class="text-ink">Keausan dan tekanan ban:</strong> speedometer mekanis
+					menghitung putaran roda. Tekanan kurang, tapak aus, atau pelek pengganti mengubah
+					keliling gelinding ban dan menimbulkan kesalahan pada speedometer dan odometer.
+					Pengukuran GPS kebal terhadap ukuran roda dan keausan mekanis karena menghitung
+					kecepatan langsung dari perpindahan ruang.
+				</li>
+				<li>
+					<strong class="text-ink">Kecepatan efek Doppler:</strong> chip GNSS modern
+					menentukan kecepatan melalui pergeseran frekuensi Doppler gelombang pembawa
+					satelit (<span class="font-mono text-xs">sinyal L1 / L5</span>). Ini memberikan
+					pembaruan kecepatan hampir instan, dengan akurasi khas ±0,1 m/dtk (0,36 km/jam)
+					di bawah langit cerah.
+				</li>
+			</ul>
+
+			<h3 class="mt-10 text-display-sm text-ink">Altimetri GPS vs. altimeter barometrik</h3>
+			<p class="mt-3 leading-7">
+				Mengukur ketinggian di atas tanah adalah salah satu aspek tersulit dalam navigasi
+				satelit. Alat ini menampilkan elevasi menggunakan
+				<strong class="text-ink font-medium">model ellipsoid WGS84</strong>:
+			</p>
+			<p class="mt-4 leading-7">
+				Karena bumi adalah sferoid yang pipih (gepeng di kutub dan menggembung di ekuator),
+				bukan bola sempurna, penerima GPS menghitung elevasi relatif terhadap ellipsoid acuan
+				matematis. Sementara altimeter barometrik pada pesawat dan jam pendakian menyimpulkan
+				perubahan ketinggian dari tekanan atmosfer — yang terus berfluktuasi mengikuti sistem
+				cuaca dan front dingin — elevasi GPS menawarkan ketinggian geometris absolut yang
+				tidak melayang saat tekanan barometrik turun.
+			</p>
+
+			<h3 class="mt-10 text-display-sm text-ink">Satuan kecepatan dijelaskan: kapan memakai yang mana</h3>
+			<div class="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-body">
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">km/jam (kilometer per jam)</h4>
+					<p class="leading-5">Standar internasional untuk lalu lintas jalan di Eropa, Asia, Amerika Latin, Australia, dan Afrika. Ideal untuk mobil, sepeda, dan kereta.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">mph (mil per jam)</h4>
+					<p class="leading-5">Satuan lalu lintas yang umum di Amerika Serikat, Inggris, dan beberapa wilayah. 1 mph sama dengan sekitar 1,60934 km/jam.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">knot (mil laut per jam)</h4>
+					<p class="leading-5">Standar universal dalam pelayaran dan penerbangan. Satu knot sama persis dengan satu mil laut (1.852 meter) per jam, yaitu satu menit lintang pada peta laut.</p>
+				</div>
+				<div class="card-soft p-4">
+					<h4 class="font-semibold text-ink mb-1">m/dtk (meter per detik)</h4>
+					<p class="leading-5">Satuan dasar SI untuk fisika, balistik, meteorologi (kecepatan angin), dan atletik (pengukuran kecepatan sprint).</p>
+				</div>
+			</div>
+
+			<h3 class="mt-10 text-display-sm text-ink">Odometer trip dan filter jitter saat berhenti</h3>
+			<p class="mt-3 leading-7">
+				Saat ponsel diam di atas meja, variasi atmosfer kecil dan pantulan multipath sinyal
+				satelit dapat membuat koordinat GPS yang tercatat berayun 2 hingga 5 meter. Tanpa
+				filter, derau ini akan salah menumpuk jarak pada odometer saat Anda berhenti di lampu
+				merah.
+			</p>
+			<p class="mt-4 leading-7">
+				Algoritme odometer kami menyertakan
+				<strong class="text-ink font-medium">filter jitter kinematik</strong>: posisi
+				berurutan hanya ditambahkan ke jarak kumulatif jika kecepatan melebihi 0,3 m/dtk
+				(sekitar 1 km/jam) dan perpindahan melebihi ambang akurasi horizontal. Dengan begitu
+				jarak, kecepatan puncak, dan kecepatan rata-rata mencerminkan gerakan sebenarnya
+				secara akurat.
+			</p>
+
+			<h3 class="mt-14 text-display-sm text-ink">Pertanyaan yang sering diajukan</h3>
 			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
 				<div class="pt-6 first:pt-0">
-					<h4 class="font-semibold text-ink text-base">Mengapa speedometer mobil berbeda dengan GPS?</h4>
-					<p class="mt-2 text-body leading-6">Regulasi keselamatan internasional mewajibkan speedometer kendaraan pabrikan dilebihkan sekitar 2–5% untuk mencegah pelanggaran batas kecepatan.</p>
+					<h4 class="font-semibold text-ink text-base">Seberapa akurat speedometer GPS di browser ini?</h4>
+					<p class="mt-2 text-body leading-6">
+						Di bawah langit terbuka dengan penangkapan satelit yang baik (margin akurasi
+						kurang dari 5 meter), speedometer web ini umumnya akurat dalam ±0,3 km/jam.
+						Di mobil, perahu, atau sepeda di luar ruangan, alat ini memberikan akurasi
+						setara navigator GPS portabel khusus.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Bisakah berfungsi di dalam terowongan?</h4>
-					<p class="mt-2 text-body leading-6">Tidak, sinyal satelit GPS memerlukan pandangan langsung ke langit dan tidak dapat menembus terowongan beton tebal.</p>
+					<h4 class="font-semibold text-ink text-base">Mengapa speedometer tidak berfungsi di dalam ruangan atau terowongan?</h4>
+					<p class="mt-2 text-body leading-6">
+						Satelit GPS mengorbit pada ketinggian sekitar 20.200 km dan memancarkan
+						sinyal radio berdaya rendah yang tidak menembus atap beton tebal, terowongan
+						dalam, atau struktur logam. Untuk pembacaan yang andal, perangkat perlu
+						garis pandang langsung ke langit, misalnya dekat kaca depan atau di luar
+						ruangan.
+					</p>
 				</div>
 				<div class="pt-6">
-					<h4 class="font-semibold text-ink text-base">Apakah data lokasi saya aman?</h4>
-					<p class="mt-2 text-body leading-6">Sangat aman. Semua penghitungan kecepatan dan jarak diproses secara lokal di peramban Anda tanpa dikirim ke server.</p>
+					<h4 class="font-semibold text-ink text-base">Apakah speedometer ini menguras baterai?</h4>
+					<p class="mt-2 text-body leading-6">
+						Menggunakan penerima GNSS dalam mode presisi tinggi terus-menerus menghabiskan
+						lebih banyak daya daripada penjelajahan web pasif. Untuk perjalanan jauh
+						dengan mobil, pelayaran, atau bersepeda, sebaiknya jaga ponsel tetap tersambung
+						ke pengisi daya atau power bank.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Apakah data lokasi saya privat dan aman?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ya, 100%. Semua pemrosesan koordinat, perhitungan kecepatan, dan penjumlahan
+						odometer terjadi sepenuhnya di sisi klien di dalam browser Anda. Kami tidak
+						pernah mengirimkan, menyimpan, atau mencatat koordinat maupun riwayat perjalanan
+						Anda ke server jarak jauh atau pihak ketiga.
+					</p>
+				</div>
+				<div class="pt-6">
+					<h4 class="font-semibold text-ink text-base">Bisakah saya menggunakan alat ini offline sebagai PWA?</h4>
+					<p class="mt-2 text-body leading-6">
+						Ya! Situs kami berfungsi offline sebagai Progressive Web App (PWA) yang dapat
+						dipasang. Setelah dipasang di layar utama, aplikasi dimuat dari cache lokal dan
+						penentuan posisi satelit berfungsi tanpa data seluler atau Wi-Fi, sehingga
+						ideal untuk navigasi di laut lepas atau bersepeda gunung di luar jaringan.
+					</p>
 				</div>
 			</div>
 		</div>

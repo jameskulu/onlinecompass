@@ -1,87 +1,134 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ContactGuide from '../../components/ContactGuide.astro';
 ---
 
 <Layout
 	title="যোগাযোগ"
-	description="প্রকৃত অনলাইন কম্পাস দলের সাথে যোগাযোগ করুন — মতামত, বাগ রিপোর্ট এবং পরামর্শ।"
+	description="ইমেলে True Online Compass দলের সাথে যোগাযোগ করুন — বাগ রিপোর্ট, মতামত, ফিচার অনুরোধ ও গোপনীয়তা সম্পর্কিত প্রশ্ন।"
 	path="/bn/contact/"
 >
 	<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
 		<p class="eyebrow">যোগাযোগ</p>
-		<h1 class="mt-4 text-display-lg text-ink">যোগাযোগ করুন।</h1>
+		<h1 class="mt-4 text-display-lg text-ink">আমাদের সাথে যোগাযোগ করুন।</h1>
 		<p class="mt-4 text-body-lg text-body">
-			একটি বাগ খুঁজে পেলেন, একটি ফিচার চান, অথবা শুধু মতামত আছে? আমরা সবকিছু পড়ি।
+			বাগ পেয়েছেন, নতুন ফিচার চান, বা কোনো টুল সম্পর্কে মতামত আছে? সরাসরি ইমেল করুন — আমরা
+			প্রতিটি বার্তা পড়ি।
 		</p>
 
-		<form data-contact-form class="card-lg mt-10 p-6 md:p-8 space-y-5">
-			<div class="grid gap-5 sm:grid-cols-2">
-				<label class="block">
-					<span class="eyebrow block mb-1">নাম</span>
-					<input data-c-name class="field-input" type="text" autocomplete="name" placeholder="আপনার নাম" />
-				</label>
-				<label class="block">
-					<span class="eyebrow block mb-1">ইমেইল</span>
-					<input data-c-email class="field-input" type="email" autocomplete="email" placeholder="you@example.com" />
-				</label>
-			</div>
-			<label class="block">
-				<span class="eyebrow block mb-1">বার্তা</span>
-				<textarea
-					data-c-message
-					class="field-input h-36 resize-y py-2"
-					placeholder="আমাদের জানান আপনার মনে কী আছে…"
-					required
-				></textarea>
-			</label>
-			<div class="flex items-center gap-3">
-				<button data-c-submit type="submit" class="btn-primary">বার্তা পাঠান</button>
-				<p data-c-note class="text-xs text-mute"></p>
-			</div>
-		</form>
+		<div class="card-lg mt-10 p-6 md:p-8">
+			<p class="eyebrow mb-2">ইমেল</p>
+			<a
+				href="mailto:hello@trueonlinecompass.com"
+				class="text-display-sm text-ink underline decoration-link/40 underline-offset-4 hover:decoration-link"
+			>
+				hello@trueonlinecompass.com
+			</a>
+			<p class="mt-3 text-sm text-body leading-6">
+				এটি একমাত্র যোগাযোগ মাধ্যম। কোনো ফর্ম, সহায়তা পোর্টাল বা অ্যাকাউন্ট তৈরির প্রয়োজন নেই।
+			</p>
+			<p class="mt-5">
+				<a href="mailto:hello@trueonlinecompass.com" class="btn-primary">ইমেল পাঠান</a>
+			</p>
+		</div>
 
-		<p class="mt-6 text-xs text-mute leading-5">
-			ইমেইলে পছন্দ করেন? hello@trueonlinecompass.com-এ লিখুন। যেহেতু টুলগুলো সম্পূর্ণরূপে আপনার
-			ব্রাউজারে চলে, সেন্সর সমস্যা রিপোর্ট করার সময় আপনার ডিভাইস এবং ব্রাউজার অন্তর্ভুক্ত করুন।
-		</p>
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">সমস্যা জানানো</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				কোনো টুল সঠিকভাবে কাজ না করলে নিচের তথ্যসহ একটি সংক্ষিপ্ত প্রতিবেদন আমাদের সমস্যাটি
+				দ্রুত পুনরুত্পাদন করতে সাহায্য করে। দীর্ঘ বার্তা লেখার প্রয়োজন নেই — কয়েকটি নির্দিষ্ট
+				লাইনই যথেষ্ট।
+			</p>
+			<ul class="mt-4 space-y-2 pl-5 list-disc text-sm text-body leading-6">
+				<li>কোন টুল ব্যবহার করছিলেন এবং পৃষ্ঠার URL।</li>
+				<li>আপনার ডিভাইস, অপারেটিং সিস্টেম ও ব্রাউজারের সংস্করণ।</li>
+				<li>আপনি কী আশা করেছিলেন এবং প্রকৃতপক্ষে কী ঘটেছে।</li>
+				<li>সমস্যাটি পুনরুত্পাদনের ধাপ, যদি শনাক্ত করতে পারেন।</li>
+				<li>দৃশ্যমান বা লেআউট সমস্যার জন্য স্ক্রিনশট বা স্ক্রিন রেকর্ডিং।</li>
+			</ul>
+		</section>
 
-		<div class="card-soft mt-10 p-6">
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">মতামত ও ফিচার অনুরোধ</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				কোন টুল ব্যবহার করেছেন, কী অর্জন করতে চেয়েছিলেন এবং কী এটি আরও ভালো করবে তা জানান।
+				সাধারণ রেটিংয়ের চেয়ে নির্দিষ্ট উদাহরণ বেশি কাজে লাগে। পরিমাপের নির্ভুলতা, গোপনীয়তা
+				বা সম্পূর্ণ অকার্যকর টুল সংশ্লিষ্ট সংশোধনকে আমরা অগ্রাধিকার দিই।
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">গোপনীয়তা ও আপনার ডেটা</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				কম্পাস, জিপিএস, লেভেল, স্পিডোমিটার, কিবলা ও সূর্যের সমস্ত গণনা আপনার ব্রাউজারে
+				স্থানীয়ভাবে চলে। অ্যাকাউন্টের প্রয়োজন নেই এবং আমরা ইমেলে আপনার অবস্থান চাই না।
+				স্ক্রিনশট সংযুক্ত করলে শেয়ার করতে না চাওয়া ব্যক্তিগত তথ্য মুছে ফেলুন। ইমেল আমাদের
+				মেইল প্রদানকারীর মাধ্যমে বিতরণ করা হয় এবং আমাদের
+				<a href="/bn/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">গোপনীয়তা নীতি</a>
+				অনুযায়ী পরিচালিত হয়।
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">কী আশা করবেন</h2>
+			<p class="mt-3 text-sm text-body leading-6">
+				আমরা সাধারণত দুই কর্মদিবসের মধ্যে উত্তর দিই। True Online Compass একটি বিনামূল্যের
+				প্রকল্প, তাই ব্যক্তিগত সহায়তা বা ফিচার অনুরোধের সময়সীমা নিশ্চিত করতে পারি না। স্পষ্ট
+				ও পুনরুত্পাদনযোগ্য প্রতিবেদনের উত্তর আগে দেওয়া হয়।
+			</p>
+		</section>
+
+		<section class="mt-12">
+			<h2 class="text-display-sm text-ink">সচরাচর জিজ্ঞাসিত প্রশ্ন</h2>
+			<div class="mt-6 space-y-6 text-sm divide-y divide-hairline">
+				<div class="pt-6 first:pt-0">
+					<h3 class="font-semibold text-ink text-base">যোগাযোগ করতে কি অ্যাকাউন্ট প্রয়োজন?</h3>
+					<p class="mt-2 text-body leading-6">
+						না। যেকোনো ঠিকানা থেকে hello@trueonlinecompass.com-এ ইমেল করুন। নিবন্ধন বা
+						সহায়তা টিকিট প্রয়োজন নেই।
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">আমার অবস্থান ইতিহাস পুনরুদ্ধার করা যাবে?</h3>
+					<p class="mt-2 text-body leading-6">
+						না। স্থানাঙ্ক ও ভ্রমণ ডেটা আপনার ব্রাউজারে প্রক্রিয়া করা হয় এবং আমাদের সার্ভারে
+						সংরক্ষণ করা হয় না, তাই পুনরুদ্ধার করার কিছু নেই।
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">কম্পাস কি নেভিগেশনের জন্য যথেষ্ট নির্ভুল?</h3>
+					<p class="mt-2 text-body leading-6">
+						টুলগুলো দৈনন্দিন দিক নির্ণয় ও বহিরঙ্গন পরিকল্পনার জন্য। ফোনের কম্পাস কাছের ধাতু
+						ও চৌম্বক হস্তক্ষেপ দ্বারা প্রভাবিত হতে পারে; সর্বদা ক্যালিব্রেট করুন এবং
+						নিরাপত্তা-সংকটাপন্ন নেভিগেশনের জন্য সরকারি চার্ট বা মানচিত্র ব্যবহার করুন।
+					</p>
+				</div>
+				<div class="pt-6">
+					<h3 class="font-semibold text-ink text-base">নিরাপত্তা বা গোপনীয়তা সমস্যা কীভাবে জানাব?</h3>
+					<p class="mt-2 text-body leading-6">
+						বিষয় শিরণিতে “নিরাপত্তা” লিখে সমস্যাটি পুনরুত্পাদনের যথেষ্ট বিবরণসহ ইমেল করুন।
+						প্রকৃত অবস্থান ডেটা বা অন্যান্য সংবেদনশীল ব্যক্তিগত তথ্য অন্তর্ভুক্ত করবেন না।
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<ContactGuide />
+
+		<div class="card-soft mt-12 p-6">
 			<p class="text-sm font-medium text-ink mb-1">এই অনলাইন কম্পাস সম্পর্কে</p>
 			<p class="text-sm leading-6">
-				প্রকৃত অনলাইন কম্পাস একটি বিনামূল্যে, ব্রাউজার-ভিত্তিক টুলকিট: প্রকৃত এবং চৌম্বক উত্তর সহ একটি লাইভ
-				<a href="/bn/" class="text-link underline decoration-link/30 hover:decoration-link">অনলাইন কম্পাস</a>,
-				GPS
-				<a href="/bn/location/" class="text-link underline decoration-link/30 hover:decoration-link">কো-অর্ডিনেট</a>,
-				একটি
-				<a href="/bn/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">কিবলা ফাইন্ডার</a>,
-				একটি
-				<a href="/bn/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">বেয়ারিং ক্যালকুলেটর</a>,
-				এবং একটি
-				<a href="/bn/sun/" class="text-link underline decoration-link/30 hover:decoration-link">সূর্যের অবস্থান ক্যালকুলেটর</a>।
-				সবকিছু স্থানীয়ভাবে চলে — বিনামূল্যে, গোপনীয়, ইনস্টল ছাড়াই। দেখুন
-				<a href="/bn/about/" class="text-link underline decoration-link/30 hover:decoration-link">আমাদের সম্পর্কে পৃষ্ঠা</a>
-				অথবা আমাদের
-				<a href="/bn/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">গোপনীয়তা নীতি</a>
-				এবং
-				<a href="/bn/terms/" class="text-link underline decoration-link/30 hover:decoration-link">শর্তাবলী</a>।
+				True Online Compass একটি বিনামূল্যে ব্রাউজার-ভিত্তিক টুলকিট: সত্য ও চৌম্বক উত্তর
+				দেখানো একটি <a href="/bn/" class="text-link underline decoration-link/30 hover:decoration-link">অনলাইন কম্পাস</a>,
+				জিপিএস <a href="/bn/location/" class="text-link underline decoration-link/30 hover:decoration-link">স্থানাঙ্ক</a>,
+				একটি <a href="/bn/qibla/" class="text-link underline decoration-link/30 hover:decoration-link">কিবলা ফাইন্ডার</a>,
+				একটি <a href="/bn/bearing/" class="text-link underline decoration-link/30 hover:decoration-link">বিয়ারিং ক্যালকুলেটর</a>
+				এবং একটি <a href="/bn/sun/" class="text-link underline decoration-link/30 hover:decoration-link">সূর্য অবস্থান ক্যালকুলেটর</a>।
+				সবকিছু স্থানীয়ভাবে চলে — বিনামূল্যে, গোপনীয়, ইনস্টল ছাড়াই।
+				<a href="/bn/about/" class="text-link underline decoration-link/30 hover:decoration-link">পরিচিতি পৃষ্ঠা</a>,
+				<a href="/bn/privacy/" class="text-link underline decoration-link/30 hover:decoration-link">গোপনীয়তা নীতি</a> ও
+				<a href="/bn/terms/" class="text-link underline decoration-link/30 hover:decoration-link">শর্তাবলি</a> দেখুন।
 			</p>
 		</div>
 	</div>
 </Layout>
-
-<script>
-	const form = document.querySelector('[data-contact-form]');
-	const note = document.querySelector('[data-c-note]');
-	const submit = document.querySelector('[data-c-submit]');
-
-	form?.addEventListener('submit', (e) => {
-		e.preventDefault();
-		submit.disabled = true;
-		note.textContent = 'পাঠানো হচ্ছে…';
-		// No backend — this form is a placeholder until an endpoint is configured.
-		setTimeout(() => {
-			submit.disabled = false;
-			note.textContent = 'এই ফর্মটি এখনো সংযুক্ত হয়নি। আমাদের ইমেইল করুন hello@trueonlinecompass.com-এ';
-		}, 800);
-	});
-</script>
